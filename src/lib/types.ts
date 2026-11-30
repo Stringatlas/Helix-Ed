@@ -30,6 +30,7 @@ export interface EventData {
         link?: string;
         alternativeLink?: string;
         isOpen?: boolean;
+        interestForm?: string;
     };
     mock?: {
         date?: string;

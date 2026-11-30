@@ -1,13 +1,20 @@
 <script>
     import { currentEvent } from "$lib/stores/stores";
     import { PersonPlusFill} from "svelte-bootstrap-icons";
+    import Seo from "$lib/components/Seo.svelte";
 
 </script>
+
+<Seo
+    title="Register for BioBrawl 2027 | Online Biology Competition"
+    description="Register your team by Jan 9, 2027, 11:59 PM PT. $10 per team, refunded when you finish both rounds. No team yet? We'll match you with teammates."
+    path="/register"
+/>
 
 <div class="register-page">
     <header class="page-header">
         <h1>{$currentEvent ? `Register for BioBrawl ${$currentEvent.eventID}` : "Registration"}</h1>
-        <p class="header-subtitle">Join the ultimate biology competition and showcase your knowledge!</p>
+        <p class="header-subtitle">An online team biology competition for grades 6 to 12.</p>
     </header>
     
     <main class="page-content">
@@ -19,8 +26,13 @@
                     aria-label="Register for BioBrawl {$currentEvent.eventID}"
                 >
                     <PersonPlusFill />
-                    Register Now
+                    Register your team
                 </a>
+                {#if $currentEvent.registration.interestForm}
+                    <a class="interest-link" href={$currentEvent.registration.interestForm}>
+                        No team yet? We'll match you with teammates
+                    </a>
+                {/if}
             {:else if $currentEvent.registration?.alternativeLink}
                 <a 
                     class="register-btn register-btn--secondary" 
@@ -34,14 +46,23 @@
             
             <div class="registration-info">
                 <div class="info-card">
-                    <h3>Registration Details</h3>
+                    <h2>Registration Details</h2>
                     <ul>
-                        <li><strong>Event:</strong> BioBrawl {$currentEvent.eventID}</li>
+                        {#if $currentEvent.registration?.closes}
+                            <li><strong>Deadline:</strong> {$currentEvent.registration.closes}</li>
+                        {/if}
+                        <li><strong>Cost:</strong> $10 per team, refunded when your team finishes both rounds</li>
+                        <li><strong>Buzzer Round:</strong> Sat., Jan. 16, 2027, 8:00 AM to 5:00 PM PT</li>
+                        <li><strong>Presentation Round:</strong> one 30-minute slot, Jan. 22 to 24, 2027</li>
+                        <li><strong>Prizes:</strong> Over $2,500</li>
                         {#if $currentEvent.location}
                             <li><strong>Location:</strong> {$currentEvent.location}</li>
                         {/if}
                         {#if $currentEvent.rules}
-                            <li><strong>Schedule, fees and prizes:</strong> <a href={$currentEvent.rules}>Information Document</a></li>
+                            <li><strong>Full rules:</strong> <a href={$currentEvent.rules}>Information Document</a></li>
+                        {/if}
+                        {#if $currentEvent.contact}
+                            <li><strong>Questions:</strong> <a href="mailto:{$currentEvent.contact}">{$currentEvent.contact}</a></li>
                         {/if}
                     </ul>
                 </div>
@@ -138,6 +159,13 @@
         }
     }
 
+    .interest-link {
+        margin-top: calc(-1 * #{$spacing-lg});
+        font-weight: 600;
+        color: $primary;
+        text-align: center;
+    }
+
     .registration-info {
         width: 100%;
         max-width: 500px;
@@ -149,7 +177,7 @@
             box-shadow: $shadow-md;
             border: 1px solid $border-light;
             
-            h3 {
+            h2 {
                 font-size: $font-size-2xl;
                 font-weight: 700;
                 color: $primary;
@@ -197,7 +225,7 @@
             .info-card {
                 padding: $spacing-xl;
                 
-                h3 {
+                h2 {
                     font-size: $font-size-xl;
                 }
                 

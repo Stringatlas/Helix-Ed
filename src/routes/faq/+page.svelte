@@ -1,14 +1,21 @@
 <script lang="ts">
     import FaqCard from "$lib/components/FaqCard.svelte";
     import type { PageData } from "./$types";
+    import Seo from "$lib/components/Seo.svelte";
     export let data: PageData;
 </script>
+
+<Seo
+    title="BioBrawl FAQ: Format, Fee, Prizes and Teams | HelixEd"
+    description="Answers about BioBrawl 2027: fully online, teams of 3-5, $10 refundable deposit, prizes, topics, the presentation round, AI rules and finding teammates."
+    path="/faq"
+/>
 
 <section class="faq-section">
     <h1 class="faq-title">Frequently Asked Questions</h1>
     <div class="faq-list">
         {#if data.unavailable}
-            <p>FAQs are temporarily unavailable. Contact <a href="mailto:helix-ed.org@gmail.com">helix-ed.org@gmail.com</a> with questions.</p>
+            <p>FAQs are temporarily unavailable. Contact <a href="mailto:helixed.org@gmail.com">helixed.org@gmail.com</a> with questions.</p>
         {/if}
         {#each data.faqs as faq}
             <FaqCard question={faq.question} answer={faq.answer} />

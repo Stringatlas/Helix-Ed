@@ -1,6 +1,7 @@
 <script lang="ts">
     import { tick } from 'svelte';
     import type { PageData } from './$types';
+    import Seo from '$lib/components/Seo.svelte';
     import Bracket from '$lib/components/Bracket.svelte';
     import Podium from '$lib/components/Podium.svelte';
 
@@ -30,10 +31,11 @@
     }
 </script>
 
-<svelte:head>
-    <title>{eventData?.name ?? 'Results'} · BioBrawl results</title>
-    <meta name="description" content={`Results and participation record for ${eventData?.name ?? 'BioBrawl'}.`} />
-</svelte:head>
+<Seo
+    title="{(eventData?.name ?? 'BioBrawl').replace(/Bio Brawl/g, 'BioBrawl')} Results | BioBrawl by HelixEd"
+    description={`Results and participation record for ${eventData?.name ?? 'BioBrawl'}.`}
+    path={`/results/${snapshot?.eventID ?? legacy?.year}`}
+/>
 
 <main class="results-page">
         <header class="page-header">

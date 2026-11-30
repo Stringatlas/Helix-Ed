@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import Seo from '$lib/components/Seo.svelte';
 	import LiveResults from '$lib/components/LiveResults.svelte';
 	import { createLiveClient, type LiveState } from '$lib/public/live-client';
 	import type { PageData } from './$types';
@@ -19,10 +20,11 @@
 	});
 </script>
 
-<svelte:head>
-	<title>{data.event?.name ?? 'BioBrawl'} · Live results</title>
-	<meta name="description" content="Verified BioBrawl standings and elimination brackets, with update status and permanent results archives." />
-</svelte:head>
+<Seo
+	title="{data.event?.name ?? 'BioBrawl'} Live Results"
+	description="Verified BioBrawl standings and elimination brackets, with update status and permanent results archives."
+	path="/live"
+/>
 
 <div class="live-page"><LiveResults event={data.event} snapshot={data.snapshot} {state} {now} {visitorZone} /></div>
 
