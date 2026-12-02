@@ -1,93 +1,189 @@
-<script>
-    import instaIcon from "$lib/images/icons/instagram.png";
-    import fbIcon from "$lib/images/icons/facebook.png";
-    import linkedIcon from "$lib/images/icons/linkedin.png";
+<script lang="ts">
+    import { onMount } from "svelte";
+    import { resolveBioBrawlLink } from "$lib/util";
 
-    let instagram = "https://www.instagram.com/realhelixed";
-    let linkedin = "https://www.linkedin.com/company/102697298/";
-    let facebook = "https://www.facebook.com/profile.php?id=61563365050376";
+    let bioBrawlLink = "https://biobrawl.helix-ed.org";
+    onMount(() => {
+        bioBrawlLink = resolveBioBrawlLink(bioBrawlLink);
+    });
+
+    const instagram = "https://www.instagram.com/realhelixed";
+    const linkedin = "https://www.linkedin.com/company/102697298/";
+    const facebook = "https://www.facebook.com/profile.php?id=61563365050376";
 
     const currentYear = new Date().getFullYear();
-    
+
     // Obfuscated email to prevent spam bots
-    const emailUser = 'helix-ed.org';
-    const emailDomain = 'gmail.com';
-    let emailAddress = '';
-    
+    const emailUser = "helixed.org";
+    const emailDomain = "gmail.com";
+
     // Construct email on client-side to avoid plain text in HTML
     function revealEmail() {
-        emailAddress = `${emailUser}@${emailDomain}`;
-        window.location.href = `mailto:${emailAddress}`;
+        window.location.href = `mailto:${emailUser}@${emailDomain}`;
     }
 </script>
 
-<section>
-    <div id="social">
-        <hr />
-        <a href={linkedin}><img src={linkedIcon} alt="HelixEd LinkedIn" /></a>
-        <a href={instagram}><img src={instaIcon} alt="HelixEd Instagram" /></a>
-        <a href={facebook}><img src={fbIcon} alt="HelixEd Facebook" /></a>
-        <hr />
-    </div>
-
-    <div class="credit">
-        <div>
-            <a href="/privacy-policy" style="margin-right: 1rem">Privacy Policy</a>
-            <a href="/attributions">Attributions</a>
-            <p>Contact: <button class="email-link" on:click={revealEmail} type="button">helix-ed.org@gmail.com</button></p>
-            <p>&copy; {currentYear} HelixEd. All rights reserved. Website by <a href="https://github.com/Stringatlas">Kevin Zhang</a></p>
+<footer>
+    <div class="top">
+        <div class="brand">
+            <p class="name">HelixEd</p>
+            <p class="blurb">
+                Student-run STEM education for middle and high school students. Summer science courses and the annual BioBrawl biology competition.
+            </p>
+        </div>
+        <div class="columns">
+            <div class="col">
+                <h2>Programs</h2>
+                <a href="/#courses">Summer courses</a>
+                <a href="/enroll">Enroll</a>
+                <a href={bioBrawlLink}>BioBrawl ↗</a>
+            </div>
+            <div class="col">
+                <h2>HelixEd</h2>
+                <a href="/about-us">About us</a>
+                <a href="/contact">Contact</a>
+                <a href="/recruiting">Recruiting</a>
+            </div>
+            <div class="col">
+                <h2>Follow</h2>
+                <a href={instagram}>Instagram</a>
+                <a href={linkedin}>LinkedIn</a>
+                <a href={facebook}>Facebook</a>
+            </div>
         </div>
     </div>
-</section>
+    <p class="bottom">
+        Contact: <button class="email-link" on:click={revealEmail} type="button">helixed.org@gmail.com</button>
+        <span class="sep">·</span> &copy; {currentYear} HelixEd
+        <span class="sep">·</span> Website by <a href="https://github.com/Stringatlas">Kevin Zhang</a>
+        <span class="sep">·</span> <a href="/privacy-policy">Privacy Policy</a>
+        <span class="sep">·</span> <a href="/attributions">Attributions</a>
+    </p>
+</footer>
 
 <style lang="scss">
-    #social {
+    footer {
+        box-sizing: border-box;
+        background: #cfe3c9;
+        border-top: 1px solid $border-nav;
+        color: $ink-soft;
+        padding: 48px $section-x;
+
+        @media (max-width: $mobile-width) {
+            padding: 40px 20px;
+        }
+    }
+
+    .top,
+    .bottom {
+        max-width: 1240px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .top {
         display: flex;
-        flex-direction: row;
-        align-items: center;
+        flex-wrap: wrap;
+        gap: 32px;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
 
-        gap: 16px;
-        img {
-            // background-color: rgb(90, 97, 97);
-            filter: invert(75%);
-            height: 40px;
-        }
+    .brand {
+        max-width: 360px;
+    }
 
-        hr {
-            flex: 1;
+    .name {
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 800;
+        color: $ink;
+    }
+
+    .blurb {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .columns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 48px;
+        font-size: 14px;
+        line-height: 2;
+
+        @media (max-width: $mobile-width) {
+            gap: 28px 36px;
         }
     }
 
-    * {
-        color: rgb(222, 222, 222);
-    }
+    .col {
+        display: flex;
+        flex-direction: column;
 
-    section {
-        background-color: rgb(55, 62, 65);
-        padding: 16px;
-
-        .credit {
-            text-align: center;
+        h2 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 700;
             line-height: 2;
+            color: $ink;
         }
     }
-    
+
+    a {
+        color: $ink-soft;
+        text-decoration: none;
+
+        &:hover {
+            color: $green-text;
+            text-decoration: underline;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $green-text;
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+    }
+
+    .bottom {
+        margin-top: 32px;
+        margin-bottom: 0;
+        padding-top: 20px;
+        border-top: 1px solid $border-nav;
+        font-size: 13px;
+        line-height: 1.8;
+        color: $ink-muted;
+
+        a,
+        .email-link {
+            color: $ink-muted;
+
+            &:hover {
+                color: $green-text;
+            }
+        }
+    }
+
+    .sep {
+        margin: 0 2px;
+    }
+
     .email-link {
         background: none;
         border: none;
-        color: rgb(222, 222, 222);
-        text-decoration: underline;
-        cursor: pointer;
         padding: 0;
         font: inherit;
-        transition: opacity 0.2s ease;
-        
+        text-decoration: underline;
+        cursor: pointer;
+
         &:hover {
-            opacity: 0.8;
+            color: $green-text;
         }
-        
-        &:focus {
-            outline: 2px solid rgba(222, 222, 222, 0.5);
+
+        &:focus-visible {
+            outline: 2px solid $green-text;
             outline-offset: 2px;
         }
     }

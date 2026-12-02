@@ -35,6 +35,10 @@
         width: 100%;
     }
 
+    :global(section[id]) {
+        scroll-margin-top: $nav-height;
+    }
+
     main {
         min-height: calc(100vh - $nav-height);
     }
@@ -42,6 +46,19 @@
     * {
         margin: 0;
         padding: 0;
+    }
+
+    // Global reduced-motion guard (UI-REDESIGN-PLAN.md §1.2). JS-driven motion
+    // must additionally check matchMedia itself.
+    @media (prefers-reduced-motion: reduce) {
+        :global(*),
+        :global(*::before),
+        :global(*::after) {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
     }
 
     main {
