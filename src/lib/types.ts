@@ -27,6 +27,7 @@ export interface EventData {
     registration?: {
         opens?: string;
         closes?: string;
+        closesAt?: string;
         link?: string;
         alternativeLink?: string;
         isOpen?: boolean;

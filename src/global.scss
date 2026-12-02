@@ -115,3 +115,13 @@ a {
 
 .text-muted { color: $text-muted; }
 .text-secondary { color: $text-secondary; }
+// Global reduced-motion guard (UI-REDESIGN-PLAN.md). JS-driven motion must
+// additionally check matchMedia('(prefers-reduced-motion: reduce)') itself.
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
