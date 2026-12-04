@@ -33,8 +33,17 @@
                     {#if course.dates}
                         <span><CoursePageGlyph name="calendar" />{course.dates}</span>
                     {/if}
+                    {#if course.meetingDays}
+                        <span><CoursePageGlyph name="clock" />{course.meetingDays}</span>
+                    {/if}
                     {#if course.classFormat}
                         <span><CoursePageGlyph name="video" />{course.classFormat}</span>
+                    {/if}
+                    {#if course.classCount}
+                        <span><CoursePageGlyph name="book" />{course.classCount} classes</span>
+                    {/if}
+                    {#if course.gradeLevel}
+                        <span><CoursePageGlyph name="cap" />{course.gradeLevel}</span>
                     {/if}
                 </div>
             </div>

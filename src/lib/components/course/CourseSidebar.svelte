@@ -15,7 +15,7 @@
 
     // Course lists instructors by name, in Sanity order. Match against the
     // full instructor list, falling back to teachers/TAs.
-    $: pool = [...$instructors, ...$teachers, ...$tas];
+    $: pool = [...$instructors, ...$teachers, ...$tas].filter((i: Instructor) => i.role !== "Mascot");
     $: people = (course.instructors ?? [])
         .map((n) => String(n).trim())
         .filter(Boolean)

@@ -19,6 +19,15 @@
             <p class="lead">{course.description}</p>
         {/if}
         <div class="facts">
+            {#if course.level}
+                <div class="fact">
+                    <span class="ic"><CoursePageGlyph name="book" /></span>
+                    <div>
+                        <p class="k">Level</p>
+                        <p class="v">{course.level}</p>
+                    </div>
+                </div>
+            {/if}
             {#if course.studentDescription}
                 <div class="fact">
                     <span class="ic"><CoursePageGlyph name="cap" /></span>

@@ -1,25 +1,32 @@
 <script lang="ts">
     import { reveal } from "$lib/actions/reveal";
     import type { Instructor } from "$lib/types";
-    import { instructors, officers, tas, teachers } from "$lib/stores/stores";
+    import { biobrawlCommittee, instructors, mascots, officers, pastMembers, tas, teachers } from "$lib/stores/stores";
     import TeamCard from "./TeamCard.svelte";
 
-    type Tab = "lead" | "inst" | "ta";
+    type Tab = "lead" | "inst" | "ta" | "bb" | "past";
     let active: Tab = "lead";
 
     const byOrder = (list: Instructor[]) => [...list].sort((a, b) => (a.sortOrder || 999) - (b.sortOrder || 999));
 
-    $: leadership = byOrder($officers);
+    // Mascots (Timmy) sit at the end of Leadership.
+    $: leadership = [...byOrder($officers), ...byOrder($mascots)];
     $: teaching = byOrder($teachers.filter((i) => !i.officer));
     $: assistants = byOrder($tas);
+    $: committee = byOrder($biobrawlCommittee);
+    $: past = byOrder($pastMembers);
     $: groups = {
         lead: { label: "Leadership", people: leadership },
         inst: { label: "Instructors", people: teaching },
         ta: { label: "TAs", people: assistants },
+        bb: { label: "BioBrawl Committee", people: committee },
+        past: { label: "Past Members", people: past },
     } as Record<Tab, { label: string; people: Instructor[] }>;
     $: loaded = $instructors.length > 0;
 
-    const tabs: Tab[] = ["lead", "inst", "ta"];
+    // The first three tabs always show; BioBrawl Committee and Past Members only when they have people.
+    $: tabs = (["lead", "inst", "ta", "bb", "past"] as Tab[]).filter((t) => t === "lead" || t === "inst" || t === "ta" || groups[t].people.length > 0);
+    $: if (!tabs.includes(active)) active = "lead";
 </script>
 
 <section id="team">

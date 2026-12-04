@@ -12,6 +12,9 @@ export type Instructor = {
     imageUrl: string;
     image?: { alt: string };
     sortOrder?: number;
+    achievements?: Array<string>;
+    teamGroups?: Array<string>;
+    pastMember?: boolean;
 };
 
 export type Course = {
@@ -31,6 +34,10 @@ export type Course = {
     instructors: Array<String>;
     refundPolicy: string;
     classFormat: string;
+    gradeLevel?: string;
+    classCount?: number;
+    meetingDays?: string;
+    level?: string;
 };
 
 // Deprecated types

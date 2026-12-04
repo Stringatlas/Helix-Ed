@@ -18,6 +18,7 @@
     <div class="body">
         <div class="status">
             <span class="pill"><span class="dot"></span>Registration open</span>
+            {#if course.gradeLevel}<span class="grade">{course.gradeLevel}</span>{/if}
         </div>
         <h3>{course.title}</h3>
         {#if course.content}<p class="desc">{course.content}</p>{/if}
@@ -26,6 +27,18 @@
                 <span>
                     <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="40" width="176" height="176" rx="8" /><path d="M176,24V56M80,24V56M40,88H216" /></svg>
                     {course.dates}
+                </span>
+            {/if}
+            {#if course.meetingDays}
+                <span>
+                    <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="128" cy="128" r="96" /><polyline points="128 72 128 128 184 128" /></svg>
+                    {course.meetingDays}
+                </span>
+            {/if}
+            {#if course.classCount}
+                <span>
+                    <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M128 88a32 32 0 0 1 32-32h72v144h-72a32 32 0 0 0-32 32" /><path d="M24 200h72a32 32 0 0 1 32 32V88a32 32 0 0 0-32-32H24Z" /></svg>
+                    {course.classCount} classes
                 </span>
             {/if}
             {#if course.classFormat}
@@ -100,6 +113,17 @@
         @media (max-width: $mobile-width) {
             padding: 24px 20px;
         }
+    }
+    .status {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .grade {
+        font-size: 14px;
+        font-weight: 600;
+        color: $ink-faint;
     }
     .pill {
         display: inline-flex;

@@ -10,12 +10,16 @@
 
     let flipped = false;
 
-    $: roleLabel = [
-        (person.subjects ?? []).map(capitalizeFirstLetter).join(", "),
-        person.role === "TA" ? "TA" : "Instructor",
-    ]
-        .filter(Boolean)
-        .join(" ");
+    // Mascots (Timmy): no school or role line, just the tag and blurb.
+    $: mascot = person.role === "Mascot";
+    $: roleLabel = mascot
+        ? ""
+        : [
+              (person.subjects ?? []).map(capitalizeFirstLetter).join(", "),
+              person.role === "TA" ? "TA" : "Instructor",
+          ]
+              .filter(Boolean)
+              .join(" ");
     $: tag = person.additionalRole?.trim();
     // Sanity's CDN resizes on the fly; cards never show more than ~600px wide.
     $: photo = person.imageUrl ? `${person.imageUrl}?w=640&auto=format&fit=max` : undefined;
@@ -55,7 +59,7 @@
             {/if}
             <div class="panel">
                 <h4>{person.name}</h4>
-                {#if person.school}
+                {#if person.school && !mascot}
                     <p class="sch">
                         <span aria-hidden="true">
                             <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"
@@ -68,7 +72,7 @@
                     <div>
                         <div class="pad">
                             {#if tag}<p class="tag">{tag}</p>{/if}
-                            <p class="sub" class:flush={!tag}>{roleLabel}</p>
+                            {#if roleLabel}<p class="sub" class:flush={!tag}>{roleLabel}</p>{/if}
                             {#if person.bio}<p class="blurb">{person.bio}</p>{/if}
                             <p class="hint">Click to read more <span aria-hidden="true">→</span></p>
                         </div>

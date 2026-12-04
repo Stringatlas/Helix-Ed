@@ -33,6 +33,13 @@
             {#if person?.school}<p class="school">{person.school}</p>{/if}
         </div>
     </div>
+    {#if person?.achievements?.length}
+        <div class="badges">
+            {#each person.achievements as a, i}
+                <span class="badge" class:blue={i === 0}>{a}</span>
+            {/each}
+        </div>
+    {/if}
     {#if person?.bio}
         <button type="button" class="bio-toggle" aria-expanded={showBio} on:click={() => (showBio = !showBio)}>
             {showBio ? "Hide bio" : "Read bio"}
@@ -88,6 +95,24 @@
     .school {
         font-size: 14px;
         color: $ink-muted;
+    }
+    .badges {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+    }
+    .badge {
+        padding: 5px 10px;
+        border-radius: $radius-pill;
+        background: $surface-tint;
+        color: #166534;
+        font-size: 12px;
+        font-weight: 700;
+        &.blue {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
     }
     .bio-toggle {
         @include invisible-button;
