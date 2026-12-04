@@ -9,7 +9,6 @@
 
 <section class="programs">
     <div class="inner">
-        <p class="eyebrow">What we do</p>
         <h2>Two ways to grow as a young scientist</h2>
         <div class="grid">
             <div class="card light" use:reveal>
@@ -21,7 +20,7 @@
                     </div>
                 </div>
                 <p class="text">
-                    Intro math, physics, chemistry, biology and economics, taught by university student volunteers. A strong foundation before the school year starts.
+                    <strong>Math, physics, chemistry, biology &amp; economics.</strong> A strong start before the school year.
                 </p>
                 <a class="link" href="/#courses">Explore summer courses →</a>
             </div>
@@ -50,10 +49,6 @@
     .inner {
         max-width: 1240px;
         margin: 0 auto;
-    }
-
-    .eyebrow {
-        @include eyebrow;
     }
 
     h2 {
@@ -152,8 +147,12 @@
     .text {
         margin: 0 0 24px;
         font-size: 17px;
-        line-height: 1.65;
+        line-height: 1.6;
         flex: 1;
+
+        strong {
+            color: $ink;
+        }
     }
 
     .link {

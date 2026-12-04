@@ -12,7 +12,7 @@
         </div>
         <div class="text">
             <h2>{registrationOpen ? BIOBRAWL_PROMO.headline : `BioBrawl ${BIOBRAWL_PROMO.year}`}</h2>
-            <p>{BIOBRAWL_PROMO.body}</p>
+            <p>{#each BIOBRAWL_PROMO.body as seg}{#if seg.em}<strong>{seg.t}</strong>{:else}{seg.t}{/if}{/each}</p>
             <div class="row">
                 <a class="bb-cta" href={BIOBRAWL_PROMO.url}>{registrationOpen ? "Details & registration" : "Learn about BioBrawl"} <span class="arrow">→</span></a>
                 {#if registrationOpen}
@@ -82,9 +82,14 @@
 
     p {
         margin: 0 0 24px;
-        font-size: 18px;
-        line-height: 1.7;
-        color: $border-nav;
+        font-size: 19px;
+        line-height: 1.5;
+        color: #d9efdf;
+
+        strong {
+            font-weight: 700;
+            color: $green-glow;
+        }
     }
 
     .row {

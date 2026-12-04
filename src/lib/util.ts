@@ -5,7 +5,13 @@ export function capitalizeFirstLetter(str: string) {
 export const BIOBRAWL_PROMO = {
     year: 2027,
     headline: "BioBrawl 2027 Registration Now Open!",
-    body: "Every winter, teams of middle and high school students compete online in a Science Bowl-style buzzer round and a biotech investment case. 2027 is our 4th year, after 34 teams from at least 3 states in the first three.",
+    body: [
+        { t: "A ", em: false },
+        { t: "buzzer round", em: true },
+        { t: " and a ", em: false },
+        { t: "biotech investment case", em: true },
+        { t: ", every winter.", em: false },
+    ],
     deadlineNote: "2027 registration is open until Jan 9",
     // Jan 9 2027, 11:59 PM PT
     registrationClosesAt: "2027-01-10T07:59:00Z",

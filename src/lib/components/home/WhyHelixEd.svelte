@@ -8,17 +8,23 @@
         {
             icon: GraduationCap,
             title: "Taught by university students",
-            text: "Our team is mostly pre-med UC Berkeley students with Science Bowl, USABO, EMT and research backgrounds. They remember being in your shoes.",
+            text: [
+                { t: "Mostly " },
+                { t: "pre-med UC Berkeley", tone: "ink" },
+                { t: " students who " },
+                { t: "remember being in your shoes", tone: "green" },
+                { t: "." },
+            ],
         },
         {
             icon: Lightbulb,
             title: "Beyond the classroom",
-            text: "From foundational courses to a real biology competition, students see where science can take them.",
+            text: [{ t: "From foundational courses to a real biology competition, students see where science can take them." }],
         },
         {
             icon: Rocket,
             title: "By students, for students",
-            text: "HelixEd started in high school as friends teaching friends, and it still runs on volunteers who want more kids in STEM.",
+            text: [{ t: "HelixEd started in high school as friends teaching friends, and it still runs on volunteers who want more kids in STEM." }],
         },
     ];
 </script>
@@ -34,7 +40,7 @@
                         <span class="icon"><svelte:component this={c.icon} size={30} /></span>
                         <h3>{c.title}</h3>
                     </div>
-                    <p>{c.text}</p>
+                    <p>{#each c.text as seg}{#if seg.tone}<strong class={seg.tone}>{seg.t}</strong>{:else}{seg.t}{/if}{/each}</p>
                 </div>
             {/each}
         </div>
@@ -100,7 +106,16 @@
     p {
         margin: 0;
         font-size: 16px;
-        line-height: 1.65;
+        line-height: 1.6;
         color: $ink-muted;
+    }
+    strong {
+        font-weight: 700;
+    }
+    .ink {
+        color: $ink;
+    }
+    .green {
+        color: #00a000;
     }
 </style>

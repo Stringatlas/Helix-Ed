@@ -246,9 +246,8 @@
                 <span class="sr-only">scientists, engineers, doctors and innovators</span>
             </h1>
             <p class="lede">
-                HelixEd is a student-run education organization that helps middle and high school students pursue
-                their passions in STEM, through summer science courses taught by university students and our annual
-                BioBrawl biology competition.
+                <strong>Summer science courses</strong> and the <strong>BioBrawl</strong> competition, run by
+                <strong class="ink">university students</strong> for grades 6–12.
             </p>
             <div class="hero-btns">
                 {#if biobrawlSeason}
@@ -438,11 +437,20 @@
     }
 
     .lede {
-        font-size: 20px;
-        line-height: 1.6;
+        font-size: 21px;
+        line-height: 1.55;
         color: $ink-soft;
         margin: 0 0 36px;
-        max-width: 620px;
+        max-width: 560px;
+
+        strong {
+            font-weight: 700;
+            color: #00a000;
+
+            &.ink {
+                color: $ink;
+            }
+        }
     }
 
     .hero-btns {
@@ -539,7 +547,7 @@
         padding: 6px 10px;
         min-height: 30px;
         cursor: pointer;
-        transition: all 0.25s ease;
+        transition: background 0.25s ease, border-color 0.25s ease;
 
         &.on {
             font-size: 14px;

@@ -24,9 +24,7 @@
     <div class="inner">
         <div class="head">
             <div class="intro">
-                <p class="eyebrow">Summer courses</p>
                 <h2>Start with the fundamentals</h2>
-                <p class="lede">Each course is taught by a university student who recently mastered the subject and knows what makes it click.</p>
             </div>
             <a href="/enroll" class="cta">See course details &amp; enroll <span class="arrow">→</span></a>
         </div>
@@ -66,19 +64,9 @@
     .intro {
         max-width: 680px;
     }
-    .eyebrow {
-        @include eyebrow;
-        margin: 0 0 10px;
-    }
     h2 {
         @include section-title;
         margin-bottom: 14px;
-    }
-    .lede {
-        margin: 0;
-        font-size: 18px;
-        line-height: 1.6;
-        color: $ink-muted;
     }
     .cta {
         @include cta(large);

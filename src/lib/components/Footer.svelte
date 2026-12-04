@@ -28,7 +28,7 @@
         <div class="brand">
             <p class="name">HelixEd</p>
             <p class="blurb">
-                Student-run STEM education for middle and high school students. Summer science courses and the annual BioBrawl biology competition.
+                Empowering future scientists in grades 6–12.
             </p>
         </div>
         <div class="columns">
