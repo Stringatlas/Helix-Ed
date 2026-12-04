@@ -1,281 +1,259 @@
 <script lang="ts">
-    import CourseCard from "$lib/components/CourseCard.svelte";
-    import { openCourses, closedCourses } from "$lib/stores/stores";
+    import { courses, openCourses, closedCourses } from "$lib/stores/stores";
+    import { reveal } from "$lib/actions/reveal";
+    import EnrollHero from "$lib/components/enroll/EnrollHero.svelte";
+    import OpenCourseCard from "$lib/components/enroll/OpenCourseCard.svelte";
+    import ClosedCourseCard from "$lib/components/enroll/ClosedCourseCard.svelte";
+    import EnrollCta from "$lib/components/enroll/EnrollCta.svelte";
+    import { subjectKey, subjectLabel, seasonYear } from "$lib/components/enroll/subjectTints";
+
+    // Selected subject key (case-insensitive), or null for "All".
+    let subject: string | null = null;
+
+    // Distinct subjects among closed courses, grouped by normalized key, sorted by label. Copies only.
+    $: subjects = [...new Map([...$closedCourses].filter((c) => subjectKey(c.subject)).map((c) => [subjectKey(c.subject), subjectLabel(c.subject)])).entries()]
+        .map(([key, label]) => ({ key, label }))
+        .sort((a, b) => a.label.localeCompare(b.label));
+    $: if (subject !== null && !subjects.some((s) => s.key === subject)) subject = null;
+    // Newest season first; undated courses last; ties keep the original order.
+    $: sortedClosed = [...$closedCourses]
+        .map((c, i) => ({ c, i, y: seasonYear(c.season) ?? -Infinity }))
+        .sort((a, b) => b.y - a.y || a.i - b.i)
+        .map((x) => x.c);
+    $: shownClosed = sortedClosed.filter((c) => subject === null || subjectKey(c.subject) === subject);
+    $: loaded = $courses.length > 0;
+    $: sharedFormat = $openCourses.find((c) => c.classFormat)?.classFormat;
 </script>
 
+<svelte:head>
+    <title>Summer courses | HelixEd</title>
+</svelte:head>
+
 <main>
-    <section id="hero-section">
-        <div class="hero-content">
-            <h1>Our Courses</h1>
-            <h2>Discover your passion through our expertly crafted curriculum</h2>
-            <p>Join students from around the world in our interactive, engaging courses taught by instructors from top universities.</p>
-        </div>
-    </section>
+    <EnrollHero classFormat={sharedFormat} />
 
-    <section id="courses-section">
-        <div class="courses-container">
-            {#if $openCourses.length > 0}
-                <div class="courses-group">
-                    <h3 class="group-title">
-                        <span class="status-indicator open"></span>
-                        Registration Open
-                    </h3>
-                    <div class="courses-grid">
-                        {#each $openCourses as course}
-                            <CourseCard courseData={course} />
-                        {/each}
-                    </div>
+    <section class="group open">
+        <div class="inner">
+            <div class="group-head">
+                <div class="icon open-icon">
+                    <svg width="24" height="24" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="128" cy="128" r="96" /><path d="M172,104l-56,56-24-24" /></svg>
                 </div>
-            {/if}
-
-            {#if $closedCourses.length > 0}
-                <div class="courses-group">
-                    <h3 class="group-title">
-                        <span class="status-indicator closed"></span>
-                        Registration Closed
-                    </h3>
-                    <div class="courses-grid">
-                        {#each $closedCourses as course}
-                            <CourseCard courseData={course} />
-                        {/each}
-                    </div>
+                <div>
+                    <h2>Registration open</h2>
+                    <p class="count">
+                        {#if !loaded}Loading courses…{:else if $openCourses.length === 0}No courses open right now{:else}{$openCourses.length} {$openCourses.length === 1 ? "course" : "courses"}{/if}
+                    </p>
                 </div>
-            {/if}
-        </div>
-
-        <div class="enrollment-cta">
-            <h3>Ready to start your learning journey?</h3>
-            <p>Have questions about our courses? Want to learn more about what makes Helix-Ed special?</p>
-            <div class="cta-buttons">
-                <a href="/contact" class="cta-button primary">Contact Us</a>
-                <a href="/about-us" class="cta-button secondary">Learn More</a>
             </div>
+            {#if $openCourses.length > 0}
+                <div class="stack">
+                    {#each $openCourses as course (course.slug.current)}
+                        <div use:reveal><OpenCourseCard {course} /></div>
+                    {/each}
+                </div>
+            {:else if loaded}
+                <div class="empty">
+                    <div class="empty-icon">
+                        <svg width="36" height="36" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="40" width="176" height="176" rx="8" /><path d="M176,24V56M80,24V56M40,88H216" /></svg>
+                    </div>
+                    <div class="empty-copy">
+                        <h3>New courses are on the way</h3>
+                        <p>Nothing is open for registration right now. Get in touch and we will let you know when the next courses open.</p>
+                    </div>
+                    <a href="/contact" class="empty-cta">Contact us</a>
+                </div>
+            {/if}
         </div>
     </section>
+
+    <section class="group closed">
+        <div class="inner">
+            <div class="group-head spread">
+                <div class="group-title">
+                    <div class="icon closed-icon">
+                        <svg width="24" height="24" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="104" width="176" height="112" rx="8" /><path d="M88,104V56a40,40,0,0,1,80,0v48" /></svg>
+                    </div>
+                    <div>
+                        <h2>Registration closed</h2>
+                        <p class="count">Registration has ended for these. Check back for future offerings.</p>
+                    </div>
+                </div>
+                {#if subjects.length > 1}
+                    <div class="chips" role="group" aria-label="Filter past courses by subject">
+                        <button type="button" class="chip" class:on={subject === null} aria-pressed={subject === null} on:click={() => (subject = null)}>All</button>
+                        {#each subjects as s (s.key)}
+                            <button type="button" class="chip" class:on={subject === s.key} aria-pressed={subject === s.key} on:click={() => (subject = s.key)}>{s.label}</button>
+                        {/each}
+                    </div>
+                {/if}
+            </div>
+            {#if shownClosed.length > 0}
+                <div class="grid">
+                    {#each shownClosed as course (course.slug.current)}
+                        <ClosedCourseCard {course} />
+                    {/each}
+                </div>
+            {:else if loaded}
+                <p class="none">No past courses to show.</p>
+            {/if}
+        </div>
+    </section>
+
+    <EnrollCta />
 </main>
 
 <style lang="scss">
     main {
-        background: linear-gradient(135deg, $background-color 0%, rgba($primary, 0.05) 50%, rgba($secondary, 0.1) 100%);
-        min-height: calc(100vh - $nav-height);
-        padding: 0;
+        background: $surface;
+        color: $ink;
     }
-
-    #hero-section {
-        padding: 4rem 2rem;
+    .group {
+        &.open {
+            @include section(32px, 24px);
+        }
+        &.closed {
+            @include section(56px, 96px);
+        }
+    }
+    .inner {
+        max-width: 1240px;
+        margin: 0 auto;
+    }
+    .group-head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 22px;
+        &.spread {
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+    }
+    .group-title {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+    .icon {
         display: flex;
         align-items: center;
         justify-content: center;
-        text-align: center;
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-        
-        .hero-content {
-            max-width: 800px;
-            
-            h1 {
-                font-size: 3.5rem;
-                margin-bottom: 1.5rem;
-                color: $accent;
-                font-weight: 700;
-                position: relative;
-                
-                &::after {
-                    content: '';
-                    position: absolute;
-                    bottom: -15px;
-                    left: 50%;
-                    transform: translateX(-50%);
-                    width: 100px;
-                    height: 4px;
-                    background: linear-gradient(90deg, $primary 0%, $secondary 100%);
-                    border-radius: 2px;
-                }
-            }
-            
-            h2 {
-                font-size: 1.5rem;
-                color: lighten($accent, 20%);
-                margin-bottom: 1.5rem;
-                font-weight: 400;
-                line-height: 1.4;
-            }
-            
-            p {
-                font-size: 1.1rem;
-                color: $text-color;
-                line-height: 1.6;
-                margin-bottom: 0;
-                opacity: 0.9;
-            }
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        &.open-icon {
+            background: #dcfce7;
+            color: #15803d;
+        }
+        &.closed-icon {
+            background: #e7ece6;
+            color: $ink-muted;
         }
     }
-
-    #courses-section {
-        padding: 4rem 2rem;
-        
-        .courses-container {
-            max-width: 1200px;
-            margin: 0 auto;
+    h2 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 800;
+        color: $ink;
+        @media (max-width: $mobile-width) {
+            font-size: 24px;
         }
     }
-
-    .courses-group {
-        margin-bottom: 4rem;
-        
-        .group-title {
-            display: flex;
-            align-items: center;
-            font-size: 2rem;
-            font-weight: 600;
-            color: $accent;
-            margin-bottom: 2rem;
-            padding-bottom: 1rem;
-            border-bottom: 2px solid rgba($primary, 0.2);
-            
-            .status-indicator {
-                width: 16px;
-                height: 16px;
-                border-radius: 50%;
-                margin-right: 1rem;
-                
-                &.open {
-                    background: linear-gradient(135deg, $primary, lighten($primary, 20%));
-                    box-shadow: 0 0 10px rgba($primary, 0.3);
-                }
-                
-                &.closed {
-                    background: linear-gradient(135deg, #ef4444, #f87171);
-                    box-shadow: 0 0 10px rgba(#ef4444, 0.3);
-                }
-            }
+    .count {
+        margin: 2px 0 0;
+        font-size: 15px;
+        color: $ink-faint;
+    }
+    .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
+        gap: 18px;
+    }
+    .none {
+        margin: 0;
+        color: $ink-faint;
+    }
+    .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .chip {
+        font: inherit;
+        font-weight: 600;
+        font-size: 15px;
+        min-height: 44px;
+        padding: 0 18px;
+        border-radius: $radius-pill;
+        border: 1px solid $border-nav;
+        background: #fff;
+        color: $ink;
+        cursor: pointer;
+        transition: background 0.2s ease;
+        &:hover {
+            background: $surface-tint;
         }
-        
-        .courses-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
+        &.on {
+            background: $ink;
+            border-color: $ink;
+            color: #fff;
+        }
+        &:focus-visible {
+            outline: 3px solid $green-text;
+            outline-offset: 2px;
         }
     }
-
-    .enrollment-cta {
-        margin-top: 5rem;
-        padding: 3rem;
-        background: rgba(255, 255, 255, 0.7);
-        border-radius: 20px;
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        text-align: center;
-        max-width: 800px;
-        margin-left: auto;
-        margin-right: auto;
-        
+    .empty {
+        background: #fff;
+        border: 1.5px dashed #86efac;
+        border-radius: $radius-panel;
+        padding: 44px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px;
+        align-items: center;
+        @media (max-width: $mobile-width) {
+            padding: 28px 20px;
+            gap: 20px;
+        }
+    }
+    .empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 80px;
+        height: 80px;
+        border-radius: 22px;
+        background: $surface-tint;
+        color: #007a00;
+    }
+    .empty-copy {
+        flex: 1 1 380px;
         h3 {
-            font-size: 2rem;
-            color: $accent;
-            margin-bottom: 1rem;
-            font-weight: 600;
+            margin: 0 0 8px;
+            font-size: 26px;
+            font-weight: 800;
         }
-        
         p {
-            font-size: 1.1rem;
-            color: $text-color;
-            margin-bottom: 2rem;
+            margin: 0;
+            font-size: 17px;
             line-height: 1.6;
-            opacity: 0.9;
-        }
-        
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        
-        .cta-button {
-            text-decoration: none;
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            
-            &.primary {
-                @include button-primary;
-            }
-            
-            &.secondary {
-                @include button-secondary;
-            }
-            
-            &:hover {
-                transform: translateY(-2px);
-            }
+            color: $ink-muted;
         }
     }
-
-    @media (max-width: $mobile-width) {
-        #hero-section {
-            padding: 3rem 1.5rem;
-            
-            .hero-content {
-                h1 {
-                    font-size: 2.5rem;
-                    margin-bottom: 1rem;
-                }
-                
-                h2 {
-                    font-size: 1.3rem;
-                    margin-bottom: 1rem;
-                }
-                
-                p {
-                    font-size: 1rem;
-                }
-            }
-        }
-        
-        #courses-section {
-            padding: 2rem 1rem;
-        }
-        
-        .courses-group {
-            .group-title {
-                font-size: 1.5rem;
-                margin-bottom: 1.5rem;
-            }
-            
-            .courses-grid {
-                display: flex;
-                flex-direction: column;
-                gap: 1rem;
-            }
-        }
-        
-        .enrollment-cta {
-            padding: 2rem 1.5rem;
-            margin-top: 3rem;
-            
-            h3 {
-                font-size: 1.5rem;
-            }
-            
-            p {
-                font-size: 1rem;
-            }
-            
-            .cta-buttons {
-                flex-direction: column;
-                align-items: center;
-                
-                .cta-button {
-                    width: 100%;
-                    max-width: 250px;
-                }
-            }
-        }
+    .empty-cta {
+        @include cta(large);
+        font-size: 16px;
+        padding: 14px 28px;
     }
 </style>
