@@ -5,27 +5,34 @@
     import { page } from "$app/stores";
     import { derived } from "svelte/store";
     import { onMount } from "svelte";
+    import "$lib/styles/pipette-cursor.css";
 
     const isBioBrawl = derived(page, ($page) => {
         return $page.url.pathname.startsWith("/bio-brawl");
     });
+
+    // The redesign's micropipette cursor covers the whole homepage, nav and
+    // footer included, as in the design.
+    $: isHome = $page.url.pathname === "/";
 
     onMount(() => {
         document.title = "Helix-Ed";
     });
 </script>
 
-<section id="nav">
-    <Navbar />
-</section>
+<div class:pipette={isHome}>
+    <section id="nav">
+        <Navbar />
+    </section>
 
-<main>
-    <slot></slot>
-</main>
+    <main>
+        <slot></slot>
+    </main>
 
-<section id="footer">
-    <Footer />
-</section>
+    <section id="footer">
+        <Footer />
+    </section>
+</div>
 
 <style lang="scss">
     #nav {
