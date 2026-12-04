@@ -2,27 +2,38 @@
     import Navbar from "$lib/components/Navbar.svelte";
     import Footer from "$lib/components/Footer.svelte";
 
+    import JsonLd from "$lib/components/JsonLd.svelte";
     import { page } from "$app/stores";
-    import { derived } from "svelte/store";
     import { onMount } from "svelte";
+    import { seedUICopy } from "$lib/stores/stores";
     import "$lib/styles/pipette-cursor.css";
+    import type { LayoutData } from "./$types";
 
-    const isBioBrawl = derived(page, ($page) => {
-        return $page.url.pathname.startsWith("/bio-brawl");
-    });
+    export let data: LayoutData;
+
+    onMount(() => seedUICopy(data.uiCopy));
 
     // The redesign's micropipette cursor covers the whole homepage, nav and
     // footer included, as in the design.
     $: isHome = $page.url.pathname === "/";
-
-    onMount(() => {
-        document.title = "Helix-Ed";
-    });
 </script>
+
+<JsonLd data={{
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Helix-Ed",
+    url: "https://helix-ed.org/",
+    logo: "https://helix-ed.org/logo.png",
+    sameAs: [
+        "https://www.instagram.com/realhelixed",
+        "https://www.linkedin.com/company/102697298/",
+        "https://www.facebook.com/profile.php?id=61563365050376",
+    ],
+}} />
 
 <div class:pipette={isHome}>
     <section id="nav">
-        <Navbar />
+        <Navbar featuredSubjects={data.uiCopy.featuredSubjects} />
     </section>
 
     <main>

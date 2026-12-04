@@ -1,10 +1,10 @@
 <script lang="ts">
     import type { Course, Instructor } from "$lib/types";
-    import { instructors, teachers, tas } from "$lib/stores/stores";
     import CoursePageGlyph from "$lib/components/icons/CoursePageGlyph.svelte";
     import CourseInstructor from "./CourseInstructor.svelte";
 
     export let course: Course;
+    export let instructors: Instructor[] = [];
 
     // Obfuscated, as in Footer.svelte
     const emailUser = "helixed.org";
@@ -14,8 +14,8 @@
     }
 
     // Course lists instructors by name, in Sanity order. Match against the
-    // full instructor list, falling back to teachers/TAs.
-    $: pool = [...$instructors, ...$teachers, ...$tas].filter((i: Instructor) => i.role !== "Mascot");
+    // full instructor list.
+    $: pool = instructors.filter((i: Instructor) => i.role !== "Mascot");
     $: people = (course.instructors ?? [])
         .map((n) => String(n).trim())
         .filter(Boolean)

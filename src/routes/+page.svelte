@@ -5,13 +5,20 @@
     import ProgramCards from "$lib/components/home/ProgramCards.svelte";
     import CourseGrid from "$lib/components/home/CourseGrid.svelte";
     import WhyHelixEd from "$lib/components/home/WhyHelixEd.svelte";
+    import Seo from "$lib/components/Seo.svelte";
+    import { page } from "$app/stores";
 </script>
+
+<Seo
+    title="Helix-Ed | University-Led Education for Academic Success"
+    description="Affordable, high-level education from university students for middle and high school students in science, math, and more!"
+/>
 
 <div class="home">
     <KaryotypeHero />
     <BioBrawlPromo />
     <ProgramCards />
-    <CourseGrid />
+    <CourseGrid featuredSubjects={$page.data.uiCopy?.featuredSubjects ?? []} />
     <WhyHelixEd />
 </div>
 

@@ -22,7 +22,11 @@ export function isBioBrawlRegistrationOpen(now: Date = new Date()): boolean {
     return now.getTime() < new Date(BIOBRAWL_PROMO.registrationClosesAt).getTime();
 }
 
-// Client-only: BioBrawl is served from /bio-brawl on localhost, the subdomain in production.
+// BioBrawl is a separate app on the `biobrawl` branch, deployed to the subdomain.
+// Locally, run it with `vite dev --port 5174` from a checkout of that branch.
+export const BIOBRAWL_LOCAL_URL = "http://localhost:5174";
+
+// Client-only: the local BioBrawl dev server on localhost, the subdomain in production.
 export function resolveBioBrawlLink(fallback: string = BIOBRAWL_PROMO.url): string {
-    return typeof window !== "undefined" && window.location.hostname.includes("localhost") ? "/bio-brawl" : fallback;
+    return typeof window !== "undefined" && window.location.hostname.includes("localhost") ? BIOBRAWL_LOCAL_URL : fallback;
 }

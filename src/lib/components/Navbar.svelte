@@ -1,7 +1,8 @@
 <script lang="ts">
     import { onMount } from "svelte";
-    import { featuredSubjects } from "$lib/stores/stores";
     import { capitalizeFirstLetter, resolveBioBrawlLink } from "$lib/util";
+
+    export let featuredSubjects: string[] = [];
 
     let bioBrawlLink = "https://biobrawl.helix-ed.org";
 
@@ -87,7 +88,7 @@
         <div id="nav-links" class="nav-links" class:active={mobileMenuOpen}>
             <div class="dropdown" bind:this={dropdownEl}>
                 <a href="/#courses" on:click={closeAll}>Summer courses</a>
-                {#if $featuredSubjects.length > 0}
+                {#if featuredSubjects.length > 0}
                     <button
                         class="chevron"
                         type="button"
@@ -101,7 +102,7 @@
                         </svg>
                     </button>
                     <ul id="subject-menu" class="dropdown-menu" class:active={isDropdownOpen}>
-                        {#each $featuredSubjects as subject}
+                        {#each featuredSubjects as subject}
                             <li><a href={`/subjects/${subject.toLowerCase()}`} on:click={closeAll}>{capitalizeFirstLetter(subject)}</a></li>
                         {/each}
                     </ul>

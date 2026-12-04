@@ -1,5 +1,9 @@
 <script lang="ts">
-    import { courses, openCourses, closedCourses } from "$lib/stores/stores";
+    import { onMount } from "svelte";
+    import Seo from "$lib/components/Seo.svelte";
+    import JsonLd from "$lib/components/JsonLd.svelte";
+    import { seedCourses } from "$lib/stores/stores";
+    import type { PageData } from "./$types";
     import { reveal } from "$lib/actions/reveal";
     import EnrollHero from "$lib/components/enroll/EnrollHero.svelte";
     import OpenCourseCard from "$lib/components/enroll/OpenCourseCard.svelte";
@@ -7,27 +11,47 @@
     import EnrollCta from "$lib/components/enroll/EnrollCta.svelte";
     import { subjectKey, subjectLabel, seasonYear } from "$lib/components/enroll/subjectTints";
 
+    export let data: PageData;
+
+    onMount(() => seedCourses(data.courses));
+
+    $: openCourses = data.openCourses;
+    $: closedCourses = data.closedCourses;
+
     // Selected subject key (case-insensitive), or null for "All".
     let subject: string | null = null;
 
     // Distinct subjects among closed courses, grouped by normalized key, sorted by label. Copies only.
-    $: subjects = [...new Map([...$closedCourses].filter((c) => subjectKey(c.subject)).map((c) => [subjectKey(c.subject), subjectLabel(c.subject)])).entries()]
+    $: subjects = [...new Map([...closedCourses].filter((c) => subjectKey(c.subject)).map((c) => [subjectKey(c.subject), subjectLabel(c.subject)])).entries()]
         .map(([key, label]) => ({ key, label }))
         .sort((a, b) => a.label.localeCompare(b.label));
     $: if (subject !== null && !subjects.some((s) => s.key === subject)) subject = null;
     // Newest season first; undated courses last; ties keep the original order.
-    $: sortedClosed = [...$closedCourses]
+    $: sortedClosed = [...closedCourses]
         .map((c, i) => ({ c, i, y: seasonYear(c.season) ?? -Infinity }))
         .sort((a, b) => b.y - a.y || a.i - b.i)
         .map((x) => x.c);
     $: shownClosed = sortedClosed.filter((c) => subject === null || subjectKey(c.subject) === subject);
-    $: loaded = $courses.length > 0;
-    $: sharedFormat = $openCourses.find((c) => c.classFormat)?.classFormat;
+        $: sharedFormat = openCourses.find((c) => c.classFormat)?.classFormat;
 </script>
 
-<svelte:head>
-    <title>Summer courses | HelixEd</title>
-</svelte:head>
+<Seo title="Our Courses | Helix-Ed" description="Explore Helix-Ed's expertly crafted curriculum — interactive courses taught by instructors from top universities." />
+
+<JsonLd data={{
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: [...openCourses, ...closedCourses].map((course, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: `https://helix-ed.org/classes/${encodeURIComponent(course.slug.current)}`,
+        item: {
+            "@type": "Course",
+            name: course.title,
+            description: course.description,
+            provider: { "@type": "Organization", name: "Helix-Ed", url: "https://helix-ed.org/" },
+        },
+    })),
+}} />
 
 <main>
     <EnrollHero classFormat={sharedFormat} />
@@ -41,17 +65,17 @@
                 <div>
                     <h2>Registration open</h2>
                     <p class="count">
-                        {#if !loaded}Loading courses…{:else if $openCourses.length === 0}No courses open right now{:else}{$openCourses.length} {$openCourses.length === 1 ? "course" : "courses"}{/if}
+                        {#if openCourses.length === 0}No courses open right now{:else}{openCourses.length} {openCourses.length === 1 ? "course" : "courses"}{/if}
                     </p>
                 </div>
             </div>
-            {#if $openCourses.length > 0}
+            {#if openCourses.length > 0}
                 <div class="stack">
-                    {#each $openCourses as course (course.slug.current)}
+                    {#each openCourses as course (course.slug.current)}
                         <div use:reveal><OpenCourseCard {course} /></div>
                     {/each}
                 </div>
-            {:else if loaded}
+            {:else}
                 <div class="empty">
                     <div class="empty-icon">
                         <svg width="36" height="36" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="40" width="176" height="176" rx="8" /><path d="M176,24V56M80,24V56M40,88H216" /></svg>
@@ -93,7 +117,7 @@
                         <ClosedCourseCard {course} />
                     {/each}
                 </div>
-            {:else if loaded}
+            {:else}
                 <p class="none">No past courses to show.</p>
             {/if}
         </div>

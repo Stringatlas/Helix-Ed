@@ -1,59 +1,42 @@
 <script lang="ts">
-    import { page } from "$app/stores";
     import { onMount } from "svelte";
-    import { courses } from "$lib/stores/stores";
-    import type { Course } from "$lib/types";
+    import Seo from "$lib/components/Seo.svelte";
+    import JsonLd from "$lib/components/JsonLd.svelte";
+    import { seedCourse } from "$lib/stores/stores";
     import CourseHero from "$lib/components/course/CourseHero.svelte";
     import CourseDetails from "$lib/components/course/CourseDetails.svelte";
     import CourseSidebar from "$lib/components/course/CourseSidebar.svelte";
-    import StatePanel from "$lib/components/course/StatePanel.svelte";
+    import type { PageData } from "./$types";
 
-    let slug: string | undefined;
-    let course: Course | undefined;
+    // The load function 404s an unknown slug (see +error.svelte), so course is always set.
+    export let data: PageData;
 
-    // The stores fill on the client. Until courses arrive we are "loading";
-    // if they never do (fetch failure), give up after a while and show the
-    // not-found state rather than spinning forever.
-    let gaveUp = false;
-    onMount(() => {
-        const t = setTimeout(() => (gaveUp = true), 10000);
-        return () => clearTimeout(t);
-    });
+    onMount(() => seedCourse(data.course));
 
-    $: slug = $page.params.slug;
-    $: course = $courses.find((c) => c.slug?.current == slug);
-    $: loaded = $courses.length > 0 || gaveUp;
+    $: course = data.course;
 </script>
 
-<svelte:head>
-    {#if course}<title>{course.title} {course.season ?? ""} | Helix-Ed</title>{/if}
-</svelte:head>
+<Seo
+    title={`${course.title}${course.season ? ` ${course.season}` : ""} | Helix-Ed`}
+    description={`${course.title} at Helix-Ed — ${course.description}`}
+    image={course.posterUrl || "https://helix-ed.org/logo.png"}
+/>
 
-{#if course}
-    <CourseHero {course} />
-    <section class="body">
-        <div class="inner">
-            <CourseDetails {course} />
-            <CourseSidebar {course} />
-        </div>
-    </section>
-{:else if !loaded}
-    <StatePanel busy>
-        Loading course
-        <svelte:fragment slot="body">One moment while we fetch the details.</svelte:fragment>
-    </StatePanel>
-{:else}
-    <StatePanel>
-        Course not found
-        <svelte:fragment slot="body">
-            Sorry, we couldn't find a course with the identifier: <strong>{slug}</strong>
-        </svelte:fragment>
-        <svelte:fragment slot="actions">
-            <a class="primary" href="/enroll">View all courses <span class="arrow">→</span></a>
-            <a class="ghost" href="/contact">Contact us</a>
-        </svelte:fragment>
-    </StatePanel>
-{/if}
+<JsonLd data={{
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: course.title,
+    description: course.description,
+    provider: { "@type": "Organization", name: "Helix-Ed", url: "https://helix-ed.org/" },
+}} />
+
+<CourseHero {course} />
+<section class="body">
+    <div class="inner">
+        <CourseDetails {course} />
+        <CourseSidebar {course} instructors={data.instructors} />
+    </div>
+</section>
 
 <style lang="scss">
     .body {

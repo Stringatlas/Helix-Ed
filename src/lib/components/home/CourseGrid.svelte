@@ -1,8 +1,9 @@
 <script lang="ts">
-    import { featuredSubjects } from "$lib/stores/stores";
     import { reveal } from "$lib/actions/reveal";
     import { capitalizeFirstLetter } from "$lib/util";
     import SubjectIcon from "$lib/components/icons/SubjectIcon.svelte";
+
+    export let featuredSubjects: string[] = [];
 
     const fallbackSubjects = ["Math", "Physics", "Chemistry", "Biology", "Economics"];
 
@@ -16,8 +17,8 @@
     };
     const neutral = { bg: "#eaf3e6", fg: "#007a00" };
 
-    $: hasData = !!$featuredSubjects && $featuredSubjects.length > 0;
-    $: subjects = hasData ? $featuredSubjects : fallbackSubjects;
+    $: hasData = featuredSubjects.length > 0;
+    $: subjects = hasData ? featuredSubjects : fallbackSubjects;
 </script>
 
 <section id="courses">

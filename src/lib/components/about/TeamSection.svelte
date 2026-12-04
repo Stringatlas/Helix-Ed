@@ -1,20 +1,26 @@
 <script lang="ts">
     import { reveal } from "$lib/actions/reveal";
     import type { Instructor } from "$lib/types";
-    import { biobrawlCommittee, instructors, mascots, officers, pastMembers, tas, teachers } from "$lib/stores/stores";
     import TeamCard from "./TeamCard.svelte";
+
+    export let instructors: Instructor[] = [];
 
     type Tab = "lead" | "inst" | "ta" | "bb" | "past";
     let active: Tab = "lead";
 
     const byOrder = (list: Instructor[]) => [...list].sort((a, b) => (a.sortOrder || 999) - (b.sortOrder || 999));
 
+    const isMascot = (i: Instructor) => i.role === "Mascot";
+    // Current people: not a mascot, not a past member.
+    $: current = instructors.filter((i) => !isMascot(i) && !i.pastMember);
+    $: mascots = instructors.filter((i) => isMascot(i) && !i.pastMember);
+
     // Mascots (Timmy) sit at the end of Leadership.
-    $: leadership = [...byOrder($officers), ...byOrder($mascots)];
-    $: teaching = byOrder($teachers.filter((i) => !i.officer));
-    $: assistants = byOrder($tas);
-    $: committee = byOrder($biobrawlCommittee);
-    $: past = byOrder($pastMembers);
+    $: leadership = [...byOrder(current.filter((i) => i.officer)), ...byOrder(mascots)];
+    $: teaching = byOrder(current.filter((i) => i.role === "Teacher" && !i.officer));
+    $: assistants = byOrder(current.filter((i) => i.role === "TA"));
+    $: committee = byOrder(current.filter((i) => i.teamGroups?.includes("biobrawlCommittee")));
+    $: past = byOrder(instructors.filter((i) => !isMascot(i) && i.pastMember));
     $: groups = {
         lead: { label: "Leadership", people: leadership },
         inst: { label: "Instructors", people: teaching },
@@ -22,7 +28,7 @@
         bb: { label: "BioBrawl Committee", people: committee },
         past: { label: "Past Members", people: past },
     } as Record<Tab, { label: string; people: Instructor[] }>;
-    $: loaded = $instructors.length > 0;
+    $: loaded = instructors.length > 0;
 
     // The first three tabs always show; BioBrawl Committee and Past Members only when they have people.
     $: tabs = (["lead", "inst", "ta", "bb", "past"] as Tab[]).filter((t) => t === "lead" || t === "inst" || t === "ta" || groups[t].people.length > 0);
