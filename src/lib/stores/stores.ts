@@ -35,7 +35,7 @@ export async function fetchInstructors() {
 }
 
 export async function fetchCourses() {
-    const query = `*[_type == "course"]{..., gradeLevel, classCount, meetingDays, level, "posterUrl": poster.asset->url}`;
+    const query = `*[_type == "course"]{..., gradeLevel, classCount, meetingDays, dateRange, classTime, level, "posterUrl": poster.asset->url}`;
     const data: Course[] = await client.fetch(query);
     courses.set(data);
     openCourses.set(data.filter((c) => c.registrationOpen));

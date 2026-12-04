@@ -23,7 +23,18 @@
         <h3>{course.title}</h3>
         {#if course.content}<p class="desc">{course.content}</p>{/if}
         <div class="facts">
-            {#if course.dates}
+            {#if course.dateRange}
+                <span>
+                    <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="40" width="176" height="176" rx="8" /><path d="M176,24V56M80,24V56M40,88H216" /></svg>
+                    {course.dateRange}
+                </span>
+                {#if course.classTime}
+                <span>
+                    <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="128" cy="128" r="96" /><polyline points="128 72 128 128 184 128" /></svg>
+                    {course.classTime}
+                </span>
+                {/if}
+            {:else if course.dates}
                 <span>
                     <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="40" width="176" height="176" rx="8" /><path d="M176,24V56M80,24V56M40,88H216" /></svg>
                     {course.dates}
@@ -31,7 +42,7 @@
             {/if}
             {#if course.meetingDays}
                 <span>
-                    <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="128" cy="128" r="96" /><polyline points="128 72 128 128 184 128" /></svg>
+                    {#if course.dateRange}<svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="200 32 232 64 200 96" /><path d="M24,128V112a48,48,0,0,1,48-48H232" /><polyline points="56 224 24 192 56 160" /><path d="M232,128v16a48,48,0,0,1-48,48H24" /></svg>{:else}<svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="128" cy="128" r="96" /><polyline points="128 72 128 128 184 128" /></svg>{/if}
                     {course.meetingDays}
                 </span>
             {/if}

@@ -3,7 +3,7 @@
     Props: name, size (px, default 20).
 -->
 <script lang="ts">
-    export let name: "calendar" | "clock" | "video" | "cap" | "file" | "back" | "help" | "book" = "calendar";
+    export let name: "calendar" | "clock" | "video" | "cap" | "file" | "back" | "help" | "book" | "repeat" = "calendar";
     export let size = 20;
 </script>
 
@@ -22,6 +22,8 @@
         <line x1="216" y1="128" x2="40" y2="128" /><polyline points="112 56 40 128 112 200" />
     {:else if name === "book"}
         <path d="M128 88a32 32 0 0 1 32-32h72v144h-72a32 32 0 0 0-32 32" /><path d="M24 200h72a32 32 0 0 1 32 32V88a32 32 0 0 0-32-32H24Z" />
+    {:else if name === "repeat"}
+        <polyline points="200 32 232 64 200 96" /><path d="M24,128V112a48,48,0,0,1,48-48H232" /><polyline points="56 224 24 192 56 160" /><path d="M232,128v16a48,48,0,0,1-48,48H24" />
     {:else if name === "help"}
         <circle cx="128" cy="128" r="96" /><path d="M128,144v-8c17.7,0,32-12.5,32-28s-14.3-28-32-28-32,12.5-32,28" /><circle cx="128" cy="180" r="4" fill="currentColor" />
     {/if}

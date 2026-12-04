@@ -29,6 +29,8 @@ export type Course = {
     tuition: number;
     posterUrl: string;
     dates: string;
+    dateRange?: string;
+    classTime?: string;
     content: string;
     registrationOpen: boolean;
     instructors: Array<String>;

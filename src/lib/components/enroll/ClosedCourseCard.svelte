@@ -21,7 +21,18 @@
         </div>
     </div>
     {#if course.content}<p class="desc">{course.content}</p>{/if}
-    {#if course.dates}
+    {#if course.dateRange}
+        <p class="dates">
+            <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="40" width="176" height="176" rx="8" /><path d="M176,24V56M80,24V56M40,88H216" /></svg>
+            {course.dateRange}
+        </p>
+        {#if course.classTime}
+            <p class="dates">
+            <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="128" cy="128" r="96" /><polyline points="128 72 128 128 184 128" /></svg>
+                {course.classTime}
+            </p>
+        {/if}
+    {:else if course.dates}
         <p class="dates">
             <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="40" width="176" height="176" rx="8" /><path d="M176,24V56M80,24V56M40,88H216" /></svg>
             {course.dates}

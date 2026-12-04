@@ -30,11 +30,16 @@
                 </div>
                 <h1>{course.title}</h1>
                 <div class="meta">
-                    {#if course.dates}
+                    {#if course.dateRange}
+                        <span><CoursePageGlyph name="calendar" />{course.dateRange}</span>
+                        {#if course.classTime}
+                            <span><CoursePageGlyph name="clock" />{course.classTime}</span>
+                        {/if}
+                    {:else if course.dates}
                         <span><CoursePageGlyph name="calendar" />{course.dates}</span>
                     {/if}
                     {#if course.meetingDays}
-                        <span><CoursePageGlyph name="clock" />{course.meetingDays}</span>
+                        <span><CoursePageGlyph name={course.dateRange ? "repeat" : "clock"} />{course.meetingDays}</span>
                     {/if}
                     {#if course.classFormat}
                         <span><CoursePageGlyph name="video" />{course.classFormat}</span>
