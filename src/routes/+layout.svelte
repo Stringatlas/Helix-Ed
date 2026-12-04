@@ -1,7 +1,6 @@
 <script lang="ts">
     import Navbar from "$lib/components/Navbar.svelte";
     import Footer from "$lib/components/Footer.svelte";
-    import PipetteCursor from "$lib/components/PipetteCursor.svelte";
 
     import { page } from "$app/stores";
     import { derived } from "svelte/store";
@@ -13,18 +12,13 @@
     });
 
     // The redesign's micropipette cursor covers the whole homepage, nav and
-    // footer included, as in the design. PipetteCursor draws it; the CSS
-    // cursor in pipette-cursor.css is the no-JS fallback.
+    // footer included, as in the design.
     $: isHome = $page.url.pathname === "/";
 
     onMount(() => {
         document.title = "Helix-Ed";
     });
 </script>
-
-{#if isHome}
-    <PipetteCursor />
-{/if}
 
 <div class:pipette={isHome}>
     <section id="nav">
