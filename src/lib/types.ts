@@ -2,6 +2,7 @@
 export type Instructor = {
     name: string;
     school: string;
+    schoolShort?: string;
     subjects: Array<string>;
     role: string;
     officer?: string;
@@ -10,6 +11,9 @@ export type Instructor = {
     imageUrl: string;
     image?: { alt: string };
     sortOrder?: number;
+    achievements?: Array<string>;
+    teamGroups?: Array<string>;
+    pastMember?: boolean;
 };
 
 export type Course = {
@@ -24,13 +28,22 @@ export type Course = {
     tuition: number;
     posterUrl: string;
     dates: string;
+    dateRange?: string;
+    classTime?: string;
     content: string;
     registrationOpen: boolean;
     instructors: Array<String>;
     refundPolicy: string;
     classFormat: string;
+    gradeLevel?: string;
+    classCount?: number;
+    meetingDays?: string;
+    level?: string;
+    summary?: string;
+    prerequisites?: string;
 };
 
 export type UICopy = {
     featuredSubjects: string[];
+    enrollNote?: string;
 };

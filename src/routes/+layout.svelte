@@ -1,14 +1,21 @@
 <script lang="ts">
-    import { onMount } from "svelte";
     import Navbar from "$lib/components/Navbar.svelte";
     import Footer from "$lib/components/Footer.svelte";
+
     import JsonLd from "$lib/components/JsonLd.svelte";
+    import { page } from "$app/stores";
+    import { onMount } from "svelte";
     import { seedUICopy } from "$lib/stores/stores";
+    import "$lib/styles/pipette-cursor.css";
     import type { LayoutData } from "./$types";
 
     export let data: LayoutData;
 
     onMount(() => seedUICopy(data.uiCopy));
+
+    // The redesign's micropipette cursor covers the whole homepage, nav and
+    // footer included, as in the design.
+    $: isHome = $page.url.pathname === "/";
 </script>
 
 <JsonLd data={{
@@ -24,17 +31,19 @@
     ],
 }} />
 
-<section id="nav">
-    <Navbar featuredSubjects={data.uiCopy.featuredSubjects} />
-</section>
+<div class:pipette={isHome}>
+    <section id="nav">
+        <Navbar featuredSubjects={data.uiCopy.featuredSubjects} />
+    </section>
 
-<div class="page-content">
-    <slot></slot>
+    <main>
+        <slot></slot>
+    </main>
+
+    <section id="footer">
+        <Footer />
+    </section>
 </div>
-
-<section id="footer">
-    <Footer />
-</section>
 
 <style lang="scss">
     #nav {
@@ -44,7 +53,11 @@
         width: 100%;
     }
 
-    .page-content {
+    :global(section[id]) {
+        scroll-margin-top: $nav-height;
+    }
+
+    main {
         min-height: calc(100vh - $nav-height);
     }
 
@@ -53,7 +66,20 @@
         padding: 0;
     }
 
-    .page-content {
+    // Global reduced-motion guard (UI-REDESIGN-PLAN.md §1.2). JS-driven motion
+    // must additionally check matchMedia itself.
+    @media (prefers-reduced-motion: reduce) {
+        :global(*),
+        :global(*::before),
+        :global(*::after) {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+
+    main {
         // background: radial-gradient(circle at center, darken($background-color, 100%) 0%, $background-color 100%) !important;
         margin: 0;
         margin-top: $nav-height;

@@ -1,0 +1,20 @@
+/*
+ * Micropipette cursor from the 2026 redesign (HelixEd-Redesign.dc.html).
+ * Plunger up while moving, pressed down while the mouse button is held.
+ * Hotspot (6 44) is the tip, in 1x CSS pixels (the 1x image is 48x48).
+ * Applied by adding the `pipette` class to a wrapper; +layout.svelte does
+ * this on the homepage.
+ *
+ * The images are static PNGs (static/cursors/), not inline SVG data URIs:
+ * Chrome/Safari re-rasterize SVG cursors and flash the default cursor when
+ * the pointer crosses element boundaries. The cursor is set once on the
+ * wrapper and inherited, so the browser resolves one value everywhere
+ * instead of a fresh `!important` declaration per descendant. Interactive
+ * elements get an explicit `inherit` because the UA/author styles give them
+ * their own cursor (pointer, text, ...).
+ */
+@media (pointer: fine) {
+.pipette{cursor:url("/cursors/pipette.png") 6 44,auto;cursor:-webkit-image-set(url("/cursors/pipette.png") 1x,url("/cursors/pipette@2x.png") 2x) 6 44,auto;cursor:image-set(url("/cursors/pipette.png") 1x,url("/cursors/pipette@2x.png") 2x) 6 44,auto}
+.pipette *{cursor:inherit!important}
+.pipette:active{cursor:url("/cursors/pipette-pressed.png") 6 44,auto;cursor:-webkit-image-set(url("/cursors/pipette-pressed.png") 1x,url("/cursors/pipette-pressed@2x.png") 2x) 6 44,auto;cursor:image-set(url("/cursors/pipette-pressed.png") 1x,url("/cursors/pipette-pressed@2x.png") 2x) 6 44,auto}
+}

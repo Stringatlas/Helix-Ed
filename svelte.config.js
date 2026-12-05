@@ -16,7 +16,6 @@ const config = {
                 '/about-us',
                 '/enroll',
                 '/contact',
-                '/bio-brawl',
                 '/recruiting',
                 '/privacy-policy',
                 '/attributions'

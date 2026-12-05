@@ -5,7 +5,7 @@ import type { Course, Instructor, UICopy } from "$lib/types";
 
 const instructorQuery = `*[_type == "instructor"]{..., "imageUrl": image.asset->url}`;
 const courseQuery = `*[_type == "course"]{..., "posterUrl": poster.asset->url}`;
-const uiCopyQuery = `*[_type == "uiCopy"][0]{featuredSubjects}`;
+const uiCopyQuery = `*[_type == "uiCopy"][0]{featuredSubjects, enrollNote}`;
 
 export const instructors = writable<Instructor[]>([]);
 export const courses = writable<Course[]>([]);
@@ -82,7 +82,7 @@ async function requestCourses() {
 async function requestUICopy(): Promise<UICopy> {
     try {
         const data = await client.fetch<UICopy | null>(uiCopyQuery);
-        return { featuredSubjects: data?.featuredSubjects ?? [] };
+        return { featuredSubjects: data?.featuredSubjects ?? [], enrollNote: data?.enrollNote };
     } catch {
         return { featuredSubjects: [] };
     }
