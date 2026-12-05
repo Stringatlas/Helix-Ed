@@ -10,6 +10,14 @@
     export let person: Instructor;
 
     let flipped = false;
+    let card: HTMLDivElement;
+    // How far the flipped card grows past its grid cell on each side (px).
+    let growLeft = 0;
+    let growRight = 0;
+
+    // Total extra width when flipped. Cards at the edge of the grid grow inward
+    // only, so the card never spills outside the team panel.
+    const GROW = 72;
 
     // Mascots (Timmy): no school or role line, just the tag and blurb.
     $: mascot = person.role === "Mascot";
@@ -42,7 +50,27 @@
         return "bio";
     }
 
+    function measureGrow() {
+        const grid = card.parentElement;
+        if (!grid) return;
+        const c = card.getBoundingClientRect();
+        const g = grid.getBoundingClientRect();
+        const roomLeft = Math.max(0, c.left - g.left);
+        const roomRight = Math.max(0, g.right - c.right);
+        let left = Math.min(GROW / 2, roomLeft);
+        let right = Math.min(GROW / 2, roomRight);
+        // Give any unused share to the other side when there's room for it.
+        let spare = GROW - left - right;
+        const extraLeft = Math.min(spare, roomLeft - left);
+        left += extraLeft;
+        spare -= extraLeft;
+        right += Math.min(spare, roomRight - right);
+        growLeft = Math.round(left);
+        growRight = Math.round(right);
+    }
+
     function toggle() {
+        if (!flipped) measureGrow();
         flipped = !flipped;
     }
     function onKey(e: KeyboardEvent) {
@@ -54,8 +82,10 @@
 </script>
 
 <div
+    bind:this={card}
     class="pc"
     class:flipped
+    style="--grow-l: {growLeft}px; --grow-r: {growRight}px"
     role="button"
     tabindex="0"
     aria-pressed={flipped}
@@ -137,12 +167,24 @@
         }
     }
     .inner {
-        position: relative;
-        height: 100%;
-        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        transition:
+            transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+            left 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+            right 0.5s cubic-bezier(0.22, 1, 0.36, 1);
         transform-style: preserve-3d;
     }
+    // Flipped: widen a little over the neighbouring cards to give the bio room.
+    .flipped {
+        z-index: 3;
+    }
     .flipped .inner {
+        left: calc(-1 * var(--grow-l, 0px));
+        right: calc(-1 * var(--grow-r, 0px));
         transform: rotateY(180deg);
     }
     .face {
