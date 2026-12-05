@@ -7,6 +7,16 @@
     $: reg = $currentEvent?.registration;
     $: closed = !$registrationOpen;
     $: deadline = parseDeadline(reg?.closesAt) !== null ? reg?.closesAt : undefined;
+    // "January 9 at 11:59 PM PT", derived from the machine-readable deadline (Pacific time).
+    function closesLabel(iso: string | undefined, fallback: string | undefined): string | undefined {
+        const t = parseDeadline(iso);
+        if (t === null) return fallback;
+        const d = new Date(t);
+        const day = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", month: "long", day: "numeric" }).format(d);
+        const time = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit" }).format(d);
+        return `${day} at ${time} PT`;
+    }
+    $: closesText = closesLabel(reg?.closesAt, reg?.closes);
     $: eventName = $currentEvent?.name ?? "BioBrawl";
 </script>
 
@@ -30,8 +40,8 @@
                 <p class="line">Registration for {eventName} is closed</p>
             {:else}
                 <div class="deadline">
-                    {#if reg?.closes}
-                        <p class="line">Registration closes <strong>{reg.closes}</strong></p>
+                    {#if closesText}
+                        <p class="line">Registration closes <strong>{closesText}</strong></p>
                     {/if}
                     {#if deadline}
                         <Countdown {deadline} />

@@ -6,5 +6,5 @@ export const prerender = true;
 export const load = () => {
 	const event = activeEvent();
 	const archive = event ? readArchive(event.eventID) : null;
-	return { event, snapshot: archive?.kind === 'snapshot' ? archive.snapshot : null };
+	return { builtAt: Date.now(), event, snapshot: archive?.kind === 'snapshot' ? archive.snapshot : null };
 };

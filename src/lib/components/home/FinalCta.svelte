@@ -6,8 +6,8 @@
     $: event = $currentEvent;
     $: reg = event?.registration;
     $: isOpen = $registrationOpen;
-    // "Jan. 9, 2027 at 11:59 PM PT" -> "Jan. 9"
-    $: deadline = (reg?.closes ?? "").split(",")[0].trim();
+    // "Jan. 9, 2027 at 11:59 PM PT" -> "Jan 9"
+    $: deadline = (reg?.closes ?? "").split(",")[0].replace(".", "").trim();
     $: facts = [
         event?.grades ? `Grades ${event.grades}` : "",
         event?.teamSize ? `teams of ${event.teamSize}` : "",

@@ -14,7 +14,7 @@
         <slot></slot>
     </main>
     
-    <Footer />
+    <Footer latestResultsYear={data.latestResultsYear} />
 </div>
 
 <style lang="scss">

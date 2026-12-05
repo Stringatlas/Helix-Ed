@@ -46,19 +46,22 @@
 </section>
 
 <style lang="scss">
-	.bracket { margin: $spacing-xl 0; }
-	.view-toggle { display: none; padding: 10px 16px; border: 1px solid $primary; border-radius: $radius-md; background: white; color: $primary-dark; font: inherit; margin-bottom: 16px; cursor: pointer; }
+	.bracket { margin: 0 0 $spacing-xl; min-width: 0; color: $dk-body; }
+	h3 { margin: 0 0 12px; font-size: 22px; font-weight: 700; color: $dk-text; }
+	p { margin: 0 0 8px; color: $dk-muted; }
+	p strong { color: $dk-text; }
+	.view-toggle { display: none; min-height: 44px; padding: 10px 24px; border: 1px solid rgba(0, 224, 0, 0.45); border-radius: $dk-radius-pill; background: transparent; color: $dk-body; font: inherit; font-weight: 600; margin-bottom: 16px; cursor: pointer; &:hover { background: rgba(60, 255, 90, 0.08); } &:focus-visible { outline: 3px solid $dk-text; outline-offset: 2px; } }
 	.rounds { display: none; }
-	.tree-scroll { overflow-x: auto; border: 1px solid $border-color; border-radius: $radius-lg; background: $background-light; }
+	.tree-scroll { overflow-x: auto; border: 1px solid $dk-card-border; border-radius: $dk-radius-card; background: $dk-card; &:focus-visible { outline: 2px solid $dk-accent; outline-offset: 2px; } }
 	.tree { position: relative; }
 	svg { position: absolute; inset: 20px 0 0; overflow: visible; }
-	path { fill: none; stroke: #748079; stroke-width: 1.5; }
+	path { fill: none; stroke: rgba(60, 255, 90, 0.5); stroke-width: 1.5; }
 	path.loser { stroke-dasharray: 5 5; }
 	.node { position: absolute; width: 240px; }
-	.lane { position: absolute; left: 24px; font-size: 12px; font-weight: 600; }
+	.lane { position: absolute; left: 24px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #7fb08b; }
 	.round-matches { display: grid; gap: 12px; padding: 12px 0; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-	summary { cursor: pointer; font-weight: 600; padding: 14px 0; }
-	details { border-bottom: 1px solid $border-color; }
+	summary { cursor: pointer; font-weight: 600; padding: 14px 0; color: $dk-text; }
+	details { border-bottom: 1px solid rgba(0, 224, 0, 0.15); }
 	@media (max-width: $mobile-width) {
 		.view-toggle, .rounds { display: block; }
 		.tree-scroll { display: none; }

@@ -6,11 +6,12 @@
 	import type { PageData } from './$types';
 	export let data: PageData;
 	let state: LiveState = { bundle: null, unavailable: false, pending: false };
-	let now = 0;
+	// Build time until mounted: identical in prerendered HTML and hydration.
+	let now = data.builtAt;
 	let visitorZone = 'America/Los_Angeles';
 	onMount(() => {
-		if (!data.event || data.snapshot) return;
 		now = Date.now();
+		if (!data.event || data.snapshot) return;
 		visitorZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 		const client = createLiveClient(data.event.eventID, value => { state = value; now = Date.now(); });
 		client.start();
@@ -26,8 +27,4 @@
 	path="/live"
 />
 
-<div class="live-page"><LiveResults event={data.event} snapshot={data.snapshot} {state} {now} {visitorZone} /></div>
-
-<style>
-	.live-page { max-width: 1280px; width: 100%; padding: 24px clamp(16px, 4vw, 48px) 64px; margin: 0 auto; box-sizing: border-box; min-width: 0; }
-</style>
+<LiveResults event={data.event} snapshot={data.snapshot} {state} {now} {visitorZone} />

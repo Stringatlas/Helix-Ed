@@ -36,6 +36,12 @@
 </script>
 
 <div class="wrap">
+    <a href="#why" class="cue" aria-label="Scroll down to Why BioBrawl">
+        Competition details
+        <span class="chev">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+        </span>
+    </a>
     <h2>Participating teams are from schools like</h2>
     <div class="viewport">
         <div class="track">
@@ -48,29 +54,23 @@
             {/each}
         </div>
     </div>
-    <a href="#why" class="cue" aria-label="Scroll down to Why BioBrawl">
-        Competition details
-        <span class="chev">
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>
-        </span>
-    </a>
 </div>
 
 <style lang="scss">
     .wrap {
         position: relative;
         z-index: 2;
-        padding: 64px 0 8px;
+        padding: 0 0 8px;
         text-align: center;
         overflow: hidden;
 
         @media (max-width: $mobile-width) {
-            padding-top: 48px;
+            padding-top: 0;
         }
     }
 
     h2 {
-        margin: 0 0 28px;
+        margin: 36px 0 28px;
         padding: 0 24px;
         font-size: 26px;
         font-weight: 600;
@@ -128,7 +128,7 @@
     .cue {
         position: relative;
         width: max-content;
-        margin: 28px auto 0;
+        margin: 8px auto 0;
         display: flex;
         flex-direction: column;
         align-items: center;

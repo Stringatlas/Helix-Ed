@@ -12,6 +12,8 @@
     $: snapshot = data.archive.kind === 'snapshot' ? data.archive.snapshot : null;
     $: legacy = data.archive.kind === 'legacy' ? data.archive.legacy : null;
     $: eventData = data.archive.kind === 'snapshot' ? data.archive.snapshot : data.archive.legacy;
+    $: years = data.years ?? [];
+    $: currentYear = String(snapshot?.eventID ?? legacy?.year ?? '');
     $: divisions = snapshot?.results.divisions ?? legacy?.divisions ?? [];
     $: if (activeDivision >= divisions.length) activeDivision = 0;
 
@@ -37,68 +39,84 @@
     path={`/results/${snapshot?.eventID ?? legacy?.year}`}
 />
 
-<main class="results-page">
-        <header class="page-header">
-            <h1 class="event-title">{eventData.name}</h1>
-            <p class="event-date">{eventData.date}</p>
-        </header>
+<div class="results-page">
+    <section class="hero">
+        <div class="art" aria-hidden="true">
+            <div class="glow"></div>
+            <svg class="trophy" width="180" height="180" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M56,56V112a72,72,0,0,0,144,0V56Z"></path><line x1="96" y1="224" x2="160" y2="224"></line><line x1="128" y1="184" x2="128" y2="224"></line><path d="M200,128h8a32,32,0,0,0,32-32V80a8,8,0,0,0-8-8H200"></path><path d="M56,128H48A32,32,0,0,1,16,96V80a8,8,0,0,1,8-8H56"></path></svg>
+        </div>
+        <div class="hero-inner">
+            <p class="eyebrow">Past competitions</p>
+            <h1>{eventData.name}</h1>
+            <p class="meta">{eventData.date} · {eventData.location ?? 'Online on Zoom'}</p>
+            {#if years.length}
+                <nav class="chips" aria-label="Competition year">
+                    {#each years as year (year)}
+                        <a
+                            href={`/results/${year}`}
+                            class="chip"
+                            class:on={year === currentYear}
+                            aria-current={year === currentYear ? 'page' : undefined}
+                        >{year}</a>
+                    {/each}
+                </nav>
+            {/if}
+        </div>
+    </section>
 
-        <div class="results-content">
-            <section class="winners-section">
-                <h2 class="section-title">Congratulations to our winners</h2>
+    <section class="winners-section">
+        <div class="wrap">
+            <h2 class="section-title">Congratulations to our winners</h2>
 
-                {#if divisions.length}
-                    {#if divisions.length > 1}
-                        <div class="division-tabs" role="tablist" aria-label="Competition divisions">
-                            {#each divisions as division, index (division.name)}
-                                <button
-                                    id={`division-tab-${index}`}
-                                    type="button"
-                                    role="tab"
-                                    aria-selected={activeDivision === index}
-                                    aria-controls={`division-panel-${index}`}
-                                    tabindex={activeDivision === index ? 0 : -1}
-                                    class:active={activeDivision === index}
-                                    on:click={() => (activeDivision = index)}
-                                    on:keydown={(event) => handleTabKey(event, index)}
-                                >
-                                    {division.name}
-                                </button>
-                            {/each}
-                        </div>
-                    {/if}
-
-                    {@const division = divisions[activeDivision]}
-                    <div
-                        id={`division-panel-${activeDivision}`}
-                        class="division-panel"
-                        role="tabpanel"
-                        aria-labelledby={divisions.length > 1
-                            ? `division-tab-${activeDivision}`
-                            : undefined}
-                        tabindex="0"
-                    >
-                        {#if divisions.length === 1}
-                            <h3 class="division-title">{division.name}</h3>
-                        {/if}
-                        {#key activeDivision}
-                            <Podium places={division.places} />
-                        {/key}
+            {#if divisions.length}
+                {#if divisions.length > 1}
+                    <div class="division-tabs" role="tablist" aria-label="Competition divisions">
+                        {#each divisions as division, index (division.name)}
+                            <button
+                                id={`division-tab-${index}`}
+                                type="button"
+                                role="tab"
+                                aria-selected={activeDivision === index}
+                                aria-controls={`division-panel-${index}`}
+                                tabindex={activeDivision === index ? 0 : -1}
+                                class="tab"
+                                class:on={activeDivision === index}
+                                on:click={() => (activeDivision = index)}
+                                on:keydown={(event) => handleTabKey(event, index)}
+                            >
+                                {division.name}
+                            </button>
+                        {/each}
                     </div>
-                {:else}
-                    <p>Placements were not recorded.</p>
                 {/if}
 
-                <div class="thank-you-message">
-                    <h2>Thank you to everyone for participating</h2>
-                    {#if snapshot?.results.description}
-                        <p class="event-description">{snapshot.results.description}</p>
+                {@const division = divisions[activeDivision]}
+                <div
+                    id={`division-panel-${activeDivision}`}
+                    class="division-panel"
+                    role="tabpanel"
+                    aria-labelledby={divisions.length > 1
+                        ? `division-tab-${activeDivision}`
+                        : undefined}
+                    tabindex="0"
+                >
+                    {#if divisions.length === 1}
+                        <h3 class="division-title">{division.name}</h3>
                     {/if}
+                    {#key activeDivision}
+                        <Podium places={division.places} />
+                    {/key}
                 </div>
-            </section>
+            {:else}
+                <p class="empty">Placements were not recorded.</p>
+            {/if}
+        </div>
+    </section>
 
-            {#if snapshot}
-                <section aria-label="Participation" class="participation">
+    {#if snapshot}
+        <section class="extras">
+            <div class="wrap stack">
+                <section aria-label="Participation" class="card participation">
                     <h2>Participation</h2>
                     <p>{snapshot.participation.teamsPlayed} teams played · {snapshot.participation.studentsPlayed} students played · {snapshot.participation.schools.length} schools · {snapshot.participation.statesRepresented} states</p>
                     <p>{snapshot.participation.teamsRegistered} teams registered · {snapshot.participation.studentsRostered} students rostered</p>
@@ -112,196 +130,395 @@
                     <Bracket {division} />
                 {/each}
                 {#if snapshot.individualAwards?.length}
-                    <section aria-label="Individual awards">
+                    <section aria-label="Individual awards" class="card">
                         <h2>Individual awards</h2>
                         <ul>{#each snapshot.individualAwards as award}
                             <li>{award.recipient} · {award.team} · {award.division} · {award.scope}{award.category ? ` · ${award.category}` : ''}{award.coAward ? ' · Shared award' : ''}</li>
                         {/each}</ul>
                     </section>
                 {/if}
-                <section class="provenance" aria-label="Results provenance">
+            </div>
+        </section>
+    {/if}
+
+    <section class="closing">
+        <div class="wrap two-up">
+            <div class="card thanks">
+                <div class="icon-tile">
+                    <svg aria-hidden="true" width="30" height="30" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M128,216S24,160,24,94A54,54,0,0,1,128,73.2,54,54,0,0,1,232,94C232,160,128,216,128,216Z"></path></svg>
+                </div>
+                <h2>Thank you to everyone for participating</h2>
+                {#if snapshot?.results.description}
+                    <p class="event-description">{snapshot.results.description}</p>
+                {/if}
+                <p>See you at BioBrawl 2027.</p>
+                <a href="/register" class="cta">Register for 2027 <span class="arrow">→</span></a>
+            </div>
+
+            {#if snapshot}
+                <section class="card provenance" aria-label="Results provenance">
                     <h2>About this record</h2>
                     <p>Computed {snapshot.provenance.computedAt} by {snapshot.provenance.computedBy}. Verified matches only.</p>
                     <p class="source-reference">Source: {snapshot.provenance.sourceEventLog}</p>
                     {#if snapshot.provenance.notes}<p>{snapshot.provenance.notes}</p>{/if}
                     {#if snapshot.provenance.unverifiedYear}<p>Historical participation figures have not been independently verified.</p>{/if}
-                    <a href={`/data/results/${snapshot.eventID}.json`}>Download results JSON</a>
+                    <a class="ghost" href={`/data/results/${snapshot.eventID}.json`}>Download results JSON</a>
                 </section>
             {:else if legacy}
-                <section class="provenance" aria-label="Historical record limitations">
+                <section class="card provenance" aria-label="Historical record limitations">
                     <h2>About this historical record</h2>
                     <p>These placements were preserved from the previous site. Participation totals and match-by-match results have not been independently verified.</p>
                     <p>The original bracket is available as an external historical source; it is not part of this archived page.</p>
-                    <a href={legacy.bracketUrl} target="_blank" rel="noopener noreferrer">Open historical bracket source</a>
+                    <a class="ghost" href={legacy.bracketUrl} target="_blank" rel="noopener noreferrer">Open historical bracket source <span aria-hidden="true">↗</span></a>
                     <details><summary>Source details</summary><p>{legacy.provenance.source}</p><p>Revision: {legacy.provenance.revision}</p></details>
                 </section>
             {/if}
         </div>
-
-</main>
+    </section>
+</div>
 
 <style lang="scss">
     .results-page {
-        max-width: $desktop-width;
+        min-width: 0;
+        color: $dk-body;
+        background: $dk-page-bg;
+    }
+
+    .wrap {
+        max-width: 1240px;
         margin: 0 auto;
-        padding: $spacing-2xl $spacing-lg;
-        
+    }
+
+    .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 56px 6%;
+        background: $dk-hero-bg;
+
         @media (max-width: $mobile-width) {
-            padding: $spacing-xl $spacing-md;
+            padding: 40px 20px;
         }
     }
 
-    .page-header {
-        text-align: center;
-        margin-bottom: $spacing-3xl;
-        padding-bottom: $spacing-2xl;
-        border-bottom: 2px solid $border-light;
-        
-        .event-title {
-            font-size: $font-size-5xl;
-            font-weight: 700;
-            color: $primary;
-            margin-bottom: $spacing-md;
-            
-            @media (max-width: $mobile-width) {
-                font-size: $font-size-4xl;
-            }
-        }
-        
-        .event-date {
-            font-size: $font-size-xl;
-            color: $text-secondary;
-            margin: 0;
-            font-weight: 500;
-            
-            @media (max-width: $mobile-width) {
-                font-size: $font-size-lg;
-            }
-        }
-    }
-
-    .results-content {
+    .art {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 40%;
         display: flex;
-        flex-direction: column;
-        gap: $spacing-3xl;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+
+        @media (max-width: $mobile-width) {
+            width: 100%;
+            opacity: 0.2;
+        }
     }
 
-    .section-title {
-        font-size: $font-size-3xl;
+    .glow {
+        position: absolute;
+        width: 110%;
+        height: 120%;
+        background: radial-gradient(circle, rgba(0, 224, 0, 0.24) 0%, transparent 65%);
+        filter: blur(45px);
+    }
+
+    .trophy {
+        position: relative;
+        color: $dk-accent;
+        opacity: 0.85;
+        filter: drop-shadow(0 0 24px rgba(0, 224, 0, 0.4));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .glow {
+            animation: glow 7s ease-in-out infinite;
+        }
+    }
+
+    @keyframes glow {
+        0%, 100% { opacity: 0.75; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    .hero-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 1240px;
+        margin: 0 auto;
+    }
+
+    .eyebrow {
+        @include dk-eyebrow;
+    }
+
+    h1 {
+        margin: 0 0 8px;
+        font-size: 48px;
+        line-height: 1.15;
         font-weight: 700;
-        text-align: center;
-        margin-bottom: $spacing-2xl;
-        color: $text-color;
-        
+        color: $dk-text;
+
         @media (max-width: $mobile-width) {
-            font-size: $font-size-2xl;
-            margin-bottom: $spacing-xl;
+            font-size: 34px;
+        }
+    }
+
+    .meta {
+        margin: 0 0 28px;
+        font-size: 18px;
+        color: $dk-muted;
+    }
+
+    .chips,
+    .division-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .chip,
+    .tab {
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 10px 24px;
+        border: 1px solid rgba(0, 224, 0, 0.45);
+        border-radius: $dk-radius-pill;
+        background: transparent;
+        color: $dk-body;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.2s ease;
+
+        &:hover {
+            background: rgba(60, 255, 90, 0.08);
+            text-decoration: none;
+        }
+
+        &:focus-visible {
+            outline: 3px solid $dk-text;
+            outline-offset: 2px;
+        }
+
+        &.on {
+            background: $dk-green;
+            border-color: $dk-green;
+            color: $dk-on-green;
         }
     }
 
     .winners-section {
-        .division-tabs {
-            display: flex;
-            justify-content: center;
-            gap: $spacing-sm;
-            max-width: 760px;
-            margin: 0 auto $spacing-lg;
-            padding: $spacing-xs;
-            border-radius: $radius-xl;
-            background: $background-darker;
+        padding: 64px 6% 40px;
 
-            button {
-                flex: 1 1 0;
-                padding: $spacing-sm $spacing-lg;
-                border: 0;
-                border-radius: $radius-lg;
-                background: transparent;
-                color: $text-secondary;
-                font: inherit;
-                font-weight: 600;
-                cursor: pointer;
-                transition: background $transition-normal, color $transition-normal, box-shadow $transition-normal;
-
-                &:hover {
-                    color: $primary;
-                }
-
-                &:focus-visible {
-                    outline: 2px solid $primary;
-                    outline-offset: 2px;
-                }
-
-                &.active {
-                    background: white;
-                    color: $primary;
-                    box-shadow: $shadow-md;
-                }
-            }
-        }
-
-        .division-panel:focus {
-            outline: none;
-        }
-
-        .division-title {
-            margin-bottom: 0;
-            color: $text-secondary;
-            font-size: $font-size-2xl;
-            font-weight: 600;
-            text-align: center;
-
-            @media (max-width: $mobile-width) {
-                font-size: $font-size-xl;
-            }
-        }
-
-        .thank-you-message {
-            text-align: center;
-            margin-top: $spacing-3xl;
-            padding: $spacing-2xl;
-            background: $background-light;
-            border-radius: $radius-xl;
-            border: 1px solid $border-light;
-            
-            h2 {
-                font-size: $font-size-2xl;
-                font-weight: 600;
-                color: $primary;
-                margin-bottom: $spacing-lg;
-                
-                @media (max-width: $mobile-width) {
-                    font-size: $font-size-xl;
-                }
-            }
-            
-            .event-description {
-                font-size: $font-size-lg;
-                line-height: $line-height-relaxed;
-                color: $text-secondary;
-                max-width: 800px;
-                margin: 0 auto;
-                
-                @media (max-width: $mobile-width) {
-                    font-size: $font-size-base;
-                }
-            }
+        @media (max-width: $mobile-width) {
+            padding: 48px 20px 24px;
         }
     }
 
-    .participation, .provenance { padding: $spacing-lg; border: 1px solid $border-color; border-radius: $radius-lg; }
-    .source-reference { overflow-wrap: anywhere; font-size: $font-size-sm; }
+    .section-title {
+        margin: 0 0 22px;
+        font-size: 36px;
+        font-weight: 700;
+        text-align: center;
+        color: $dk-text;
 
-    @media (max-width: $mobile-width) {
-        .winners-section .division-tabs {
-            justify-content: flex-start;
-            overflow-x: auto;
+        @media (max-width: $mobile-width) {
+            font-size: 28px;
+        }
+    }
 
-            button {
-                flex: 0 0 auto;
-                white-space: nowrap;
-            }
+    .division-tabs {
+        justify-content: center;
+        margin-bottom: 48px;
+    }
+
+    .division-title {
+        margin: 0 0 48px;
+        font-size: 18px;
+        font-weight: 600;
+        text-align: center;
+        color: $dk-accent;
+    }
+
+    .division-panel:focus {
+        outline: none;
+    }
+
+    .division-panel:focus-visible {
+        outline: 2px solid $dk-accent;
+        outline-offset: 8px;
+    }
+
+    .empty {
+        text-align: center;
+        color: $dk-muted;
+    }
+
+    .extras {
+        padding: 24px 6% 0;
+
+        @media (max-width: $mobile-width) {
+            padding: 24px 20px 0;
+        }
+    }
+
+    .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        min-width: 0;
+    }
+
+    .closing {
+        padding: 40px 6% 96px;
+
+        @media (max-width: $mobile-width) {
+            padding: 32px 20px 64px;
+        }
+    }
+
+    .two-up {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
+        gap: 24px;
+    }
+
+    .card {
+        @include dk-card;
+        padding: 36px;
+        min-width: 0;
+
+        @media (max-width: $mobile-width) {
+            padding: 26px 22px;
         }
 
+        h2 {
+            margin: 0 0 12px;
+            font-size: 22px;
+            font-weight: 700;
+            color: $dk-text;
+        }
 
+        p {
+            margin: 0 0 12px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: $dk-muted;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 20px;
+            color: $dk-muted;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+    }
+
+    .thanks {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        text-align: center;
+
+        h2 {
+            margin: 6px 0 0;
+            font-size: 26px;
+        }
+
+        p {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .event-description {
+            max-width: 640px;
+        }
+    }
+
+    .icon-tile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 60px;
+        height: 60px;
+        border-radius: 16px;
+        background: rgba(0, 224, 0, 0.1);
+        border: 1px solid rgba(0, 224, 0, 0.35);
+        color: $dk-accent;
+    }
+
+    .cta {
+        @include dk-cta(small);
+
+        & {
+            margin-top: 8px;
+            padding: 13px 26px;
+            font-size: 16px;
+            gap: 12px;
+        }
+
+        &:focus-visible {
+            outline: 3px solid $dk-text;
+            outline-offset: 3px;
+        }
+    }
+
+    .source-reference {
+        overflow-wrap: anywhere;
+        font-size: 14px;
+    }
+
+    .ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 20px;
+        border: 1.5px solid rgba(60, 255, 90, 0.6);
+        border-radius: $dk-radius-pill;
+        background: rgba(60, 255, 90, 0.04);
+        color: $dk-text;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.2s ease;
+
+        &:hover {
+            background: rgba(60, 255, 90, 0.12);
+            text-decoration: none;
+        }
+
+        &:focus-visible {
+            outline: 3px solid $dk-text;
+            outline-offset: 2px;
+        }
+    }
+
+    details {
+        margin-top: 18px;
+        font-size: 14px;
+        color: #7fb08b;
+
+        summary {
+            min-height: 32px;
+            cursor: pointer;
+        }
+
+        p {
+            margin: 8px 0 0;
+            font-size: 14px;
+            color: #7fb08b;
+        }
     }
 </style>

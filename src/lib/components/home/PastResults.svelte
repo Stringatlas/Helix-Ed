@@ -103,7 +103,7 @@
 			>
 				{#if y.summary}<p class="summary">{y.summary}</p>{/if}
 				<ol class="places">
-					{#each y.places as p, i}
+					{#each y.places.slice(0, 5) as p, i}
 						<li class="place" use:reveal={{ delay: i * 60 }}>
 							<span class="label">{p.label}</span>
 							<strong class="team">{p.team}</strong>

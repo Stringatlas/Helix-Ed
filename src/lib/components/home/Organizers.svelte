@@ -17,9 +17,10 @@
     <div class="inner">
         <div class="copy" use:reveal>
             <h2>Organized by university students</h2>
-            <p>
-                BioBrawl is organized by HelixEd, a team of primarily pre-med UC Berkeley students with backgrounds in Science Bowl, USABO, emergency medical services and research, including a clinical research coordinator at UCSF. We created the competition we wish had been available to us in high school.
-            </p>
+            <ul class="bullets">
+                <li><span class="ck"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><polyline points="40 144 96 200 224 72" /></svg></span><span>Mostly <strong>pre-med UC Berkeley</strong> students, including a <strong>UCSF clinical research coordinator</strong></span></li>
+                <li><span class="ck"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><polyline points="40 144 96 200 224 72" /></svg></span><span>The competition <strong class="hi">we wish we had</strong> in high school</span></li>
+            </ul>
             <a class="about" href="https://helix-ed.org/about-us">About HelixEd →</a>
         </div>
         <ul class="chips">
@@ -56,12 +57,42 @@
         @include dk-section-title;
     }
 
-    p {
+    .bullets {
+        list-style: none;
         margin: 0 0 24px;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
         font-size: 17px;
-        line-height: 1.8;
-        letter-spacing: 0.4px;
+        line-height: 1.5;
         color: $dk-muted;
+
+        li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        strong {
+            color: $dk-text;
+        }
+
+        .hi {
+            color: $dk-accent;
+        }
+
+        .ck {
+            flex: 0 0 26px;
+            height: 26px;
+            margin-top: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: rgba(60, 255, 90, 0.12);
+            color: $dk-accent;
+        }
     }
 
     .about {

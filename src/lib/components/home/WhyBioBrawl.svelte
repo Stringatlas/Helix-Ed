@@ -30,9 +30,7 @@
     <div class="inner">
         <p class="eyebrow">Why BioBrawl</p>
         <h2>Preparing the next generation of scientists</h2>
-        <p class="intro">
-            A strong foundation in biology matters, and so does the ability to apply it. BioBrawl is designed to develop both, along with the business perspective that brings new science to patients.
-        </p>
+        <p class="intro">Three skills <strong>every scientist</strong> needs.</p>
         <div class="grid">
             {#each steps as step, i}
                 <div class="card" use:reveal={{ delay: i * 80 }}>
@@ -78,6 +76,11 @@
         line-height: 1.65;
         color: $dk-muted;
         max-width: 720px;
+
+        strong {
+            color: $dk-accent;
+            font-weight: 700;
+        }
     }
 
     .grid {

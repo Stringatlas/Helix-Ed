@@ -8,6 +8,9 @@
     const linkedin = "https://www.linkedin.com/company/102697298/";
     const facebook = "https://www.facebook.com/profile.php?id=61563365050376";
 
+    // Newest year that has a results archive, so the link never points at a missing page.
+    export let latestResultsYear: string | null = null;
+
     const currentYear = new Date().getFullYear();
 
     $: contactEmail = $currentEvent?.contact?.trim() || "helixed.org@gmail.com";
@@ -35,7 +38,9 @@
         {/if}
         <a href="/faq">FAQ</a>
         <a href="/live">Live results</a>
-        <a href="/results/{($currentEvent?.year ?? 2026) - 1}">Past competitions</a>
+        {#if latestResultsYear}
+            <a href="/results/{latestResultsYear}">Past competitions</a>
+        {/if}
         <a href="https://helix-ed.org">helix-ed.org</a>
         <a href="https://helix-ed.org/#courses">Summer courses</a>
     </nav>

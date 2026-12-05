@@ -4,7 +4,8 @@
     import BuzzerRound from "$lib/components/icons/BuzzerRound.svelte";
     import BusinessSide from "$lib/components/icons/BusinessSide.svelte";
 
-    const noYear = (s: string) => s.replace(/,?\s*20\d\d/g, "").trim();
+    const noYear = (s: string) =>
+        s.replace(/,?\s*20\d\d/g, "").replace(/\./g, "").replace(/\s+to\s+/g, "–").trim();
 
     $: items = ($currentEvent?.schedule ?? []).filter((i) => i?.label?.trim() && i?.when?.trim());
     // `list` is passed explicitly so each `$:` below depends on `items`;
@@ -16,7 +17,13 @@
     $: caseOut = find(items, /case.*releas|releas.*case/i);
     $: pitch = find(items, /presentation(?!.*releas)|pitch/i);
 
-    $: buzzerChip = buzzer?.when ? noYear(buzzer.when) : "Saturday, Jan 16";
+    // "January 16, 2027" -> "Saturday, Jan 16" (UTC so the weekday never shifts)
+    function dayChip(date: string | undefined): string | undefined {
+        const t = date ? new Date(`${date.replace(/^[A-Za-z]+day,\s*/, "")} UTC`) : null;
+        if (!t || Number.isNaN(t.getTime())) return undefined;
+        return new Intl.DateTimeFormat("en-US", { timeZone: "UTC", weekday: "long", month: "short", day: "numeric" }).format(t);
+    }
+    $: buzzerChip = dayChip($currentEvent?.date) ?? (buzzer?.when ? noYear(buzzer.when) : "Saturday, Jan 16");
     $: caseChip = pitch?.when
         ? `${caseOut?.when ? `Case out ${noYear(caseOut.when)} · ` : ""}Pitch ${noYear(pitch.when)}`
         : "Case out Jan 9 · Pitch Jan 22–24";
@@ -27,10 +34,12 @@
 
 <section id="how" class="how">
     <h2>How it works</h2>
-    <p class="intro">
-        BioBrawl consists of two events. Teams of {teamSize} students in grades {grades} participate
-        in both, and the entire competition is held online.
-    </p>
+    <ul class="pills">
+        <li><strong>Two events</strong></li>
+        <li>Teams of {teamSize}</li>
+        <li>Grades {grades}</li>
+        <li>Fully online</li>
+    </ul>
     <div class="grid">
         <article class="card" use:reveal>
             <div class="head">
@@ -40,10 +49,7 @@
                     <h3>Buzzer round</h3>
                 </div>
             </div>
-            <p class="body">
-                A Science Bowl-style round covering the life sciences. Toss-up and bonus questions
-                assess both subject knowledge and the ability to apply it.
-            </p>
+            <p class="body"><strong class="hi">Science Bowl-style</strong> toss-ups and bonuses across the <strong>life sciences</strong>.</p>
             <p class="note">Preparation: the “How to play buzzer” workshop</p>
         </article>
         <article class="card" use:reveal={{ delay: 80 }}>
@@ -54,14 +60,14 @@
                     <h3>Biotech investment case</h3>
                 </div>
             </div>
-            <p class="body">
-                Teams receive a biotech case with accompanying data, develop an investment
-                recommendation grounded in clear scientific and business criteria, present it to a
-                client, and respond to questions from a judging panel.
-            </p>
+            <ul class="steps">
+                <li><span class="ck"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><polyline points="40 144 96 200 224 72" /></svg></span><span>Get a <strong>real biotech case</strong> and data</span></li>
+                <li><span class="ck"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><polyline points="40 144 96 200 224 72" /></svg></span><span>Build an <strong class="hi">investment recommendation</strong></span></li>
+                <li><span class="ck"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><polyline points="40 144 96 200 224 72" /></svg></span><span><strong>Pitch</strong> it to a client, then <strong>defend it</strong> in Q&amp;A</span></li>
+            </ul>
             <p class="note">
-                <strong>On AI tools:</strong> Teams may use any tools they choose. During the Q&amp;A,
-                judges will ask teams to explain the reasoning behind their recommendation.
+                <strong>AI tools:</strong> use what you like to prepare; be ready to
+                <strong class="hi">explain your reasoning</strong> in Q&amp;A.
             </p>
         </article>
     </div>
@@ -77,13 +83,29 @@
         margin-bottom: 16px;
     }
 
-    .intro {
-        max-width: 660px;
+    .pills {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
         margin: 0 auto 48px;
-        text-align: center;
-        font-size: 18px;
-        line-height: 1.7;
-        color: $dk-muted;
+        padding: 0;
+
+        li {
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(124, 252, 138, 0.1);
+            border: 1px solid rgba(124, 252, 138, 0.35);
+            color: $dk-body;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        strong {
+            color: $dk-accent;
+            font-weight: 700;
+        }
     }
 
     .grid {
@@ -150,8 +172,50 @@
     .body {
         margin: 0 0 18px;
         font-size: 17px;
-        line-height: 1.75;
+        line-height: 1.6;
         color: $dk-muted;
+
+        strong {
+            color: $dk-text;
+        }
+    }
+
+    .hi {
+        color: $dk-accent !important;
+    }
+
+    .steps {
+        list-style: none;
+        margin: 0 0 18px;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 17px;
+        line-height: 1.5;
+        color: $dk-muted;
+
+        li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        strong {
+            color: $dk-text;
+        }
+
+        .ck {
+            flex: 0 0 26px;
+            height: 26px;
+            margin-top: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: rgba(60, 255, 90, 0.12);
+            color: $dk-accent;
+        }
     }
 
     .note {

@@ -1,19 +1,16 @@
 <script lang="ts">
-    import { currentEvent } from "$lib/stores/stores";
     import { reveal } from "$lib/actions/reveal";
     import LabTechniques from "$lib/components/icons/LabTechniques.svelte";
     import BuzzerRound from "$lib/components/icons/BuzzerRound.svelte";
     import RefundedDeposit from "$lib/components/icons/RefundedDeposit.svelte";
     import GuestSpeaker from "$lib/components/icons/GuestSpeaker.svelte";
 
-    // `match` picks the schedule entry (if any) whose label corresponds to the workshop.
     const items = [
         {
             icon: LabTechniques,
             delay: -0.4,
             title: "Reading papers & lab techniques",
             text: "Interpreting the figures and data in scientific papers, and the laboratory techniques behind them.",
-            match: /crash course/i,
             planned: false,
         },
         {
@@ -21,7 +18,6 @@
             delay: -1.3,
             title: "How to play buzzer",
             text: "Rules, timing and strategy for the buzzer round.",
-            match: /rules workshop/i,
             planned: false,
         },
         {
@@ -29,7 +25,6 @@
             delay: -2.2,
             title: "The business & investing side",
             text: "How investors evaluate biotech companies, from the underlying science to the financials and leadership.",
-            match: null,
             planned: false,
         },
         {
@@ -37,14 +32,10 @@
             delay: -3.1,
             title: "FDA guest speaker",
             text: "Planned: an overview of how new therapies are reviewed and approved.",
-            match: null,
             planned: true,
         },
     ];
 
-    $: schedule = $currentEvent?.schedule ?? [];
-    $: whenFor = (match: RegExp | null) =>
-        match ? schedule.find((s) => s.label && match.test(s.label))?.when : undefined;
 </script>
 
 <section class="workshops">
@@ -54,14 +45,12 @@
     </p>
     <ul class="grid">
         {#each items as item, i}
-            {@const when = whenFor(item.match)}
             <li use:reveal={{ delay: i * 90 }}>
                 <div class="tile" class:planned={item.planned}>
                     <svelte:component this={item.icon} size={38} delay={item.delay} />
                 </div>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
-                {#if when}<p class="when">{when}</p>{/if}
             </li>
         {/each}
     </ul>
@@ -140,10 +129,4 @@
         color: $dk-muted;
     }
 
-    .when {
-        margin-top: 12px;
-        font-size: 14px;
-        font-weight: 600;
-        color: $dk-accent;
-    }
 </style>
