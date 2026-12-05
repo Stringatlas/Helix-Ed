@@ -7,6 +7,7 @@
     import { createEventDispatcher } from "svelte";
     import type { Instructor } from "$lib/types";
     import { capitalizeFirstLetter } from "$lib/util";
+    import SubjectBackArt from "./SubjectBackArt.svelte";
 
     export let person: Instructor;
 
@@ -37,7 +38,7 @@
         .slice(0, 2)
         .join("");
 
-    function subjectClass(subject?: string) {
+    function subjectClass(subject?: string): "bio" | "chem" | "physics" | "math" | "econ" | "cs" {
         const s = (subject ?? "").toLowerCase();
         if (s.includes("chem")) return "chem";
         if (s.includes("phys")) return "physics";
@@ -114,6 +115,7 @@
         </div>
         <div class="face back subj-{subjClass}">
             <div class="paper" aria-hidden="true"></div>
+            <SubjectBackArt kind={subjClass} />
             <div class="who">
                 {#if photo}<img src={photo} alt="" loading="lazy" />{/if}
                 <div>
@@ -336,6 +338,10 @@
         }
     }
 
+    $grid: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Cpath%20d%3D%22M16%200H0V16%22%20fill%3D%22none%22%20stroke%3D%22%236d8f64%22%20stroke-width%3D%22.7%22/%3E%3C/svg%3E");
+    $hex: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2241.6%22%20viewBox%3D%220%200%2024%2041.6%22%3E%3Cpath%20d%3D%22M12%200l12%206.9v13.9L12%2027.7%200%2020.8V6.9zM12%2027.7v13.9%22%20fill%3D%22none%22%20stroke%3D%22%236d8f64%22%20stroke-width%3D%22.7%22/%3E%3C/svg%3E");
+    $cell: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20160%20160%22%20fill%3D%22none%22%20stroke%3D%22%232f7a3f%22%20stroke-width%3D%222%22%3E%3Cellipse%20cx%3D%2296%22%20cy%3D%2270%22%20rx%3D%2246%22%20ry%3D%2238%22/%3E%3Cellipse%20cx%3D%22102%22%20cy%3D%2274%22%20rx%3D%2214%22%20ry%3D%2211%22/%3E%3Ccircle%20cx%3D%2274%22%20cy%3D%2256%22%20r%3D%224%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2254%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2292%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22128%22%20r%3D%2216%22/%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%22125%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%22132%22%20r%3D%229%22/%3E%3C/svg%3E");
+
     .back {
         transform: rotateY(180deg);
         background: #d8efca;
@@ -369,6 +375,30 @@
             position: relative;
             z-index: 1;
         }
+    }
+    // Biology: the cell sketch in the bottom-right corner.
+    .back.subj-bio::after {
+        content: "";
+        position: absolute;
+        right: -26px;
+        bottom: -30px;
+        width: 150px;
+        height: 150px;
+        background: $cell no-repeat center / contain;
+        opacity: 0.4;
+        pointer-events: none;
+    }
+    // Graph paper (physics, cs) and hex paper (chem) instead of dots.
+    .back.subj-physics > .paper,
+    .back.subj-cs > .paper {
+        background: $grid;
+        background-size: 16px 16px;
+        opacity: 0.45;
+    }
+    .back.subj-chem > .paper {
+        background: $hex;
+        background-size: 24px 41.6px;
+        opacity: 0.5;
     }
     // Dot paper, strongest at the bottom and gone halfway up.
     .back > .paper {
