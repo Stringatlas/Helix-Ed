@@ -167,7 +167,8 @@
         align-items: center;
         justify-content: space-between;
         gap: $spacing-lg;
-        max-width: $desktop-width;
+        // 1200px on laptops, wider on big monitors with the page content.
+        max-width: calc(var(--content-max) - 40px);
         margin: 0 auto;
         padding: 12px 20px;
     }

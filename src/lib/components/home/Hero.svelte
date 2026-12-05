@@ -68,6 +68,11 @@
         align-items: center;
         padding: 0 6%;
 
+        // Big monitors: line the hero text up with the content column below it.
+        @media (min-width: 1680px) {
+            padding: 0 calc((100% - var(--content-max)) / 2);
+        }
+
         @media (max-width: $mobile-width) {
             flex-direction: column-reverse;
             justify-content: center;
@@ -83,6 +88,11 @@
         right: 0;
         bottom: 0;
         width: 58%;
+
+        @media (min-width: 1680px) {
+            right: calc((100% - var(--content-max)) / 2);
+            width: calc(var(--content-max) * 0.58);
+        }
         display: flex;
         align-items: center;
         justify-content: center;

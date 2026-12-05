@@ -185,7 +185,7 @@
     }
 
     .wrap {
-        max-width: 1240px;
+        max-width: var(--content-max);
         margin: 0 auto;
     }
 
@@ -246,7 +246,7 @@
     .hero-inner {
         position: relative;
         z-index: 2;
-        max-width: 1240px;
+        max-width: var(--content-max);
         margin: 0 auto;
     }
 

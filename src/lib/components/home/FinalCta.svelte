@@ -48,7 +48,7 @@
         @include dk-card;
         position: relative;
         overflow: hidden;
-        max-width: 1240px;
+        max-width: var(--content-max);
         margin: 0 auto;
         padding: 56px 32px;
         text-align: center;

@@ -123,7 +123,7 @@
 <style lang="scss">
 	.live-page { min-width: 0; min-height: calc(100vh - 320px); color: $dk-body; background: $dk-page-bg; }
 	.hero { padding: 56px 6% 48px; background: $dk-hero-bg; @media (max-width: $mobile-width) { padding: 40px 20px 32px; } }
-	.hero-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between; }
+	.hero-inner { max-width: var(--content-max); margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between; }
 	.eyebrow { @include dk-eyebrow; }
 	h1 { margin: 0 0 14px; font-size: 48px; line-height: 1.15; font-weight: 700; color: $dk-text; @media (max-width: $mobile-width) { font-size: 34px; } }
 	.meta { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 16px; color: $dk-muted; }
@@ -138,7 +138,7 @@
 	.dot.live { animation: liveDot 1.6s ease-in-out infinite; }
 	@keyframes liveDot { 0%, 100% { box-shadow: 0 0 0 0 rgba(60, 255, 90, 0.6); } 50% { box-shadow: 0 0 0 8px rgba(60, 255, 90, 0); } }
 	.body { padding: 48px 6% 96px; @media (max-width: $mobile-width) { padding: 32px 20px 64px; } }
-	.wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px; min-width: 0; }
+	.wrap { max-width: var(--content-max); margin: 0 auto; display: flex; flex-direction: column; gap: 48px; min-width: 0; }
 	.card { @include dk-card; padding: 30px; min-width: 0; @media (max-width: $mobile-width) { padding: 24px 20px; } }
 	.card h2 { margin: 0 0 8px; font-size: 28px; font-weight: 700; color: $dk-text; }
 	.card p { margin: 0 0 8px; font-size: 16px; line-height: 1.6; color: $dk-muted; }

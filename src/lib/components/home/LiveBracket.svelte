@@ -23,7 +23,7 @@
     }
 
     .wrap {
-        max-width: 1240px;
+        max-width: var(--content-max);
         margin: 0 auto;
     }
 

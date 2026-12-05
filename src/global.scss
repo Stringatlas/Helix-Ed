@@ -125,3 +125,22 @@ a {
         scroll-behavior: auto !important;
     }
 }
+
+// Content width: laptop layout up to 1680px wide, then wider on big monitors so the
+// extra space is used (text sizes stay the same).
+:root {
+    --content-max: 1240px;
+    --wide-max: 1320px;
+}
+@media (min-width: 1680px) {
+    :root {
+        --content-max: 1480px;
+        --wide-max: 1560px;
+    }
+}
+@media (min-width: 2100px) {
+    :root {
+        --content-max: 1800px;
+        --wide-max: 1880px;
+    }
+}

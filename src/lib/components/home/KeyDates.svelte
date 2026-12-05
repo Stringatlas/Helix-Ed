@@ -80,7 +80,7 @@
         grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
         align-items: start;
         gap: 48px;
-        max-width: 1240px;
+        max-width: var(--content-max);
         margin: 0 auto;
     }
 

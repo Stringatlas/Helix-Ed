@@ -87,6 +87,8 @@
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 48px;
+        max-width: var(--content-max);
+        margin-inline: auto;
 
         @media (max-width: 1100px) {
             grid-template-columns: repeat(2, 1fr);

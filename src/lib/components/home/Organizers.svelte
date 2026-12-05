@@ -44,7 +44,7 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: center;
         gap: 64px;
-        max-width: 1400px;
+        max-width: calc(var(--content-max) + 160px);
         margin: 0 auto;
 
         @media (max-width: $mobile-width) {
