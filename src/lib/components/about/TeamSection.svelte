@@ -73,7 +73,7 @@
         scroll-margin-top: $nav-height;
     }
     .inner {
-        max-width: 1240px;
+        max-width: var(--content-max);
         margin: 0 auto;
     }
     .eyebrow {
@@ -115,9 +115,9 @@
             color: #fff;
         }
     }
-    // About 1.7 rows of cards are visible; the rest scrolls.
+    // About 1.7 rows of cards are visible on a laptop; taller windows show more rows.
     .scroll {
-        max-height: 520px;
+        max-height: clamp(520px, calc(100vh - 380px), 960px);
         overflow-y: auto;
         padding: 6px;
         margin: -6px;
@@ -130,7 +130,7 @@
     }
     .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, 196px);
+        grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
         gap: 12px;
 
         // Two per row on phones, so one portrait doesn't fill the screen.

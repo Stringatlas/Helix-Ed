@@ -30,7 +30,7 @@
 
     .panel {
         @include forest-surface(78% 40%);
-        max-width: 1240px;
+        max-width: var(--content-max);
         margin: 0 auto;
         border-radius: $radius-panel + 4px;
         padding: 48px;

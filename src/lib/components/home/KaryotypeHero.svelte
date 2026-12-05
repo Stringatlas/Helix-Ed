@@ -373,7 +373,7 @@
     }
 
     .inner {
-        max-width: 1320px;
+        max-width: var(--wide-max);
         margin: 0 auto;
         display: flex;
         flex-wrap: wrap;

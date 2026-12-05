@@ -60,7 +60,7 @@
         @include section(32px, 96px);
     }
     .inner {
-        max-width: 1240px;
+        max-width: var(--content-max);
         margin: 0 auto;
         display: grid;
         grid-template-columns: repeat(2, 1fr);

@@ -138,7 +138,7 @@
     }
 
     .bar {
-        max-width: 1320px;
+        max-width: var(--wide-max);
         height: 100%;
         margin: 0 auto;
         display: flex;

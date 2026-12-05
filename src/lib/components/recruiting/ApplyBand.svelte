@@ -19,7 +19,7 @@
     }
     .band {
         @include forest-surface(78% 40%);
-        max-width: 1240px;
+        max-width: var(--content-max);
         margin: 0 auto;
         border-radius: 32px;
         padding: 56px;

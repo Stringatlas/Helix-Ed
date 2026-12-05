@@ -22,7 +22,7 @@
     }
     .band {
         @include card($radius-card + 2px);
-        max-width: 1240px;
+        max-width: var(--content-max);
         margin: 0 auto;
         display: flex;
         flex-wrap: wrap;

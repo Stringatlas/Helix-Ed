@@ -76,7 +76,7 @@
 
     .top,
     .bottom {
-        max-width: 1240px;
+        max-width: var(--content-max);
         margin-left: auto;
         margin-right: auto;
     }

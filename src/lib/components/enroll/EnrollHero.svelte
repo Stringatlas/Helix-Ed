@@ -31,7 +31,7 @@
         @include section(72px, 64px);
     }
     .inner {
-        max-width: 1240px;
+        max-width: var(--content-max);
         margin: 0 auto;
     }
     .eyebrow {
