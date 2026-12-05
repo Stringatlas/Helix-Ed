@@ -121,7 +121,7 @@
 </div>
 
 <style lang="scss">
-	.live-page { min-width: 0; min-height: calc(100vh - 320px); color: $dk-body; background: $dk-page-bg; }
+	.live-page { min-width: 0; min-height: calc(100vh / var(--zoom, 1) - 320px); color: $dk-body; background: $dk-page-bg; }
 	.hero { padding: 56px 6% 48px; background: $dk-hero-bg; @media (max-width: $mobile-width) { padding: 40px 20px 32px; } }
 	.hero-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between; }
 	.eyebrow { @include dk-eyebrow; }

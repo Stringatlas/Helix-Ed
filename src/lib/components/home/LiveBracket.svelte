@@ -42,7 +42,7 @@
     iframe {
         display: block;
         width: 100%;
-        height: 80vh;
+        height: calc(80vh / var(--zoom, 1));
         min-height: 600px;
         background: $dk-card;
         border: 1px solid $dk-card-border;
@@ -50,7 +50,7 @@
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 
         @media (max-width: $mobile-width) {
-            height: 60vh;
+            height: calc(60vh / var(--zoom, 1));
             min-height: 400px;
         }
     }
