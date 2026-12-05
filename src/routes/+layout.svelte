@@ -19,7 +19,7 @@
 
 <style lang="scss">
     .app-layout {
-        min-height: calc(100vh / var(--zoom, 1));
+        min-height: 100vh;
         display: flex;
         flex-direction: column;
     }

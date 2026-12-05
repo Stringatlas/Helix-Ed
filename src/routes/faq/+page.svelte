@@ -130,7 +130,7 @@
 
 <style lang="scss">
     .page {
-        min-height: calc(100vh / var(--zoom, 1));
+        min-height: 100vh;
         font-family: Montserrat, sans-serif;
         color: $dk-body;
         background: $dk-page-bg;

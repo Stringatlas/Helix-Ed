@@ -4,22 +4,6 @@
 		<meta charset="utf-8" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-        <script>
-            // Big monitors: scale the whole page up from the 1440px laptop layout so it fills
-            // the screen at the same proportions. Laptops, tablets and phones are untouched.
-            // --zoom lets vh-based heights divide the zoom back out (zoom also scales vh).
-            (function () {
-                var BASE = 1440, MAX = 2, root = document.documentElement;
-                function fit() {
-                    var z = Math.min(Math.max(window.innerWidth / BASE, 1), MAX);
-                    root.style.zoom = z > 1 ? String(z) : '';
-                    root.style.setProperty('--zoom', String(z));
-                }
-                fit();
-                window.addEventListener('resize', fit);
-            })();
-        </script>
-
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
         
         <!-- Preload critical fonts -->
