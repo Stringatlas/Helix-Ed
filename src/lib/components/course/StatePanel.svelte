@@ -28,7 +28,7 @@
     section {
         @include section(96px, 112px);
         background: radial-gradient(circle at 50% 0%, $surface-tint 0%, $surface 60%);
-        min-height: calc(100vh - $nav-height);
+        min-height: calc(100vh / var(--zoom, 1) - $nav-height);
         box-sizing: border-box;
         @media (max-width: $mobile-width) {
             padding-top: 56px;

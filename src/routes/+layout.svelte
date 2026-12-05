@@ -58,7 +58,7 @@
     }
 
     main {
-        min-height: calc(100vh - $nav-height);
+        min-height: calc(100vh / var(--zoom, 1) - $nav-height);
     }
 
     * {
