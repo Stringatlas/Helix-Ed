@@ -4,12 +4,17 @@
     or Enter flips to the full bio. All fields come from a Sanity instructor.
 -->
 <script lang="ts">
+    import { createEventDispatcher } from "svelte";
     import type { Instructor } from "$lib/types";
     import { capitalizeFirstLetter } from "$lib/util";
 
     export let person: Instructor;
 
     let flipped = false;
+    // Fired just before the card flips, while the old layout is still on screen,
+    // so the team grid can measure positions and animate the reflow.
+    const dispatch = createEventDispatcher<{ willtoggle: HTMLElement }>();
+    let card: HTMLDivElement;
 
     // Mascots (Timmy): no school or role line, just the tag and blurb.
     $: mascot = person.role === "Mascot";
@@ -43,6 +48,7 @@
     }
 
     function toggle() {
+        dispatch("willtoggle", card);
         flipped = !flipped;
     }
     function onKey(e: KeyboardEvent) {
@@ -54,6 +60,7 @@
 </script>
 
 <div
+    bind:this={card}
     class="pc"
     class:flipped
     role="button"
@@ -131,6 +138,11 @@
         outline-offset: 4px;
         cursor: pointer;
         transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        // Flipped cards take two grid slots; the cards after them move along
+        // (TeamSection animates the move).
+        &.flipped {
+            grid-column: span 2;
+        }
         &:hover,
         &:focus-visible {
             transform: translateY(-3px);

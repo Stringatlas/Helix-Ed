@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { tick } from "svelte";
     import { reveal } from "$lib/actions/reveal";
     import type { Instructor } from "$lib/types";
     import TeamCard from "./TeamCard.svelte";
@@ -33,6 +34,36 @@
     // The first three tabs always show; BioBrawl Committee and Past Members only when they have people.
     $: tabs = (["lead", "inst", "ta", "bb", "past"] as Tab[]).filter((t) => t === "lead" || t === "inst" || t === "ta" || groups[t].people.length > 0);
     $: if (!tabs.includes(active)) active = "lead";
+
+    // A flipped card spans two grid slots, so it widens to the right and the cards
+    // after it shift along (wrapping to the next row). FLIP animation: measure
+    // every card before and after the change, then animate from old to new.
+    const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+    const DURATION = 550;
+
+    async function animateReflow(e: CustomEvent<HTMLElement>) {
+        const grid = e.detail.parentElement;
+        if (!grid || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const cards = [...grid.children] as HTMLElement[];
+        cards.forEach((c) => c.getAnimations().forEach((a) => a.finish()));
+        const before = new Map(cards.map((c) => [c, c.getBoundingClientRect()]));
+        await tick();
+        for (const c of cards) {
+            const a = before.get(c)!;
+            const b = c.getBoundingClientRect();
+            const dx = a.left - b.left;
+            const dy = a.top - b.top;
+            const resized = Math.abs(a.width - b.width) > 1;
+            if (!dx && !dy && !resized) continue;
+            const from: Keyframe = { transform: `translate(${dx}px, ${dy}px)` };
+            const to: Keyframe = { transform: "translate(0, 0)" };
+            if (resized) {
+                from.width = `${a.width}px`;
+                to.width = `${b.width}px`;
+            }
+            c.animate([from, to], { duration: DURATION, easing: EASE });
+        }
+    }
 </script>
 
 <section id="team">
@@ -54,7 +85,7 @@
                     {#if groups[t].people.length}
                         <div class="grid">
                             {#each groups[t].people as person (person.name)}
-                                <TeamCard {person} />
+                                <TeamCard {person} on:willtoggle={animateReflow} />
                             {/each}
                         </div>
                     {:else}
@@ -131,6 +162,9 @@
     .grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+        // If a card in the last column widens, it moves to the next row and a
+        // later card fills the gap it leaves, so no row ends with a hole.
+        grid-auto-flow: row dense;
         gap: 12px;
 
         // Two per row on phones, so one portrait doesn't fill the screen.
