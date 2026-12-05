@@ -16,11 +16,12 @@
               ]
     ).slice().sort((a, b) => a.rank - b.rank) as Place[];
 
-    $: podiumPlaces = resolvedPlaces.filter((place) => place.rank <= 3);
     $: runnersUp = resolvedPlaces.filter((place) => place.rank > 3);
-    $: orderedPodium = [2, 1, 3]
-        .map((rank) => podiumPlaces.find((place) => place.rank === rank))
-        .filter((place): place is Place => place !== undefined);
+    // Always show all three steps; a rank with no recorded team reads "—" / "Not recorded".
+    $: orderedPodium = [2, 1, 3].map((rank) => {
+        const place = resolvedPlaces.find((p) => p.rank === rank);
+        return { rank, place, recorded: place !== undefined };
+    });
 
     function formatAward(award: string) {
         return award.startsWith('$') ? award : `$${award}`;
@@ -29,18 +30,20 @@
 
 <div class="results">
     <div class="podium-stage" role="list" aria-label="Top places">
-        {#each orderedPodium as place (place.rank)}
-            <div class="column" data-place={place.rank} role="listitem">
-                {#if place.rank === 1}
+        {#each orderedPodium as { rank, place, recorded } (rank)}
+            <div class="column" data-place={rank} role="listitem">
+                {#if rank === 1}
                     <div class="crown" aria-hidden="true">
                         <svg width="44" height="44" viewBox="0 0 256 256" fill="currentColor"><path d="M32,80l40,56,56-88,56,88,40-56-24,120H56Z"></path></svg>
                     </div>
                 {/if}
-                <p class="team-name">{place.team || 'TBD'}</p>
-                {#if place.award != null}
+                <p class="team-name">{recorded ? place?.team || 'TBD' : '—'}</p>
+                {#if !recorded}
+                    <p class="award">Not recorded</p>
+                {:else if place?.award != null}
                     <p class="award">{formatAward(place.award)}</p>
                 {/if}
-                <div class="block"><span class="place-number">{place.rank}</span></div>
+                <div class="block"><span class="place-number">{rank}</span></div>
             </div>
         {/each}
     </div>
