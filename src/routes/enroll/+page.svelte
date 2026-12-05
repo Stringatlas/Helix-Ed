@@ -10,6 +10,7 @@
     import ClosedCourseCard from "$lib/components/enroll/ClosedCourseCard.svelte";
     import EnrollCta from "$lib/components/enroll/EnrollCta.svelte";
     import { subjectKey, subjectLabel, seasonYear } from "$lib/components/enroll/subjectTints";
+    import { subjectRank } from "$lib/components/enroll/courseText";
 
     export let data: PageData;
 
@@ -21,10 +22,10 @@
     // Selected subject key (case-insensitive), or null for "All".
     let subject: string | null = null;
 
-    // Distinct subjects among closed courses, grouped by normalized key, sorted by label. Copies only.
+    // Distinct subjects among closed courses, grouped by normalized key, in the design order (then alphabetical). Copies only.
     $: subjects = [...new Map([...closedCourses].filter((c) => subjectKey(c.subject)).map((c) => [subjectKey(c.subject), subjectLabel(c.subject)])).entries()]
         .map(([key, label]) => ({ key, label }))
-        .sort((a, b) => a.label.localeCompare(b.label));
+        .sort((a, b) => subjectRank(a.key) - subjectRank(b.key) || a.label.localeCompare(b.label));
     $: if (subject !== null && !subjects.some((s) => s.key === subject)) subject = null;
     // Newest season first; undated courses last; ties keep the original order.
     $: sortedClosed = [...closedCourses]
@@ -32,7 +33,6 @@
         .sort((a, b) => b.y - a.y || a.i - b.i)
         .map((x) => x.c);
     $: shownClosed = sortedClosed.filter((c) => subject === null || subjectKey(c.subject) === subject);
-        $: sharedFormat = openCourses.find((c) => c.classFormat)?.classFormat;
 </script>
 
 <Seo title="Our Courses | Helix-Ed" description="Explore Helix-Ed's expertly crafted curriculum — interactive courses taught by instructors from top universities." />
@@ -54,7 +54,7 @@
 }} />
 
 <main>
-    <EnrollHero classFormat={sharedFormat} />
+    <EnrollHero note={data.uiCopy?.enrollNote} />
 
     <section class="group open">
         <div class="inner">

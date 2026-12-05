@@ -14,6 +14,7 @@
     import SubjectChemistry from "./SubjectChemistry.svelte";
     import SubjectBiology from "./SubjectBiology.svelte";
     import SubjectEconomics from "./SubjectEconomics.svelte";
+    import SubjectComputerScience from "./SubjectComputerScience.svelte";
     import SummerCourses from "./SummerCourses.svelte";
 
     export let subject: string;
@@ -27,6 +28,7 @@
         chemistry: SubjectChemistry,
         biology: SubjectBiology,
         economics: SubjectEconomics,
+        "computer science": SubjectComputerScience,
     };
 
     $: component = bySubject[subject.toLowerCase().trim()] ?? SummerCourses;

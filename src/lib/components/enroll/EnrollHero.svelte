@@ -1,5 +1,5 @@
 <script lang="ts">
-    export let classFormat: string | undefined = undefined;
+    export let note: string | undefined = undefined;
 </script>
 
 <section>
@@ -10,13 +10,17 @@
             <strong class="hl">Discover your passion</strong> with courses built by instructors from
             <strong>top universities</strong>.
         </p>
-        <p class="note">
-            <svg width="22" height="22" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="128" cy="128" r="96" />
-                <path d="M128,72v56l40,24" />
-            </svg>
-            {classFormat || "Small sized Zoom classes with recordings available for two months"}
-        </p>
+        {#if note}
+            <p class="note">
+                <svg width="22" height="22" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M200,224H56a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h96l56,56V216A8,8,0,0,1,200,224Z" />
+                    <polyline points="152 32 152 88 208 88" />
+                    <line x1="96" y1="136" x2="160" y2="136" />
+                    <line x1="96" y1="168" x2="160" y2="168" />
+                </svg>
+                {note}
+            </p>
+        {/if}
     </div>
 </section>
 

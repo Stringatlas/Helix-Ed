@@ -14,6 +14,7 @@
         chemistry: { bg: "#fff7ed", fg: "#c2410c" },
         biology: { bg: "#fdf4ff", fg: "#a21caf" },
         economics: { bg: "#eef2ff", fg: "#4338ca" },
+        "computer science": { bg: "#f0fdfa", fg: "#0f766e" },
     };
     const neutral = { bg: "#eaf3e6", fg: "#007a00" };
 

@@ -5,16 +5,19 @@
 -->
 <script lang="ts">
     import { onMount } from "svelte";
+    import biobrawlMark from "$lib/images/about/biobrawl-mark.png";
+    import helixedMark from "$lib/images/about/helixed-mark.png";
 
-    const milestones = [
-        { date: "May 2024", title: "The first BioBrawl", text: "High school club leaders in the BISV USABO Club ran the first BioBrawl, a biology competition." },
-        { date: "Summer 2024", title: "HelixEd is founded", text: "The same team grew beyond biology and launched HelixEd's first online summer courses." },
+    const milestones: { date: string; title: string; text: string; icon: "biobrawl" | "helixed" | "layers" | "trophy"; last?: boolean }[] = [
+        { date: "May 2024", title: "The first BioBrawl", text: "High school club leaders in the BISV USABO Club ran the first BioBrawl, a biology competition.", icon: "biobrawl" },
+        { date: "Summer 2024", title: "HelixEd is founded", text: "The same team grew beyond biology and launched HelixEd's first online summer courses.", icon: "helixed" },
         {
             date: "2025–2026",
             title: "Six subjects, two divisions",
             text: "Courses grew to six subjects, taught by university instructors and supported by high school TAs. BioBrawl added middle school and high school divisions.",
+            icon: "layers",
         },
-        { date: "January 2027", title: "The 4th BioBrawl", text: "BioBrawl returns for its fourth competition.", last: true },
+        { date: "January 2027", title: "The 4th BioBrawl", text: "BioBrawl returns for its fourth competition.", icon: "trophy", last: true },
     ];
 
     const W = 1240;
@@ -92,19 +95,45 @@
         <path bind:this={trace} class="trace" {d} />
         <path class="sweep" {d} pathLength="100" stroke-dasharray="3 97" />
     </svg>
-    <ol class="labels">
+    <ol class="steps">
         {#each milestones as m, i}
-            <li>
+            <li style="--c: {i + 1}">
                 <p class="date" class:last={m.last} bind:this={dateEls[i]}>{m.date}</p>
-                <h3>{m.title}</h3>
-                <p class="text">{m.text}</p>
+                <div class="body">
+                    <div class="tile" aria-hidden="true">
+                        {#if m.icon === "biobrawl"}
+                            <img class="mark bb" src={biobrawlMark} alt="" width="42" height="42" />
+                        {:else if m.icon === "helixed"}
+                            <img class="mark hx" src={helixedMark} alt="" width="30" height="40" />
+                        {:else if m.icon === "layers"}
+                            <svg width="34" height="34" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"
+                                ><rect x="40" y="168" width="176" height="40" rx="8" /><rect x="56" y="120" width="160" height="40" rx="8" /><rect x="32" y="72" width="168" height="40" rx="8" /><line
+                                    x1="76"
+                                    y1="168"
+                                    x2="76"
+                                    y2="208"
+                                /><line x1="92" y1="120" x2="92" y2="160" /><line x1="68" y1="72" x2="68" y2="112" /></svg
+                            >
+                        {:else}
+                            <svg width="34" height="34" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"
+                                ><path d="M56 56v55.1c0 39.7 31.8 72.6 71.5 72.9A72 72 0 0 0 200 112V56Z" /><line x1="96" y1="224" x2="160" y2="224" /><line x1="128" y1="184" x2="128" y2="224" /><path
+                                    d="M200 128h8a32 32 0 0 0 32-32V80a8 8 0 0 0-8-8h-32"
+                                /><path d="M56 128h-8.6A32 32 0 0 1 16 96V80a8 8 0 0 1 8-8h32" /></svg
+                            >
+                        {/if}
+                    </div>
+                    <div class="copy">
+                        <h3>{m.title}</h3>
+                        <p class="text">{m.text}</p>
+                    </div>
+                </div>
             </li>
         {/each}
     </ol>
 </div>
 
 <style lang="scss">
-    svg {
+    .timeline > svg {
         display: block;
         width: 100%;
         height: auto;
@@ -144,33 +173,70 @@
         }
     }
 
-    .labels {
-        list-style: none;
-        margin: 18px 0 0;
-        padding: 0;
+    // Desktop: dates (row 1) sit above the trace (row 2), each over its beat; the
+    // milestone cards (row 3) sit below. The list items dissolve into the grid.
+    .timeline {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-
-        @media (max-width: $mobile-width) {
-            grid-template-columns: 1fr;
-            gap: 22px;
-            margin-top: 28px;
-        }
+        grid-template-rows: auto auto auto;
+        row-gap: 0;
+    }
+    .timeline > svg {
+        grid-row: 2;
+        grid-column: 1 / -1;
+    }
+    .steps {
+        display: contents;
+        list-style: none;
+        margin: 0;
+        padding: 0;
     }
     li {
-        text-align: center;
-        padding: 0 16px;
-        @media (max-width: $mobile-width) {
-            padding: 0;
-        }
+        display: contents;
     }
     .date {
-        margin: 0 0 6px;
-        font-size: 15px;
+        grid-row: 1;
+        grid-column: var(--c);
+        margin: 0 0 16px;
+        text-align: center;
+        font-size: 16px;
         font-weight: 800;
-        color: $green-text;
+        color: #008a00;
         &.last {
             color: #00a000;
+        }
+    }
+    .body {
+        grid-row: 3;
+        grid-column: var(--c);
+        margin-top: 22px;
+        padding: 0 16px;
+        text-align: center;
+    }
+    .tile {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 14px;
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid #d9e6d5;
+        box-shadow: 0 4px 14px rgba(4, 33, 12, 0.06);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #008a00;
+        flex-shrink: 0;
+    }
+    .mark {
+        display: block;
+        object-fit: contain;
+        &.bb {
+            width: 42px;
+            height: 42px;
+        }
+        &.hx {
+            width: 30px;
+            height: 40px;
         }
     }
     h3 {
@@ -185,5 +251,43 @@
         font-size: 15px;
         line-height: 1.6;
         color: $ink-muted;
+    }
+
+    // Phones: no trace, a vertical stack of dated rows.
+    @media (max-width: $mobile-width) {
+        .timeline {
+            display: block;
+        }
+        .timeline > svg {
+            display: none;
+        }
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+        li {
+            display: block;
+        }
+        .date {
+            margin: 0 0 10px;
+            text-align: left;
+        }
+        .body {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            margin-top: 0;
+            padding: 0;
+            text-align: left;
+        }
+        .tile {
+            margin: 0;
+            width: 56px;
+            height: 56px;
+        }
+        .copy {
+            min-width: 0;
+        }
     }
 </style>

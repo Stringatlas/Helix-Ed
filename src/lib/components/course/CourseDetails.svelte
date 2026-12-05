@@ -2,54 +2,59 @@
     import type { Course } from "$lib/types";
     import { reveal } from "$lib/actions/reveal";
     import CoursePageGlyph from "$lib/components/icons/CoursePageGlyph.svelte";
+    import { boldSegments, summaryText, formatLabel } from "$lib/components/enroll/courseText";
 
     export let course: Course;
 
-    const DEFAULT_FORMAT = "Small sized Zoom classes with recordings available for two months";
-
-    // Some courses in Sanity repeat the description in `content`; don't show it twice.
-    const normalize = (s: string | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
-    $: showContent = !!course.content && normalize(course.content) !== normalize(course.description);
+    $: segments = boldSegments(summaryText(course));
+    $: who = course.gradeLevel || course.studentDescription;
+    $: format = formatLabel(course);
+    $: content = course.content?.trim();
 </script>
 
 <div class="col">
     <div class="card" use:reveal>
         <h2>About this course</h2>
-        {#if course.description}
-            <p class="lead">{course.description}</p>
+        {#if segments.length}
+            <p class="lead">{#each segments as seg}{#if seg.bold}<strong>{seg.text}</strong>{:else}{seg.text}{/if}{/each}</p>
         {/if}
-        <div class="facts">
-            {#if course.level}
-                <div class="fact">
-                    <span class="ic"><CoursePageGlyph name="book" /></span>
-                    <div>
-                        <p class="k">Level</p>
-                        <p class="v">{course.level}</p>
+        {#if course.level || who || format}
+            <div class="facts">
+                {#if course.level}
+                    <div class="fact">
+                        <span class="ic"><CoursePageGlyph name="book" /></span>
+                        <div>
+                            <p class="k">Level</p>
+                            <p class="v">{course.level}</p>
+                        </div>
                     </div>
-                </div>
-            {/if}
-            {#if course.studentDescription}
-                <div class="fact">
-                    <span class="ic"><CoursePageGlyph name="cap" /></span>
-                    <div>
-                        <p class="k">Who should take this course</p>
-                        <p class="v">{course.studentDescription}</p>
+                {/if}
+                {#if who}
+                    <div class="fact">
+                        <span class="ic"><CoursePageGlyph name="cap" /></span>
+                        <div>
+                            <p class="k">Who</p>
+                            <p class="v">{who}</p>
+                            {#if course.prerequisites}<p class="sub">{course.prerequisites}</p>{/if}
+                        </div>
                     </div>
-                </div>
-            {/if}
-            <div class="fact">
-                <span class="ic"><CoursePageGlyph name="video" /></span>
-                <div>
-                    <p class="k">Class format</p>
-                    <p class="v">{course.classFormat ?? DEFAULT_FORMAT}</p>
-                </div>
+                {/if}
+                {#if format}
+                    <div class="fact">
+                        <span class="ic"><CoursePageGlyph name="video" /></span>
+                        <div>
+                            <p class="k">Format</p>
+                            <p class="v">{format}</p>
+                        </div>
+                    </div>
+                {/if}
             </div>
-        </div>
+        {/if}
     </div>
-    {#if showContent}
+    {#if content}
         <div class="card" use:reveal>
             <h2>Course content</h2>
-            <p class="body">{course.content}</p>
+            <p class="body">{content}</p>
         </div>
     {/if}
 </div>
@@ -94,6 +99,7 @@
     }
     .facts {
         display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
         gap: 12px;
     }
     .fact {
@@ -126,8 +132,18 @@
     .v {
         margin: 0;
         font-size: 16px;
-        font-weight: 600;
+        font-weight: 700;
         line-height: 1.5;
         color: $ink;
+    }
+    .sub {
+        margin: 2px 0 0;
+        font-size: 14px;
+        line-height: 1.4;
+        color: $ink-faint;
+    }
+    .lead strong {
+        color: $ink;
+        font-weight: 700;
     }
 </style>

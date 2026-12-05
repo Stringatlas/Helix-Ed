@@ -117,7 +117,7 @@
     }
     // About 1.7 rows of cards are visible; the rest scrolls.
     .scroll {
-        max-height: 896px;
+        max-height: 520px;
         overflow-y: auto;
         padding: 6px;
         margin: -6px;
@@ -125,13 +125,13 @@
         scrollbar-color: #9fd8ae transparent;
         overscroll-behavior: contain;
         @media (max-width: $mobile-width) {
-            max-height: 720px;
+            max-height: 640px;
         }
     }
     .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
-        gap: 18px;
+        grid-template-columns: repeat(auto-fill, 196px);
+        gap: 12px;
 
         // Two per row on phones, so one portrait doesn't fill the screen.
         @media (max-width: $mobile-width) {

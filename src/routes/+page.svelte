@@ -5,6 +5,7 @@
     import ProgramCards from "$lib/components/home/ProgramCards.svelte";
     import CourseGrid from "$lib/components/home/CourseGrid.svelte";
     import WhyHelixEd from "$lib/components/home/WhyHelixEd.svelte";
+    import InterestSignup from "$lib/components/home/InterestSignup.svelte";
     import Seo from "$lib/components/Seo.svelte";
     import { page } from "$app/stores";
 </script>
@@ -20,6 +21,7 @@
     <ProgramCards />
     <CourseGrid featuredSubjects={$page.data.uiCopy?.featuredSubjects ?? []} />
     <WhyHelixEd />
+    <InterestSignup />
 </div>
 
 <style lang="scss">

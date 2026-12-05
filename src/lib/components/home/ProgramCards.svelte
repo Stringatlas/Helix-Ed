@@ -33,7 +33,7 @@
                     </div>
                 </div>
                 <p class="text">
-                    Our annual online biology competition for grades 6–12.{#if registrationOpen} Registration for BioBrawl {BIOBRAWL_PROMO.year} is open now.{/if}
+                    Our annual online biology competition for grades 6–12.{#if registrationOpen}{" "}Registration for BioBrawl {BIOBRAWL_PROMO.year} is open now.{/if}
                 </p>
                 <a class="link" href={BIOBRAWL_PROMO.url}>Learn about BioBrawl →</a>
             </div>
@@ -158,10 +158,11 @@
     .link {
         font-weight: 700;
         font-size: 16px;
-        text-decoration: none;
+        text-decoration: underline;
+        text-underline-offset: 3px;
 
         &:hover {
-            text-decoration: underline;
+            text-decoration-thickness: 2px;
         }
         &:focus-visible {
             outline: 2px solid currentColor;

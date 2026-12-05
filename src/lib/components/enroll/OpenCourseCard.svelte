@@ -2,12 +2,18 @@
     import type { Course } from "$lib/types";
     import SubjectIcon from "$lib/components/icons/SubjectIcon.svelte";
     import { tintFor, subjectLabel } from "./subjectTints";
+    import { boldSegments, summaryText, daysAndTime, classesLine } from "./courseText";
 
     export let course: Course;
 
     $: tint = tintFor(course.subject);
     $: label = subjectLabel(course.subject);
     $: href = "/classes/" + course.slug?.current;
+    $: summary = summaryText(course);
+    $: segments = boldSegments(summary);
+    $: when = daysAndTime(course);
+    $: classes = classesLine(course);
+    $: dateText = course.dateRange || course.dates;
 </script>
 
 <article class="card">
@@ -21,51 +27,29 @@
             {#if course.gradeLevel}<span class="grade">{course.gradeLevel}</span>{/if}
         </div>
         <h3>{course.title}</h3>
-        {#if course.content}<p class="desc">{course.content}</p>{/if}
+        {#if summary}
+            <p class="desc">{#each segments as seg}{#if seg.bold}<strong>{seg.text}</strong>{:else}{seg.text}{/if}{/each}</p>
+        {/if}
         <div class="facts">
-            {#if course.dateRange}
+            {#if dateText}
                 <span>
                     <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="40" width="176" height="176" rx="8" /><path d="M176,24V56M80,24V56M40,88H216" /></svg>
-                    {course.dateRange}
+                    {dateText}
                 </span>
-                {#if course.classTime}
+            {/if}
+            {#if when}
                 <span>
                     <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="128" cy="128" r="96" /><polyline points="128 72 128 128 184 128" /></svg>
-                    {course.classTime}
-                </span>
-                {/if}
-            {:else if course.dates}
-                <span>
-                    <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="40" width="176" height="176" rx="8" /><path d="M176,24V56M80,24V56M40,88H216" /></svg>
-                    {course.dates}
+                    {when}
                 </span>
             {/if}
-            {#if course.meetingDays}
+            {#if classes}
                 <span>
-                    {#if course.dateRange}<svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="200 32 232 64 200 96" /><path d="M24,128V112a48,48,0,0,1,48-48H232" /><polyline points="56 224 24 192 56 160" /><path d="M232,128v16a48,48,0,0,1-48,48H24" /></svg>{:else}<svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="128" cy="128" r="96" /><polyline points="128 72 128 128 184 128" /></svg>{/if}
-                    {course.meetingDays}
-                </span>
-            {/if}
-            {#if course.classCount}
-                <span>
-                    <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M128 88a32 32 0 0 1 32-32h72v144h-72a32 32 0 0 0-32 32" /><path d="M24 200h72a32 32 0 0 1 32 32V88a32 32 0 0 0-32-32H24Z" /></svg>
-                    {course.classCount} classes
-                </span>
-            {/if}
-            {#if course.classFormat}
-                <span>
-                    <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="32" y="56" width="192" height="144" rx="8" /><path d="M96,224h64M128,200v24" /></svg>
-                    {course.classFormat}
-                </span>
-            {/if}
-            {#if course.tuition}
-                <span>
-                    <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="128" cy="128" r="96" /><path d="M160,96a32,24,0,0,0-32-16c-18,0-32,10-32,24s14,20,32,24,32,10,32,24-14,24-32,24a32,24,0,0,1-32-16M128,64V80M128,176v16" /></svg>
-                    ${course.tuition}
+                    <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="24" y="64" width="160" height="128" rx="8" /><polyline points="184 112 232 80 232 176 184 144" /></svg>
+                    {classes}
                 </span>
             {/if}
         </div>
-        {#if course.refundPolicy}<p class="refund">{course.refundPolicy}</p>{/if}
         <div class="actions">
             <a {href} class="cta">View course <span class="arrow">→</span></a>
             {#if course.registrationForm}
@@ -178,10 +162,17 @@
         line-height: 1.6;
         color: $ink-muted;
         display: -webkit-box;
-        -webkit-line-clamp: 6;
+        -webkit-line-clamp: 4;
         -webkit-box-orient: vertical;
-        line-clamp: 6;
+        line-clamp: 4;
         overflow: hidden;
+        strong {
+            color: $ink;
+            font-weight: 700;
+            &:nth-of-type(even) {
+                color: #00a000;
+            }
+        }
     }
     .facts {
         display: flex;
@@ -198,12 +189,6 @@
             flex-shrink: 0;
             color: $green-text;
         }
-    }
-    .refund {
-        margin: 0;
-        font-size: 13px;
-        line-height: 1.5;
-        color: $ink-faint;
     }
     .actions {
         display: flex;

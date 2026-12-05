@@ -4,10 +4,14 @@
     import SubjectIcon from "$lib/components/icons/SubjectIcon.svelte";
     import CoursePageGlyph from "$lib/components/icons/CoursePageGlyph.svelte";
     import { tintFor } from "./subjectTints";
+    import { daysAndTime, classesLine } from "$lib/components/enroll/courseText";
 
     export let course: Course;
 
     $: tint = tintFor(course.subject);
+    $: when = daysAndTime(course);
+    $: classes = classesLine(course);
+    $: dateText = course.dateRange || course.dates;
     $: subjectLabel = (course.subject ?? "")
         .split(" ")
         .map(capitalizeFirstLetter)
@@ -30,22 +34,14 @@
                 </div>
                 <h1>{course.title}</h1>
                 <div class="meta">
-                    {#if course.dateRange}
-                        <span><CoursePageGlyph name="calendar" />{course.dateRange}</span>
-                        {#if course.classTime}
-                            <span><CoursePageGlyph name="clock" />{course.classTime}</span>
-                        {/if}
-                    {:else if course.dates}
-                        <span><CoursePageGlyph name="calendar" />{course.dates}</span>
+                    {#if dateText}
+                        <span><CoursePageGlyph name="calendar" />{dateText}</span>
                     {/if}
-                    {#if course.meetingDays}
-                        <span><CoursePageGlyph name={course.dateRange ? "repeat" : "clock"} />{course.meetingDays}</span>
+                    {#if when}
+                        <span><CoursePageGlyph name="clock" />{when}</span>
                     {/if}
-                    {#if course.classFormat}
-                        <span><CoursePageGlyph name="video" />{course.classFormat}</span>
-                    {/if}
-                    {#if course.classCount}
-                        <span><CoursePageGlyph name="book" />{course.classCount} classes</span>
+                    {#if classes}
+                        <span><CoursePageGlyph name="video" />{classes}</span>
                     {/if}
                     {#if course.gradeLevel}
                         <span><CoursePageGlyph name="cap" />{course.gradeLevel}</span>

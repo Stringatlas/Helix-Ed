@@ -8,7 +8,6 @@
         <div class="copy">
             <h2>Ready to make a difference?</h2>
             <p>One short application covers every role. Tell us which positions interest you.</p>
-            <p class="url">Apply here: <a href={applyUrl} target="_blank" rel="noopener noreferrer">{applyUrl}</a></p>
         </div>
         <a class="apply" href={applyUrl} target="_blank" rel="noopener noreferrer">Apply now <span class="arrow">→</span></a>
     </div>
@@ -50,14 +49,6 @@
         font-size: 18px;
         line-height: 1.65;
         color: $border-nav;
-    }
-    .url {
-        margin-top: 12px;
-        font-size: 14px;
-        word-break: break-all;
-        a {
-            color: $green-glow;
-        }
     }
     .apply {
         @include cta(large);

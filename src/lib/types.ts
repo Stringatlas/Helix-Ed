@@ -2,6 +2,7 @@
 export type Instructor = {
     name: string;
     school: string;
+    schoolShort?: string;
     subjects: Array<string>;
     role: string;
     officer?: string;
@@ -38,8 +39,11 @@ export type Course = {
     classCount?: number;
     meetingDays?: string;
     level?: string;
+    summary?: string;
+    prerequisites?: string;
 };
 
 export type UICopy = {
     featuredSubjects: string[];
+    enrollNote?: string;
 };
