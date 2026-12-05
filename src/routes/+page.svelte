@@ -1,326 +1,90 @@
 <script lang="ts">
     import { currentEvent } from "$lib/stores/stores";
-    import { onMount } from "svelte";
-    import { FileTextFill } from "svelte-bootstrap-icons";
+    import Seo from "$lib/components/Seo.svelte";
+    // 2027 dark redesign sections (UI-REDESIGN-PLAN.md Phase 2B).
+    import Hero from "$lib/components/home/Hero.svelte";
+    import LiveBracket from "$lib/components/home/LiveBracket.svelte";
+    import WhyBioBrawl from "$lib/components/home/WhyBioBrawl.svelte";
+    import FounderQuotes from "$lib/components/home/FounderQuotes.svelte";
+    import HowItWorks from "$lib/components/home/HowItWorks.svelte";
+    import KeyDates from "$lib/components/home/KeyDates.svelte";
+    import Workshops from "$lib/components/home/Workshops.svelte";
+    import PastResults from "$lib/components/home/PastResults.svelte";
+    import Organizers from "$lib/components/home/Organizers.svelte";
+    import FinalCta from "$lib/components/home/FinalCta.svelte";
 
-    $: scheduleItems = ($currentEvent?.schedule ?? []).filter(
-        (i) => i?.label?.trim() && i?.when?.trim()
-    );
+    import type { PageData } from "./$types";
+    export let data: PageData;
 
-    onMount(() => {
-        console.log('Current Event:', $currentEvent);
-    });
+    const origin = "https://biobrawl.helix-ed.org";
+    const online = {
+        eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+        location: { "@type": "VirtualLocation", url: origin + "/" },
+    };
+    const eventJsonLd = {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        name: "BioBrawl 2027",
+        description:
+            "Online team biology competition for grades 6-12: a buzzer round and a live presentation round judged on Zoom.",
+        startDate: "2027-01-16T08:00:00-08:00",
+        endDate: "2027-01-24",
+        eventStatus: "https://schema.org/EventScheduled",
+        ...online,
+        organizer: { "@type": "Organization", name: "HelixEd", url: "https://helix-ed.org/" },
+        audience: { "@type": "EducationalAudience", educationalRole: "student" },
+        offers: {
+            "@type": "Offer",
+            price: "10",
+            priceCurrency: "USD",
+            url: "https://www.zeffy.com/en-US/ticketing/2027-biobrawl-biology-bowl",
+            availability: "https://schema.org/InStock",
+        },
+        subEvent: [
+            {
+                "@type": "Event",
+                name: "BioBrawl 2027 Buzzer Round",
+                startDate: "2027-01-16T08:00:00-08:00",
+                endDate: "2027-01-16T17:00:00-08:00",
+                ...online,
+            },
+            {
+                "@type": "Event",
+                name: "BioBrawl 2027 Presentation Round",
+                startDate: "2027-01-22",
+                endDate: "2027-01-24",
+                ...online,
+            },
+        ],
+    };
 </script>
 
-<section class="hero-section">
-    <img 
-        src="/images/biobrawl-2.webp" 
-        alt="BioBrawl competition hero"
-        loading="eager"
-        decoding="async"
-        fetchpriority="high"
-    />
-</section>
+<Seo
+    title="BioBrawl 2027: Online Biology Competition for Grades 6-12 | HelixEd"
+    description="Team biology competition on Zoom for grades 6-12. Buzzer round Jan 16, live presentation round Jan 22-24, 2027. Over $2,500 in prizes. Register by Jan 9."
+    path="/"
+    jsonLd={eventJsonLd}
+/>
 
-{#if $currentEvent}
-    <section class="announcement-banner">
-        <h2>Registration for {$currentEvent.name} is {$currentEvent.registration?.isOpen ? 'Open' : 'Closed'}</h2>
-    </section>
-
-    {#if $currentEvent.live}
-        <section class="bracket-section">
-            <h2 class="section-title">{$currentEvent.name} is Live!</h2>
-            <h3 class="section-subtitle">View The Competition Bracket</h3>
-            <iframe 
-                title="Elimination bracket"
-                src={$currentEvent.results?.eliminationBracket} 
-                class="bracket-iframe"
-                loading="lazy"
-            ></iframe>
-        </section>
+<div class="page">
+    <Hero />
+    {#if $currentEvent?.live}
+        <LiveBracket />
     {/if}
-
-    <div class="main-content">
-        <div class="content-primary">
-            {#if $currentEvent.description?.trim()}
-                <p class="about-text summary-text">{$currentEvent.description.trim()}</p>
-            {/if}
-
-            <h2 class="section-title">Rules</h2>
-            <a href={$currentEvent.rules} class="rules-link">
-                <FileTextFill /> 
-                Read the Information Document
-            </a>
-            
-            <h2 class="section-title">Important Dates</h2>
-            <ul class="dates-list">
-                {#if scheduleItems.length}
-                    {#each scheduleItems as item, index (item._key ?? index)}
-                        <li>
-                            <strong>{item.label}:</strong> {item.when}
-                            {#if item.note?.trim()}
-                                <span class="schedule-note">({item.note.trim()})</span>
-                            {/if}
-                        </li>
-                    {/each}
-                {:else}
-                {#if !$currentEvent.registration?.isOpen}
-                    <li><strong>Registration opens:</strong> {$currentEvent.registration?.opens}</li>
-                {/if}
-                {#if $currentEvent.rulesWorkshop?.date}
-                    <li><strong>Rules Workshop:</strong> {$currentEvent.rulesWorkshop.date}</li>
-                {/if}
-                <li><strong>Registration deadline:</strong> {$currentEvent.registration?.closes}</li>
-                <li><strong>Mock competition:</strong> {$currentEvent.mock?.date}</li>
-                <li><strong>Competition:</strong> {$currentEvent.date}, {$currentEvent.time}</li>
-                {/if}
-            </ul>
-
-            <h2 class="section-title">About Us</h2>
-            <p class="about-text">
-                The BioBrawl Biology Bowl is a dynamic, student-led competition debuting in 2024, designed to ignite curiosity and passion for the life sciences. BioBrawl
-                covers a wide range of topics, including human anatomy, physiology, pathology, botany, zoology, evolution, cell biology, genetics, ecology, and ethology. Our mission is to inspire students
-                to explore the frontiers of science and discover the endless possibilities within the life sciences.
-            </p>
-        </div>
-
-        <div class="content-sidebar">
-            <div class="info-cards-row">
-                <div class="info-card">
-                    <h3 class="card-title">Who can register</h3>
-                    <p class="card-text">Grades {$currentEvent.grades}</p>
-                </div>
-                <div class="info-card">
-                    <h3 class="card-title">Team size</h3>
-                    <p class="card-text">Teams of {$currentEvent.teamSize}</p>
-                </div>
-            </div>
-
-            <div class="info-card">
-                <h3 class="card-title">Where</h3>
-                <p class="card-text">{$currentEvent.location}</p>
-            </div>
-        </div>
-    </div>
-{/if}
+    <WhyBioBrawl />
+    <FounderQuotes />
+    <HowItWorks />
+    <KeyDates />
+    <Workshops />
+    <PastResults archives={data.archives} />
+    <Organizers />
+    <FinalCta />
+</div>
 
 <style lang="scss">
-    .hero-section {
-        text-align: center;
-        background-color: $background-color;
-        
-        img {
-            width: 100%;
-            height: auto;
-            max-height: 80vh;
-            object-fit: contain;
-        }
-    }
-
-    .announcement-banner {
-        padding: $spacing-xl;
-        text-align: center;
-        background: linear-gradient(135deg, $primary, $primary-dark);
-        color: white;
-        
-        h2 {
-            font-size: $font-size-3xl;
-            font-weight: 700;
-            margin: 0;
-        }
-    }
-
-    .bracket-section {
-        max-width: $desktop-width;
-        margin: $spacing-3xl auto;
-        padding: 0 $spacing-lg;
-        
-        @media (max-width: $mobile-width) {
-            margin: $spacing-2xl auto;
-            padding: 0 $spacing-md;
-        }
-        
-        .section-title {
-            font-size: $font-size-3xl;
-            font-weight: 700;
-            margin-bottom: $spacing-md;
-            color: $text-color;
-        }
-        
-        .section-subtitle {
-            font-size: $font-size-lg;
-            color: $text-muted;
-            margin-bottom: $spacing-xl;
-        }
-        
-        .bracket-iframe {
-            width: 100%;
-            height: 80vh;
-            min-height: 600px;
-            border: 1px solid $border-color;
-            border-radius: $radius-lg;
-            box-shadow: $shadow-md;
-            
-            @media (max-width: $mobile-width) {
-                height: 60vh;
-                min-height: 400px;
-            }
-        }
-    }
-
-    .main-content {
-        display: grid;
-        grid-template-columns: 2fr 1fr;
-        gap: $spacing-3xl;
-        max-width: $desktop-width;
-        margin: $spacing-3xl auto;
-        padding: 0 $spacing-lg;
-        
-        @media (max-width: $mobile-width) {
-            grid-template-columns: 1fr;
-            gap: $spacing-2xl;
-            margin: $spacing-2xl auto;
-            padding: 0 $spacing-md;
-        }
-    }
-
-    .content-primary {
-        .section-title {
-            font-size: $font-size-3xl;
-            font-weight: 700;
-            margin-bottom: $spacing-lg;
-            color: $text-color;
-            
-            &:not(:first-child) {
-                margin-top: $spacing-3xl;
-            }
-        }
-        
-        .rules-link {
-            display: inline-flex;
-            align-items: center;
-            gap: $spacing-sm;
-            padding: $spacing-md $spacing-lg;
-            background: $primary-light;
-            color: white;
-            border-radius: $radius-lg;
-            text-decoration: none;
-            font-weight: 600;
-            margin-bottom: $spacing-xl;
-            transition: all 0.2s ease;
-            
-            &:hover {
-                background: $primary;
-                transform: translateY(-2px);
-                box-shadow: $shadow-md;
-                text-decoration: none;
-            }
-        }
-        
-        .dates-list {
-            list-style: none;
-            padding: 0;
-            margin: $spacing-lg 0;
-            
-            li {
-                padding: $spacing-md 0;
-                border-bottom: 1px solid $border-light;
-                font-size: $font-size-lg;
-                
-                &:last-child {
-                    border-bottom: none;
-                }
-                
-                strong {
-                    color: $primary;
-                    font-weight: 600;
-                }
-            }
-        }
-        
-        .about-text {
-            font-size: $font-size-lg;
-            line-height: $line-height-relaxed;
-            color: $text-secondary;
-            margin-top: $spacing-lg;
-        }
-
-        .summary-text {
-            white-space: pre-line;
-            margin-top: 0;
-        }
-
-        .schedule-note {
-            color: $text-color;
-            font-weight: 600;
-        }
-    }
-
-    .content-sidebar {
-        display: flex;
-        flex-direction: column;
-        gap: $spacing-lg;
-    }
-
-    .info-cards-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: $spacing-lg;
-        
-        @media (max-width: $mobile-width) {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    .info-card {
-        background: white;
-        border-radius: $radius-xl;
-        padding: $spacing-xl;
-        box-shadow: $shadow-md;
-        text-align: center;
-        border: 1px solid $border-light;
-        transition: all 0.3s ease;
-        
-        &:hover {
-            transform: translateY(-4px);
-            box-shadow: $shadow-xl;
-        }
-        
-        .card-title {
-            font-size: $font-size-xl;
-            font-weight: 700;
-            margin-bottom: $spacing-md;
-            color: $primary;
-        }
-        
-        .card-text {
-            font-size: $font-size-lg;
-            color: $text-secondary;
-            margin: 0;
-        }
-    }
-
-    @media (max-width: $mobile-width) {
-        .announcement-banner {
-            padding: $spacing-xl $spacing-md;
-            
-            h2 {
-                font-size: $font-size-2xl;
-            }
-        }
-        
-        .content-primary {
-            .section-title {
-                font-size: $font-size-2xl;
-                
-                &:not(:first-child) {
-                    margin-top: $spacing-2xl;
-                }
-            }
-            
-            .about-text {
-                font-size: $font-size-base;
-            }
-        }
+    .page {
+        background: $dk-page-bg;
+        color: $dk-body;
+        overflow-x: clip;
     }
 </style>

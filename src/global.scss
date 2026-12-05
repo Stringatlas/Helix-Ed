@@ -115,3 +115,32 @@ a {
 
 .text-muted { color: $text-muted; }
 .text-secondary { color: $text-secondary; }
+// Global reduced-motion guard (UI-REDESIGN-PLAN.md). JS-driven motion must
+// additionally check matchMedia('(prefers-reduced-motion: reduce)') itself.
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+// Content width: laptop layout up to 1680px wide, then wider on big monitors so the
+// extra space is used (text sizes stay the same).
+:root {
+    --content-max: 1240px;
+    --wide-max: 1320px;
+}
+@media (min-width: 1680px) {
+    :root {
+        --content-max: 1480px;
+        --wide-max: 1560px;
+    }
+}
+@media (min-width: 2100px) {
+    :root {
+        --content-max: 1800px;
+        --wide-max: 1880px;
+    }
+}

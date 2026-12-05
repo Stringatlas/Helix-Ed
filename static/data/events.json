@@ -5,56 +5,67 @@
     "year": 2027,
     "name": "BioBrawl 2027",
     "date": "January 16, 2027",
-    "time": "8am\u20135pm Pacific time",
+    "time": "8:00 AM to 5:00 PM PT",
     "location": "Online on Zoom",
-    "description": "Registration fee will be refunded when teams complete both events of the competition. ",
+    "description": "",
     "rules": "https://docs.google.com/document/d/1EbQX-dQ5SJpTt72igsA8fKSzeT49DGCCOdABFnmVmKs/edit?usp=sharing",
     "prizes": {
-      "fifth": "50",
       "first": "600",
-      "fourth": "100",
       "second": "400",
       "third": "200"
     },
-    "registrationFee": 20,
+    "registrationFee": 10,
     "teamSize": "3-5",
     "grades": "6-12",
     "registration": {
       "closes": "Jan. 9, 2027 at 11:59 PM PT",
+      "closesAt": "2027-01-10T07:59:00Z",
       "isOpen": true,
       "link": "https://www.zeffy.com/en-US/ticketing/2027-biobrawl-biology-bowl",
-      "opens": "Now"
+      "opens": "Now",
+      "interestForm": "https://docs.google.com/forms/d/e/1FAIpQLSdEaGXmKYxokd3oxaFAGM8a8oY07-LtmgB7NYuSl2vaQh_wgA/viewform"
     },
     "mock": {
-      "date": "January 2, 2027"
+      "date": "Jan. 2, 2027, time TBA"
     },
     "rulesWorkshop": {
-      "date": "Dec. 20 or Dec. 26, 2026, 8:30\u20139:00 PM PT"
+      "date": "Jan. 2, 2027, time TBA"
     },
     "schedule": [
       {
-        "label": "Optional Rules Workshop",
-        "when": "Dec. 20 or Dec. 26, 2026, 8:30\u20139:00 PM PT"
+        "label": "Rules Workshop and Mock Competition",
+        "when": "Jan. 2, 2027, time TBA",
+        "note": "optional"
       },
       {
-        "label": "Optional Mini Mock",
-        "when": "Jan. 2, 2027, 8:30\u20139:30 PM PT"
+        "label": "Basic Science Research Crash Course",
+        "when": "Jan. 3, 2027, time TBA",
+        "note": "optional"
       },
       {
-        "label": "Registration & Roster Change Deadline",
+        "label": "Registration and Roster Change Deadline",
         "when": "Jan. 9, 2027 at 11:59 PM PT"
       },
       {
-        "label": "Buzzer Challenge",
-        "when": "Jan. 16, 2027"
+        "label": "Presentation Round Case Released",
+        "when": "Jan. 9, 2027"
       },
       {
-        "label": "Innovation Challenge",
-        "when": "Jan. 22\u201324, 2027",
-        "note": "choose one 30-minute slot, first come, first served"
+        "label": "Buzzer Round",
+        "when": "Sat., Jan. 16, 2027, 8:00 AM to 5:00 PM PT"
+      },
+      {
+        "label": "Mentor Meetings",
+        "when": "Jan. 17 to 21, 2027",
+        "note": "sign-up slots"
+      },
+      {
+        "label": "Presentation Round",
+        "when": "Jan. 22 to 24, 2027",
+        "note": "one 30-minute slot per team; details shared after Jan. 9"
       }
     ],
-    "contact": "helix-ed@gmail.com",
+    "contact": "helixed.org@gmail.com",
     "eventID": "2027"
   },
   {
@@ -88,7 +99,7 @@
     "rulesWorkshop": {
       "date": "December 21, 2025 and December 27, 2025 at 8:30-9:00PM PST"
     },
-    "contact": "helix-ed@gmail.com",
+    "contact": "helixed.org@gmail.com",
     "eventID": "2026"
   },
   {
@@ -117,7 +128,7 @@
     "mock": {
       "date": "January 4th, 2025"
     },
-    "contact": "helix-ed@gmail.com",
+    "contact": "helixed.org@gmail.com",
     "eventID": "2025"
   },
   {
@@ -145,7 +156,7 @@
     "mock": {
       "date": "January 4th, 2024"
     },
-    "contact": "helix-ed@gmail.com",
+    "contact": "helixed.org@gmail.com",
     "eventID": "2024",
     "active": false
   }

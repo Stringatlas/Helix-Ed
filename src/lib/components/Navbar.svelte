@@ -4,12 +4,29 @@
     import type { EventData } from "$lib/types";
     export let events: (EventData & { hasResults: boolean })[] = [];
     import { onMount, onDestroy } from "svelte";
+    import { page } from "$app/stores";
+    import { registrationOpen, registerHref as openHref } from "$lib/registration";
 
     let isDropdownOpen = false;
     let isMobile = false;
     let mobileMenuOpen = false;
     let mediaQuery: MediaQueryList | null = null;
     let mediaQueryHandler: ((e: MediaQueryListEvent) => void) | null = null;
+    let navHidden = false;
+    let lastY = 0;
+
+    $: registerOpen = $registrationOpen;
+    $: registerHref = registerOpen ? $openHref : "/register";
+    $: path = $page.url.pathname;
+
+    function onScroll() {
+        const y = window.scrollY || 0;
+        const hide = y > 120 && y > lastY + 4;
+        const show = y < lastY - 4 || y <= 120;
+        if (hide && !navHidden && !mobileMenuOpen && !isDropdownOpen) navHidden = true;
+        else if (show && navHidden) navHidden = false;
+        if (Math.abs(y - lastY) > 4) lastY = y;
+    }
 
 
     onMount(() => {
@@ -27,10 +44,13 @@
                 }
             };
             mediaQuery.addEventListener('change', mediaQueryHandler);
+            lastY = window.scrollY || 0;
+            window.addEventListener("scroll", onScroll, { passive: true });
         }
     });
 
     onDestroy(() => {
+        if (browser) window.removeEventListener("scroll", onScroll);
         // Clean up event listener to prevent memory leaks
         if (mediaQuery && mediaQueryHandler) {
             mediaQuery.removeEventListener('change', mediaQueryHandler);
@@ -60,24 +80,22 @@
     }
 </script>
 
-<nav aria-label="Main navigation">
+<nav aria-label="Main navigation" class:hidden={navHidden} on:focusin={() => (navHidden = false)}>
     <div class="nav-container">
-        <div class="nav-brand">
-            <a href="https://www.helix-ed.org" aria-label="HelixEd home">
-                <img src="/logo.png" alt="HelixEd logo" />
-            </a>
-        </div>
-        
+        <a class="nav-brand" href="/" aria-label="BioBrawl home">
+            <img src="/images/biobrawl-stag.webp" alt="" width="44" height="44" />
+            <span>BioBrawl</span>
+        </a>
+
         <div id="nav-links" class={"nav-links" + (mobileMenuOpen ? " active" : "")} role="menubar">
-            <a href="https://www.helix-ed.org" role="menuitem">HelixEd</a>
-            <a href="/" role="menuitem">Home</a>
-            <a href="/faq" role="menuitem">Competition FAQ</a>
-            <a href="/live" role="menuitem">Live results</a>
-            
+            <a href="https://helix-ed.org" role="menuitem">HelixEd</a>
+            <a href="/faq" role="menuitem" aria-current={path === "/faq" ? "page" : undefined}>Competition FAQ</a>
+            <a href="/live" role="menuitem" aria-current={path === "/live" ? "page" : undefined}>Live results</a>
+
             <div class="dropdown" role="group" on:mouseleave={closeDropdown}>
-                <button 
-                    id="past-competitions" 
-                    on:mouseenter={openDropdown} 
+                <button
+                    id="past-competitions"
+                    on:mouseenter={openDropdown}
                     on:click={toggleDropdown}
                     aria-expanded={isDropdownOpen}
                     aria-haspopup="true"
@@ -86,42 +104,42 @@
                     role="menuitem"
                 >
                     Past competitions
-                    <svg class="dropdown-icon" class:open={isDropdownOpen} width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <svg class="dropdown-icon" class:open={isDropdownOpen} width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                         <path d="M4 6l4 4 4-4H4z"/>
                     </svg>
                 </button>
-                <ul 
+                <ul
                     id="dropdown-menu"
                     class="dropdown-menu"
                     class:active={isDropdownOpen}
                     role="menu"
                     aria-labelledby="past-competitions"
-                > 
+                >
                     {#each events.filter(e => e.hasResults) as event}
                         <li role="none">
-                            <a href={`/results/${event.eventID}`} role="menuitem">BioBrawl {event.year}</a>
+                            <a href={`/results/${event.eventID}`} role="menuitem" aria-current={path === `/results/${event.eventID}` ? "page" : undefined}>BioBrawl {event.year}</a>
                         </li>
                     {/each}
                 </ul>
             </div>
-            
-            <a 
-                class="btn-primary" 
-                href="/register"
-                aria-label="Register for BioBrawl {$currentEvent?.year}"
-            >
-                Register for BioBrawl {$currentEvent?.year}
+
+            <a class="nav-cta" href={registerHref} role="menuitem">
+                {#if registerOpen}
+                    Register for BioBrawl {$currentEvent?.year ?? ""} <span class="arrow" aria-hidden="true">→</span>
+                {:else}
+                    Registration info
+                {/if}
             </a>
         </div>
 
-        <button 
-            class="mobile-menu-toggle" 
+        <button
+            class="mobile-menu-toggle"
             on:click={toggleMobileMenu}
             aria-expanded={mobileMenuOpen}
             aria-controls="nav-links"
             aria-label="Toggle navigation menu"
         >
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
                 <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
             </svg>
         </button>
@@ -130,52 +148,71 @@
 
 <style lang="scss">
     nav {
-        background: $background-color;
-        border-bottom: 1px solid $border-color;
+        background: $dk-nav-bg;
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid $dk-card-border;
         position: sticky;
         top: 0;
         z-index: 1000;
-        box-shadow: $shadow-sm;
+        transition: transform 0.3s ease;
+
+        &.hidden {
+            transform: translateY(-100%);
+        }
     }
 
     .nav-container {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        max-width: $desktop-width;
+        gap: $spacing-lg;
+        // 1200px on laptops, wider on big monitors with the page content.
+        max-width: calc(var(--content-max) - 40px);
         margin: 0 auto;
-        padding: $spacing-sm $spacing-lg;
-        
-        @media (max-width: $tablet-width) {
-            padding: $spacing-sm $spacing-md;
-        }
+        padding: 12px 20px;
     }
 
     .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
         flex-shrink: 0;
-        
+        text-decoration: none;
+
         img {
-            height: 40px;
+            height: 44px;
             width: auto;
+        }
+
+        span {
+            font-size: 20px;
+            font-weight: 700;
+            color: $dk-text;
+        }
+
+        &:hover {
+            text-decoration: none;
         }
     }
 
     .nav-links {
         display: flex;
         align-items: center;
-        gap: $spacing-xl;
-        
-        > a:not(.btn-primary) {
-            color: $text-color;
+        gap: 24px;
+
+        > a:not(.nav-cta) {
+            color: $dk-body;
             font-weight: 500;
-            font-size: $font-size-base;
-            padding: $spacing-sm 0;
+            font-size: 15px;
+            padding: 6px 0;
             border-bottom: 2px solid transparent;
-            transition: all 0.2s ease;
-            
-            &:hover {
-                color: $primary;
-                border-bottom-color: $primary;
+            transition: color 0.2s ease, border-color 0.2s ease;
+
+            &:hover,
+            &[aria-current="page"] {
+                color: $dk-accent;
+                border-bottom-color: $dk-accent;
                 text-decoration: none;
             }
         }
@@ -189,25 +226,25 @@
         @include invisible-button;
         display: flex;
         align-items: center;
-        gap: $spacing-sm;
-        color: $text-color;
+        gap: 6px;
+        color: $dk-body;
         font-weight: 500;
-        font-size: $font-size-base;
+        font-size: 15px;
         font-family: inherit;
-        padding: $spacing-sm 0;
+        padding: 6px 0;
         border-bottom: 2px solid transparent;
-        transition: all 0.2s ease;
-        
+        transition: color 0.2s ease, border-color 0.2s ease;
+
         &:hover,
         &[aria-expanded="true"] {
-            color: $primary;
-            border-bottom-color: $primary;
+            color: $dk-accent;
+            border-bottom-color: $dk-accent;
         }
     }
 
     .dropdown-icon {
         transition: transform 0.2s ease;
-        
+
         &.open {
             transform: rotate(180deg);
         }
@@ -218,68 +255,58 @@
         top: 100%;
         left: 0;
         min-width: 200px;
-        background: $background-color;
-        border: 1px solid $border-light;
-        border-radius: $radius-lg;
-        box-shadow: $shadow-lg;
-        padding: $spacing-sm 0;
+        background: rgba(2, 16, 7, 0.96);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        border: 1px solid $dk-card-border;
+        border-radius: $dk-radius-tile;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        padding: 8px 0;
         opacity: 0;
         visibility: hidden;
-        transform: translateY(-$spacing-xs);
-        transition: all 0.2s ease;
+        transform: translateY(-4px);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
         list-style: none;
         margin: 0;
-        
+
         &.active {
             opacity: 1;
             visibility: visible;
             transform: translateY(0);
         }
-        
+
         a {
             display: block;
-            padding: $spacing-md $spacing-lg;
-            color: $text-color;
+            padding: 10px 20px;
+            color: $dk-body;
             border-bottom: none !important;
-            border-radius: 0;
-            
-            &:hover {
-                background: $background-light;
-                color: $primary;
+
+            &:hover,
+            &[aria-current="page"] {
+                background: $dk-band;
+                color: $dk-accent;
+                text-decoration: none;
             }
         }
     }
 
-    .btn-primary {
-        @include button-sm;
-        & {
-            background: $primary;
-            color: white;
-            white-space: nowrap;
-        }
-        
-        &:hover:not(:disabled) {
-            background: $primary-dark;
-            transform: translateY(-1px);
-            box-shadow: $shadow-md;
-        }
-        
-        &:active:not(:disabled) {
-            transform: translateY(0);
-            box-shadow: $shadow-sm;
-        }
+    .nav-cta {
+        white-space: nowrap;
+        @include dk-cta(small);
     }
 
     .mobile-menu-toggle {
         @include invisible-button;
         display: none;
-        padding: $spacing-sm;
-        color: $text-color;
-        
-        svg {
-            width: 24px;
-            height: 24px;
-        }
+        padding: 8px;
+        color: $dk-text;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+        outline: 2px solid $dk-accent;
+        outline-offset: 3px;
+        border-radius: 4px;
     }
 
     @media (max-width: $mobile-width) {
@@ -290,83 +317,75 @@
             left: 0;
             right: 0;
             flex-direction: column;
-            background: $background-color;
-            border-top: 1px solid $border-color;
-            padding: $spacing-lg;
-            gap: $spacing-lg;
-            box-shadow: $shadow-lg;
-            
+            align-items: stretch;
+            background: rgba(2, 16, 7, 0.96);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            border-top: 1px solid $dk-card-border;
+            border-bottom: 1px solid $dk-card-border;
+            padding: 16px 20px 24px;
+            gap: 0;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+
             &.active {
                 display: flex;
             }
-            
-            > a:not(.btn-primary) {
-                font-size: $font-size-lg;
-                padding: $spacing-md 0;
+
+            > a:not(.nav-cta) {
+                font-size: 17px;
+                padding: 14px 0;
                 text-align: center;
-                border-bottom: 1px solid $border-light;
-                
-                &:last-of-type {
-                    border-bottom: none;
-                }
+                border-bottom: 1px solid $dk-band-border;
             }
         }
-        
+
         .dropdown {
             width: 100%;
-            
+
             .dropdown-trigger {
                 width: 100%;
                 justify-content: center;
-                padding: $spacing-md 0;
-                border-bottom: 1px solid $border-light;
-                font-size: $font-size-lg;
+                padding: 14px 0;
+                border-bottom: 1px solid $dk-band-border;
+                font-size: 17px;
             }
         }
-        
+
         .dropdown-menu {
             position: static;
             box-shadow: none;
             border: none;
-            background: $background-light;
-            margin-top: 0;
+            background: $dk-band;
             border-radius: 0;
             padding: 0;
             max-height: 0;
-            opacity: 0;
             overflow: hidden;
+            transform: none;
             transition: max-height 0.3s ease, opacity 0.2s ease;
-            
+
             &.active {
-                max-height: 300px; // Enough for several menu items
-                opacity: 1;
+                max-height: 300px;
             }
-            
+
             a {
-                padding: $spacing-sm $spacing-lg;
-                font-size: $font-size-base;
-                border-bottom: 1px solid $border-light !important;
+                padding: 12px 20px;
+                font-size: 15px;
                 text-align: left;
-                
-                &:hover {
-                    background: $background-darker;
-                }
-                
+                border-bottom: 1px solid $dk-band-border !important;
+
                 &:last-child {
                     border-bottom: none !important;
                 }
             }
         }
-        
+
         .mobile-menu-toggle {
             display: block;
         }
-        
-        .btn-primary {
-            width: 100%;
+
+        .nav-cta {
             justify-content: center;
-            margin-top: $spacing-md;
-            border-bottom: none !important;
+            margin-top: 20px;
         }
     }
 </style>

@@ -1,0 +1,80 @@
+<script lang="ts">
+    import { reveal } from "$lib/actions/reveal";
+</script>
+
+<section>
+    <h2>Why we built BioBrawl</h2>
+    <div class="grid">
+        <figure use:reveal>
+            <blockquote>
+                “A promising cancer therapy out of Berkeley had to halt its most promising trial. The science held up; the funding did not. Brilliant science is only half the story. Someone has to make the case for it.”
+            </blockquote>
+            <figcaption><strong>Ivan Zhang</strong> · Founder, HelixEd &amp; BioBrawl</figcaption>
+        </figure>
+        <figure use:reveal={{ delay: 80 }}>
+            <blockquote>
+                “In high school, I thought biology was all a future doctor needed. College taught me otherwise. This is the experience I wish I had been given years earlier.”
+            </blockquote>
+            <figcaption><strong>Angela Ling</strong> · BioBrawl organizer · Clinical research coordinator, UCSF</figcaption>
+        </figure>
+    </div>
+</section>
+
+<style lang="scss">
+    section {
+        @include dk-section(64px);
+    }
+
+    h2 {
+        @include dk-section-title(center);
+
+        & {
+            margin-bottom: 40px;
+        }
+    }
+
+    .grid {
+        max-width: var(--content-max);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+        gap: 32px;
+    }
+
+    figure {
+        @include dk-card;
+
+        & {
+            margin: 0;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            padding: 40px;
+        }
+
+        @media (max-width: $mobile-width) {
+            padding: 24px;
+        }
+    }
+
+    blockquote {
+        margin: 0 0 24px;
+        font-size: 21px;
+        line-height: 1.6;
+        font-weight: 500;
+        font-style: italic;
+        color: #f0fdf4;
+
+        @media (max-width: $mobile-width) {
+            font-size: 18px;
+        }
+    }
+
+    figcaption {
+        font-size: 15px;
+        color: $dk-muted;
+
+        strong {
+            color: $dk-text;
+        }
+    }
+</style>

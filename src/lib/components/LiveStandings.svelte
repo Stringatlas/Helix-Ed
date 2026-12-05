@@ -33,12 +33,20 @@
 	{#if !standings.divisions.length}<p>No verified standings yet.</p>{/if}
 </section>
 
-<style>
-	.table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid #d8e1dc; border-radius: 10px; }
-	table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-	caption { text-align: left; font-weight: 600; padding: 14px; }
-	th, td { padding: 12px; text-align: left; border-top: 1px solid #d8e1dc; white-space: nowrap; }
-	thead { background: #f2f6f3; }
-	td:last-child { white-space: normal; min-width: 150px; }
-	h3 { margin-top: 24px; }
+<style lang="scss">
+	section { min-width: 0; }
+	h2 { margin: 0 0 6px; font-size: 30px; font-weight: 700; color: $dk-text; }
+	section > p { margin: 0 0 18px; font-size: 15px; color: $dk-muted; }
+	h3 { margin: 28px 0 12px; font-size: 22px; font-weight: 700; color: $dk-text; }
+	h4 { margin: 0 0 10px; font-size: 16px; font-weight: 600; color: $dk-accent; }
+	.table-scroll { @include dk-card; max-width: 100%; margin-bottom: 20px; overflow-x: auto; border-radius: 18px; &:focus-visible { outline: 2px solid $dk-accent; outline-offset: 2px; } }
+	table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px; color: $dk-body; }
+	caption { padding: 18px 16px 10px; text-align: left; font-size: 18px; font-weight: 700; color: $dk-text; }
+	thead { color: #7fb08b; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+	th, td { padding: 14px 16px; text-align: left; border-top: 1px solid rgba(0, 224, 0, 0.15); white-space: nowrap; font-variant-numeric: tabular-nums; }
+	thead th { padding: 10px 16px; border-top: 0; font-weight: 600; }
+	tbody th { font-weight: 700; color: $dk-text; }
+	tbody td:first-child { font-weight: 700; color: $dk-accent; }
+	tbody tr:first-child { background: rgba(60, 255, 90, 0.06); }
+	td:last-child { white-space: normal; min-width: 150px; color: $dk-muted; }
 </style>

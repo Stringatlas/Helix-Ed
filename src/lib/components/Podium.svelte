@@ -16,11 +16,12 @@
               ]
     ).slice().sort((a, b) => a.rank - b.rank) as Place[];
 
-    $: podiumPlaces = resolvedPlaces.filter((place) => place.rank <= 3);
     $: runnersUp = resolvedPlaces.filter((place) => place.rank > 3);
-    $: orderedPodium = [2, 1, 3]
-        .map((rank) => podiumPlaces.find((place) => place.rank === rank))
-        .filter((place): place is Place => place !== undefined);
+    // Always show all three steps; a rank with no recorded team reads "—" / "Not recorded".
+    $: orderedPodium = [2, 1, 3].map((rank) => {
+        const place = resolvedPlaces.find((p) => p.rank === rank);
+        return { rank, place, recorded: place !== undefined };
+    });
 
     function formatAward(award: string) {
         return award.startsWith('$') ? award : `$${award}`;
@@ -29,23 +30,27 @@
 
 <div class="results">
     <div class="podium-stage" role="list" aria-label="Top places">
-        {#each orderedPodium as place (place.rank)}
-            <div class="podium" data-place={place.rank} role="listitem">
-                <div class="podium-face"></div>
-                <div class="podium-content">
-                    <div class="place-number">{place.rank}</div>
-                    <div class="team-name">{place.team || 'TBD'}</div>
-                    {#if place.award != null}
-                        <div class="award">{formatAward(place.award)}</div>
-                    {/if}
-                </div>
+        {#each orderedPodium as { rank, place, recorded } (rank)}
+            <div class="column" data-place={rank} role="listitem">
+                {#if rank === 1}
+                    <div class="crown" aria-hidden="true">
+                        <svg width="44" height="44" viewBox="0 0 256 256" fill="currentColor"><path d="M32,80l40,56,56-88,56,88,40-56-24,120H56Z"></path></svg>
+                    </div>
+                {/if}
+                <p class="team-name">{recorded ? place?.team || 'TBD' : '—'}</p>
+                {#if !recorded}
+                    <p class="award">Not recorded</p>
+                {:else if place?.award != null}
+                    <p class="award">{formatAward(place.award)}</p>
+                {/if}
+                <div class="block"><span class="place-number">{rank}</span></div>
             </div>
         {/each}
     </div>
 
     {#if runnersUp.length}
         <section class="runners-up" aria-labelledby="runners-up-title">
-            <h3 id="runners-up-title">Runner-ups</h3>
+            <h3 id="runners-up-title" class="sr-only">Runner-ups</h3>
             <div class="runner-list">
                 {#each runnersUp as place (place.rank)}
                     <div class="runner" data-place={place.rank}>
@@ -62,258 +67,190 @@
 </div>
 
 <style lang="scss">
-    .results {
-        margin: $spacing-2xl 0;
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
     }
 
     .podium-stage {
         display: flex;
         align-items: flex-end;
         justify-content: center;
-        gap: $spacing-md;
-        height: 350px;
-        padding: $spacing-xl $spacing-sm 0;
+        gap: 18px;
+        max-width: 900px;
+        margin: 0 auto;
+        border-bottom: 2px solid rgba(60, 255, 90, 0.4);
     }
 
-    .podium {
-        position: relative;
+    .column {
         flex: 1 1 0;
-        width: 0;
-        max-width: 180px;
-        height: 70%;
-        isolation: isolate;
-    }
-
-    .podium[data-place="1"] {
-        height: 100%;
-
-        .podium-face {
-            background: linear-gradient(135deg, #f39c12, #e67e22);
-            animation-delay: 180ms;
-        }
-
-        .podium-content {
-            animation-delay: 720ms;
-        }
-    }
-
-    .podium[data-place="2"] {
-        height: 85%;
-
-        .podium-face {
-            background: linear-gradient(135deg, #aab4b5, #748182);
-            animation-delay: 60ms;
-        }
-
-        .podium-content {
-            animation-delay: 600ms;
-        }
-    }
-
-    .podium[data-place="3"] {
-        .podium-face {
-            background: linear-gradient(135deg, #cd7f32, #a95f29);
-            animation-delay: 300ms;
-        }
-
-        .podium-content {
-            animation-delay: 840ms;
-        }
-    }
-
-    .podium-face {
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        border-radius: $radius-xl $radius-xl 0 0;
-        background: linear-gradient(135deg, #3498db, #2980b9);
-        box-shadow: $shadow-lg;
-        transform-origin: bottom;
-        animation: podium-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .podium-content {
+        min-width: 0;
+        max-width: 300px;
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: $spacing-lg $spacing-md;
-        text-align: center;
-        color: white;
-        opacity: 0;
-        animation: content-arrive 450ms ease-out both;
+        justify-content: flex-end;
     }
 
-    .place-number {
-        display: grid;
-        place-items: center;
-        width: 56px;
-        height: 56px;
-        border: 3px solid rgba(255, 255, 255, 0.45);
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.18);
-        box-shadow: $shadow-md;
-        font-size: $font-size-2xl;
-        font-weight: 700;
+    .crown {
+        display: flex;
+        margin-bottom: 6px;
+        color: #facc15;
     }
 
     .team-name {
-        width: 100%;
-        margin-top: $spacing-lg;
-        padding: 0 $spacing-xs;
-        box-sizing: border-box;
+        margin: 0 0 4px;
+        max-width: 100%;
         overflow-wrap: anywhere;
-        font-size: $font-size-base;
-        font-weight: 600;
-        line-height: $line-height-tight;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.25;
+        text-align: center;
+        color: $dk-text;
     }
 
     .award {
-        margin-top: $spacing-xs;
-        color: rgba(255, 255, 255, 0.9);
-        font-size: $font-size-sm;
-        font-weight: 700;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        margin: 0 0 14px;
+        font-size: 16px;
+        font-weight: 600;
+        color: $dk-accent;
+    }
+
+    .block {
+        box-sizing: border-box;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        width: 100%;
+        padding-top: 18px;
+        border-radius: 18px 18px 0 0;
+        transform-origin: bottom;
+        animation: podium-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .place-number {
+        font-size: 54px;
+        font-weight: 800;
+        line-height: 1.1;
+        color: rgba(2, 20, 10, 0.75);
+    }
+
+    [data-place="1"] .block {
+        height: 260px;
+        background: linear-gradient(180deg, #fde047, #eab308);
+        box-shadow: 0 0 40px rgba(250, 204, 21, 0.25);
+    }
+
+    [data-place="2"] .block {
+        height: 190px;
+        background: linear-gradient(180deg, #e5e7eb, #9ca3af);
+        box-shadow: 0 0 40px rgba(229, 231, 235, 0.15);
+    }
+
+    [data-place="3"] .block {
+        height: 140px;
+        background: linear-gradient(180deg, #f0a46b, #b45309);
+        box-shadow: 0 0 40px rgba(240, 164, 107, 0.15);
     }
 
     .runners-up {
-        max-width: 760px;
-        margin: $spacing-xl auto 0;
-        padding: 0 $spacing-lg;
-        animation: runners-arrive 500ms ease-out 900ms both;
-
-        h3 {
-            margin: 0 0 $spacing-md;
-            color: $text-secondary;
-            font-size: $font-size-lg;
-            font-weight: 600;
-            text-align: center;
-        }
+        max-width: 640px;
+        margin: 32px auto 0;
     }
 
     .runner-list {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: $spacing-sm;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
     }
 
     .runner {
+        @include dk-card;
         display: flex;
         align-items: center;
+        gap: 16px;
         min-width: 0;
-        min-height: 52px;
-        padding: $spacing-sm $spacing-md;
-        border: 1px solid $border-light;
-        border-radius: $radius-lg;
-        background: $background-light;
-        box-shadow: $shadow-md;
+        padding: 14px 20px;
+        border-radius: 14px;
     }
 
     .runner-rank {
-        display: grid;
-        flex: 0 0 34px;
-        place-items: center;
-        width: 34px;
-        height: 34px;
-        margin-right: $spacing-md;
-        border-radius: $radius-md;
-        background: linear-gradient(135deg, #596579, #394457);
-        color: white;
-        font-size: $font-size-sm;
-        font-weight: 700;
+        font-weight: 800;
+        color: $dk-accent;
     }
 
     .runner-team {
+        flex: 1;
         min-width: 0;
         overflow-wrap: anywhere;
-        color: $text-color;
-        font-size: $font-size-sm;
         font-weight: 600;
+        color: $dk-text;
     }
 
     .runner-award {
-        margin-left: auto;
-        padding-left: $spacing-sm;
-        color: $text-secondary;
-        font-size: $font-size-xs;
-        font-weight: 700;
+        color: $dk-muted;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .crown {
+            animation: crown 3s ease-in-out infinite;
+        }
     }
 
     @keyframes podium-rise {
         from {
             opacity: 0;
-            transform: scaleY(0.03);
+            transform: scaleY(0.2);
         }
         to {
             opacity: 1;
-            transform: scaleY(1);
+            transform: none;
         }
     }
 
-    @keyframes content-arrive {
-        from {
-            opacity: 0;
-            transform: translateY(12px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    @keyframes runners-arrive {
-        from {
-            opacity: 0;
-            transform: translateY(10px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    @keyframes crown {
+        0%, 100% { transform: translateY(0) rotate(-4deg); }
+        50% { transform: translateY(-6px) rotate(4deg); }
     }
 
     @media (max-width: $mobile-width) {
         .podium-stage {
-            gap: $spacing-xs;
-            height: 280px;
-            padding-top: $spacing-lg;
-        }
-
-        .podium-content {
-            padding: $spacing-md $spacing-xs;
-        }
-
-        .place-number {
-            width: 44px;
-            height: 44px;
-            font-size: $font-size-xl;
+            gap: 8px;
         }
 
         .team-name {
-            margin-top: $spacing-md;
-            font-size: $font-size-sm;
+            font-size: 15px;
         }
 
         .award {
-            font-size: $font-size-xs;
+            margin-bottom: 10px;
+            font-size: 14px;
         }
 
-        .runners-up {
-            padding: 0;
+        .crown svg {
+            width: 32px;
+            height: 32px;
         }
 
-        .runner-list {
-            grid-template-columns: 1fr;
+        .place-number {
+            font-size: 40px;
         }
+
+        [data-place="1"] .block { height: 200px; }
+        [data-place="2"] .block { height: 150px; }
+        [data-place="3"] .block { height: 110px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .podium-face,
-        .podium-content,
-        .runners-up {
+        .block {
             animation: none;
-            opacity: 1;
-            transform: none;
         }
     }
 </style>

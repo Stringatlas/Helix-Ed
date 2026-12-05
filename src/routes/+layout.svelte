@@ -2,18 +2,10 @@
     import Footer from "$lib/components/Footer.svelte";
     import BioBrawlNavbar from "$lib/components/Navbar.svelte";
     import "../global.scss";
-    import { page } from "$app/stores";
     import type { LayoutData } from "./$types";
     export let data: LayoutData;
     
 </script>
-
-<svelte:head>
-    {#if !$page.url.pathname.startsWith('/results/') && $page.url.pathname !== '/live'}
-        <title>HelixEd BioBrawl</title>
-        <meta name="description" content="BioBrawl, the HelixEd biology competition." />
-    {/if}
-</svelte:head>
 
 <div class="app-layout">
     <BioBrawlNavbar events={data.events} />
@@ -22,7 +14,7 @@
         <slot></slot>
     </main>
     
-    <Footer />
+    <Footer latestResultsYear={data.latestResultsYear} />
 </div>
 
 <style lang="scss">

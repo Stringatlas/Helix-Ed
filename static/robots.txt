@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://biobrawl.helix-ed.org/sitemap.xml
