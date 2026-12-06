@@ -1,6 +1,8 @@
 <script lang="ts">
     import FaqCard from "$lib/components/FaqCard.svelte";
     import Icon from "$lib/components/faq/Icon.svelte";
+    import ResourceCard from "$lib/components/register/ResourceCard.svelte";
+    import ContactBox from "$lib/components/register/ContactBox.svelte";
     import type { PageData } from "./$types";
     import Seo from "$lib/components/Seo.svelte";
     import { currentEvent } from "$lib/stores/stores";
@@ -20,7 +22,7 @@
             icon: "team" as const,
             match: /people|per team|have a team|teams can|too late|sign up|registration fee/i,
         },
-        { id: "g2", title: "Prizes & divisions", icon: "trophy" as const, match: /prize|mixed|division/i },
+        { id: "g2", title: "Prizes & divisions", icon: "medal" as const, match: /prize|mixed|division/i },
     ];
 
     function group(faqs: Faq[]) {
@@ -33,6 +35,19 @@
     }
 
     $: groups = group(data.faqs);
+
+    // Open/closed state per question, so each section can expand or collapse all.
+    let openState: Record<string, boolean[]> = {};
+    $: for (const [gi, g] of groups.entries()) {
+        if (!openState[g.id] || openState[g.id].length !== g.faqs.length) {
+            openState[g.id] = g.faqs.map((_, i) => gi === 0 && i === 0);
+        }
+    }
+    const allOpen = (id: string, state: Record<string, boolean[]>) => !!state[id]?.length && state[id].every(Boolean);
+    function toggleAll(id: string) {
+        const next = !allOpen(id, openState);
+        openState[id] = openState[id].map(() => next);
+    }
     $: contact = $currentEvent?.contact ?? "helixed.org@gmail.com";
     $: rules = $currentEvent?.rules;
     $: interest = $currentEvent?.registration?.interestForm;
@@ -65,16 +80,7 @@
         </div>
         <div class="hero-inner">
             <div class="hero-copy">
-                <p class="eyebrow">Competition FAQ</p>
-                <h1>Frequently asked questions</h1>
-                <p class="lede">Everything about BioBrawl 2027: the two rounds, teams, the deposit and prizes. Can't find your answer? Email us.</p>
-                {#if groups.length}
-                    <nav class="chips" aria-label="FAQ sections">
-                        {#each groups as g}
-                            <a class="chip" href="#{g.id}">{g.title}</a>
-                        {/each}
-                    </nav>
-                {/if}
+                <h1>Frequently Asked Questions</h1>
             </div>
         </div>
     </section>
@@ -85,15 +91,18 @@
                 {#if data.unavailable}
                     <p class="notice">FAQs are temporarily unavailable. Contact <a href="mailto:{contact}">{contact}</a> with questions.</p>
                 {/if}
-                {#each groups as g, gi}
+                {#each groups as g}
                     <div id={g.id} class="group">
                         <div class="group-head">
                             <div class="tile"><Icon name={g.icon} /></div>
                             <h2>{g.title}</h2>
+                            <button type="button" class="ghost toggle" on:click={() => toggleAll(g.id)}>
+                                {allOpen(g.id, openState) ? "Collapse all" : "Expand all"}
+                            </button>
                         </div>
                         <div class="list">
                             {#each g.faqs as faq, i}
-                                <FaqCard question={faq.question} answer={faq.answer} open={gi === 0 && i === 0} />
+                                <FaqCard question={faq.question} answer={faq.answer} bind:open={openState[g.id][i]} />
                             {/each}
                         </div>
                     </div>
@@ -101,28 +110,13 @@
             </div>
 
             <aside class="side">
-                <div class="card">
-                    <div class="tile big"><Icon name="help" size={26} /></div>
-                    <h3>Still have a question?</h3>
-                    <p>We usually reply within a day or two.</p>
-                    <a class="cta" href="mailto:{contact}">Email us <span class="arrow">→</span></a>
-                </div>
                 {#if rules}
-                    <div class="card">
-                        <div class="tile big"><Icon name="doc" size={26} /></div>
-                        <h3>Full rules</h3>
-                        <p>Schedule, fees, prizes and rules are in the Information Document.</p>
-                        <a class="ghost" href={rules}>Read the Information Document ↗</a>
-                    </div>
+                    <ResourceCard icon="doc" title="Full rules" text="Read about schedule, fees, prizes and rules" href={rules} cta="Information Document" wide />
                 {/if}
                 {#if interest}
-                    <div class="card dashed">
-                        <div class="tile big"><Icon name="adduser" size={26} /></div>
-                        <h3>No team yet?</h3>
-                        <p>Fill out the interest form and we will match you with teammates.</p>
-                        <a class="ghost" href={interest}>Interest form ↗</a>
-                    </div>
+                    <ResourceCard icon="adduser" title="No team yet?" text="We'll match you with teammates." href={interest} cta="Interest form" />
                 {/if}
+                <ContactBox {contact} rows={3} />
             </aside>
         </div>
     </section>
@@ -139,11 +133,11 @@
     .hero {
         position: relative;
         overflow: hidden;
-        padding: 56px 6% 64px;
+        padding: 96px 6%;
         background: $dk-hero-bg;
 
         @media (max-width: $mobile-width) {
-            padding: 40px 20px 44px;
+            padding: 56px 20px;
         }
     }
 
@@ -152,7 +146,7 @@
         top: 0;
         right: 0;
         bottom: 0;
-        width: 42%;
+        width: 40%;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -173,7 +167,7 @@
 
     .stag {
         position: relative;
-        width: 240px;
+        width: 170px;
         height: auto;
         opacity: 0.9;
         filter: drop-shadow(0 0 24px rgba(0, 224, 0, 0.35));
@@ -190,12 +184,8 @@
         max-width: 760px;
     }
 
-    .eyebrow {
-        @include dk-eyebrow;
-    }
-
     h1 {
-        margin: 0 0 18px;
+        margin: 0;
         font-size: 48px;
         line-height: 1.15;
         font-weight: 700;
@@ -206,41 +196,23 @@
         }
     }
 
-    .lede {
-        margin: 0;
-        font-size: 19px;
-        line-height: 1.6;
-        color: $dk-muted;
-
-        @media (max-width: $mobile-width) {
-            font-size: 17px;
-        }
-    }
-
-    .chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 28px;
-    }
-
-    .ghost,
-    .chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        color: $dk-text;
+    .toggle {
+        margin-left: auto;
+        font: inherit;
+        font-size: 14px;
         font-weight: 600;
-        text-decoration: none;
+        color: $dk-accent;
+        background: transparent;
+        border: 1.5px solid rgba(60, 255, 90, 0.5);
         border-radius: $dk-radius-pill;
-        border: 1.5px solid rgba(60, 255, 90, 0.6);
-        background: rgba(60, 255, 90, 0.04);
+        padding: 10px 18px;
+        min-height: 44px;
+        cursor: pointer;
+        white-space: nowrap;
         transition: background 0.2s ease;
 
         &:hover,
         &:focus-visible {
-            color: $dk-text;
-            text-decoration: none;
             background: rgba(60, 255, 90, 0.12);
         }
 
@@ -248,11 +220,6 @@
             outline: 3px solid $dk-text;
             outline-offset: 3px;
         }
-    }
-
-    .chip {
-        padding: 10px 20px;
-        font-size: 15px;
     }
 
     .body {
@@ -273,7 +240,7 @@
     }
 
     .main {
-        flex: 1 1 640px;
+        flex: 1 1 560px;
         min-width: 0;
     }
 
@@ -312,10 +279,6 @@
         justify-content: center;
         flex-shrink: 0;
 
-        &.big {
-            width: 52px;
-            height: 52px;
-        }
     }
 
     .list {
@@ -335,59 +298,19 @@
     }
 
     .side {
-        flex: 0 1 340px;
+        flex: 0 1 400px;
         min-width: 0;
         margin-top: 66px;
         position: sticky;
-        top: 96px;
+        top: 88px;
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 12px;
 
         @media (max-width: 1000px) {
             flex-basis: 100%;
             margin-top: 0;
             position: static;
-        }
-    }
-
-    .card {
-        @include dk-card;
-        padding: 28px;
-
-        &.dashed {
-            border-style: dashed;
-        }
-
-        h3 {
-            margin: 18px 0 8px;
-            font-size: 22px;
-            font-weight: 700;
-            color: $dk-text;
-        }
-
-        p {
-            margin: 0 0 18px;
-            font-size: 15px;
-            line-height: 1.6;
-            color: $dk-muted;
-        }
-
-        .ghost {
-            font-size: 15px;
-            padding: 11px 20px;
-        }
-    }
-
-    .cta {
-        @include dk-cta;
-        font-size: 16px;
-        padding: 13px 24px;
-        gap: 12px;
-
-        &:focus-visible {
-            outline: 3px solid $dk-text;
-            outline-offset: 3px;
         }
     }
 </style>

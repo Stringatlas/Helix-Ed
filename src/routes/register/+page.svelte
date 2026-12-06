@@ -1,9 +1,26 @@
 <script lang="ts">
     import { currentEvent } from "$lib/stores/stores";
     import Seo from "$lib/components/Seo.svelte";
-    import Countdown from "$lib/components/home/Countdown.svelte";
+    import CompactCountdown from "$lib/components/register/CompactCountdown.svelte";
+    import ResourceCard from "$lib/components/register/ResourceCard.svelte";
+    import ContactBox from "$lib/components/register/ContactBox.svelte";
     import Icon from "$lib/components/faq/Icon.svelte";
     import { registrationOpen, parseDeadline } from "$lib/registration";
+
+    // Needs Sanity field: not in the CMS yet (proposed: event.guestSpeakers {
+    // status: "TBA" | "announced", intro: string, topics[]: { icon, title, blurb } }).
+    const GUEST_SPEAKERS = {
+        status: "TBA",
+        intro: "Speakers will be announced soon. Talks will cover:",
+        topics: [
+            { icon: "flask", title: "Research", blurb: "What doing real science looks like" },
+            { icon: "college", title: "College", blurb: "Studying biology after high school" },
+            { icon: "briefcase", title: "Business & industry", blurb: "Careers in biotech, health and beyond" },
+        ] as { icon: "flask" | "college" | "briefcase"; title: string; blurb: string }[],
+    };
+
+    // Needs Sanity field: the prize headline (proposed: event.prizeTotal, string, "Over $2,500").
+    const PRIZE_TOTAL = "Over $2,500";
 
     $: ev = $currentEvent;
     $: reg = ev?.registration;
@@ -33,24 +50,36 @@
         return { date, rest };
     }
 
+    type DateItem = { label: string; sub: string };
+    type DateGroup = { date: string; key: boolean; items: DateItem[] };
+
+    // Consecutive schedule entries on the same date share one timeline stop.
     $: dates = (ev?.schedule ?? [])
         .filter((i) => i?.label?.trim() && i?.when?.trim())
-        .map((i) => {
+        .reduce<DateGroup[]>((acc, i) => {
             const { date, rest } = splitWhen(i.when!);
             const note = i.note?.trim() ?? "";
             const sub = [note ? note[0].toUpperCase() + note.slice(1) : "", rest].filter(Boolean).join(" · ");
-            return { date, label: i.label!.trim(), sub, key: !/optional|sign-up/i.test(note) };
-        });
+            const key = !/optional|sign-up/i.test(note);
+            const last = acc[acc.length - 1];
+            if (last && last.date === date) {
+                last.items.push({ label: i.label!.trim(), sub });
+                last.key = last.key || key;
+            } else {
+                acc.push({ date, key, items: [{ label: i.label!.trim(), sub }] });
+            }
+            return acc;
+        }, []);
 
     type Detail = { icon: "calendar" | "receipt" | "team" | "grad" | "video" | "trophy"; label: string; value: string };
     let details: Detail[] = [];
     $: details = [
         reg?.closes ? { icon: "calendar", label: "Deadline", value: short(reg.closes) } : null,
-        { icon: "receipt", label: "Cost", value: `$${fee} per team, refunded` },
+        { icon: "receipt", label: "Cost", value: `$${fee} per team` },
         ev?.teamSize ? { icon: "team", label: "Team size", value: `${ev.teamSize.replace("-", "–")} students` } : null,
         ev?.grades ? { icon: "grad", label: "Grades", value: ev.grades.replace("-", "–") } : null,
         ev?.location ? { icon: "video", label: "Location", value: ev.location } : null,
-        { icon: "trophy", label: "Prizes", value: "Over $2,500" },
+        { icon: "trophy", label: "Prizes", value: PRIZE_TOTAL },
     ].filter((d): d is Detail => d !== null);
 </script>
 
@@ -68,9 +97,7 @@
         </div>
         <div class="hero-inner">
             <div class="hero-copy">
-                <p class="eyebrow">Registration</p>
                 <h1>{ev ? `Register for ${eventName}` : "Registration"}</h1>
-                <p class="lede">An online team biology competition for grades 6 to 12.</p>
 
                 {#if link && open}
                     <div class="cta-row">
@@ -80,14 +107,8 @@
                         </a>
                     </div>
                 {/if}
-                {#if reg?.interestForm}
-                    <p class="interest"><a href={reg.interestForm}>No team yet? We'll match you with teammates</a></p>
-                {/if}
                 {#if open && deadline}
-                    <div class="count">
-                        <p>Registration closes in</p>
-                        <Countdown {deadline} />
-                    </div>
+                    <div class="count"><CompactCountdown {deadline} /></div>
                 {:else if ev && !open}
                     <p class="closed">Registration for {eventName} is closed.</p>
                 {/if}
@@ -98,25 +119,43 @@
     {#if ev}
         <section class="cards">
             <div class="two">
-                <div class="panel">
-                    <h2>Registration details</h2>
-                    <ul class="grid">
-                        {#each details as d}
-                            <li>
-                                <div class="tile"><Icon name={d.icon} /></div>
-                                <div>
-                                    <p class="k">{d.label}</p>
-                                    <p class="v">{d.value}</p>
-                                </div>
-                            </li>
-                        {/each}
-                    </ul>
-                    <div class="notes">
-                        <p>The ${fee} is refunded when your team finishes both rounds.</p>
-                        {#if ev.rules}
-                            <p><strong>Full rules:</strong> <a href={ev.rules}>Information Document ↗</a></p>
-                        {/if}
-                        <p><strong>Questions:</strong> <a href="mailto:{contact}">{contact}</a></p>
+                <div class="stack">
+                    <div class="panel details">
+                        <h2>Registration details</h2>
+                        <ul class="grid">
+                            {#each details as d}
+                                <li>
+                                    <div class="tile"><Icon name={d.icon} /></div>
+                                    <div>
+                                        <p class="k">{d.label}</p>
+                                        <p class="v">{d.value}</p>
+                                    </div>
+                                </li>
+                            {/each}
+                        </ul>
+                        <div class="notes">
+                            <p>The ${fee} is refunded when your team finishes both rounds.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel speakers">
+                        <div class="sp-head">
+                            <div class="tile"><Icon name="mic" /></div>
+                            <h2>Guest speakers</h2>
+                            <span class="badge">{GUEST_SPEAKERS.status}</span>
+                        </div>
+                        <p class="sp-intro">{GUEST_SPEAKERS.intro}</p>
+                        <ul class="topics" aria-label="Speaker topics">
+                            {#each GUEST_SPEAKERS.topics as t}
+                                <li>
+                                    <div class="tile sm"><Icon name={t.icon} size={18} /></div>
+                                    <div>
+                                        <p class="tt">{t.title}</p>
+                                        <p class="tb">{t.blurb}</p>
+                                    </div>
+                                </li>
+                            {/each}
+                        </ul>
                     </div>
                 </div>
 
@@ -124,16 +163,18 @@
                     <div class="panel">
                         <h2>Key dates</h2>
                         <ol class="timeline">
-                            {#each dates as d, i}
+                            {#each dates as g, i}
                                 <li class:last={i === dates.length - 1}>
                                     <div class="rail">
-                                        <span class="dot" class:key={d.key}></span>
+                                        <span class="dot" class:key={g.key}></span>
                                         {#if i < dates.length - 1}<span class="line"></span>{/if}
                                     </div>
                                     <div class="txt">
-                                        <p class="d">{d.date}</p>
-                                        <p class="t">{d.label}</p>
-                                        {#if d.sub}<p class="s">{d.sub}</p>{/if}
+                                        <p class="d">{g.date}</p>
+                                        {#each g.items as it}
+                                            <p class="t">{it.label}</p>
+                                            {#if it.sub}<p class="s">{it.sub}</p>{/if}
+                                        {/each}
                                     </div>
                                 </li>
                             {/each}
@@ -143,25 +184,26 @@
             </div>
         </section>
 
-        <section class="bottom">
-            <div class="two">
-                {#if reg?.interestForm}
-                    <div class="mini">
-                        <div class="tile lg"><Icon name="adduser" size={28} /></div>
-                        <div>
-                            <h3>No team yet?</h3>
-                            <p>Fill out the interest form and we will match you with teammates. Open to students from any school.</p>
-                            <a href={reg.interestForm}>Interest form ↗</a>
+        <section class="before">
+            <div class="before-inner">
+                <h2>Before you compete</h2>
+                <div class="bx-grid">
+                    {#if ev.rules}
+                        <ResourceCard icon="doc" title="Full rules" text="Read about schedule, fees, prizes and rules" href={ev.rules} cta="Information Document" />
+                    {/if}
+                    <ResourceCard icon="book" title="Questions? Read FAQs" text="Team rules, AI rules, prizes, etc." href="/faq" cta="Competition FAQ" />
+                    {#if reg?.interestForm}
+                        <div class="bx-team">
+                            <ResourceCard
+                                icon="adduser"
+                                title="No team yet?"
+                                text="Fill out the interest form and we will match you with teammates. Open to all students!"
+                                href={reg.interestForm}
+                                cta="Interest form"
+                            />
                         </div>
-                    </div>
-                {/if}
-                <div class="mini">
-                    <div class="tile lg"><Icon name="help" size={28} /></div>
-                    <div>
-                        <h3>Questions first?</h3>
-                        <p>Team size, AI rules, divisions and prizes are covered in the FAQ.</p>
-                        <a href="/faq">Read the FAQ →</a>
-                    </div>
+                    {/if}
+                    <div class="bx-form"><ContactBox {contact} rows={6} /></div>
                 </div>
             </div>
         </section>
@@ -257,10 +299,6 @@
         max-width: 760px;
     }
 
-    .eyebrow {
-        @include dk-eyebrow;
-    }
-
     h1 {
         margin: 0 0 18px;
         font-size: 48px;
@@ -270,17 +308,6 @@
 
         @media (max-width: $mobile-width) {
             font-size: 32px;
-        }
-    }
-
-    .lede {
-        margin: 0;
-        font-size: 19px;
-        line-height: 1.6;
-        color: $dk-muted;
-
-        @media (max-width: $mobile-width) {
-            font-size: 17px;
         }
     }
 
@@ -303,26 +330,8 @@
         }
     }
 
-    .interest {
-        margin: 18px 0 0;
-
-        a {
-            font-size: 16px;
-            font-weight: 600;
-            color: $dk-accent;
-            text-decoration: underline;
-            text-underline-offset: 4px;
-        }
-    }
-
     .count {
-        margin-top: 30px;
-
-        p {
-            margin: 0 0 12px;
-            font-size: 15px;
-            color: $dk-muted;
-        }
+        margin-top: 22px;
     }
 
     .closed {
@@ -332,18 +341,10 @@
     }
 
     .cards {
-        padding: 72px 6% 24px;
+        padding: 72px 6%;
 
         @media (max-width: $mobile-width) {
-            padding: 40px 20px 16px;
-        }
-    }
-
-    .bottom {
-        padding: 24px 6% 96px;
-
-        @media (max-width: $mobile-width) {
-            padding: 16px 20px 64px;
+            padding: 40px 20px;
         }
     }
 
@@ -353,11 +354,6 @@
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
         gap: 24px;
-        align-items: start;
-    }
-
-    .bottom .two {
-        grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
         align-items: stretch;
     }
 
@@ -389,10 +385,6 @@
         justify-content: center;
         flex-shrink: 0;
 
-        &.lg {
-            width: 56px;
-            height: 56px;
-        }
     }
 
     .grid {
@@ -446,16 +438,6 @@
 
         p {
             margin: 0;
-        }
-
-        strong {
-            color: $dk-text;
-        }
-
-        a {
-            color: $dk-accent;
-            text-decoration: underline;
-            overflow-wrap: anywhere;
         }
     }
 
@@ -532,37 +514,179 @@
             font-size: 15px;
             color: $dk-muted;
         }
+
+        .s + .t,
+        .t + .t {
+            margin-top: 18px;
+        }
     }
 
-    .mini {
-        @include dk-card;
-        @include dk-lift;
-        padding: 32px;
-        display: flex;
-        gap: 20px;
-        align-items: flex-start;
+    .details {
+        padding-bottom: 30px;
 
-        @media (max-width: $mobile-width) {
-            padding: 24px 20px;
+        h2 {
+            margin-bottom: 22px;
         }
 
-        h3 {
-            margin: 0 0 8px;
-            font-size: 22px;
+        .grid {
+            gap: 16px 20px;
+        }
+
+        .notes {
+            margin-top: 20px;
+            padding-top: 0;
+            border-top: 0;
+        }
+    }
+
+    .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .speakers {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding-top: 32px;
+        padding-bottom: 32px;
+
+        .sp-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+
+            h2 {
+                margin: 0;
+                flex: 1;
+            }
+        }
+    }
+
+    .badge {
+        flex-shrink: 0;
+        padding: 6px 14px;
+        border-radius: $dk-radius-pill;
+        border: 1px solid rgba(60, 255, 90, 0.5);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: $dk-accent;
+    }
+
+    .sp-intro {
+        margin: 0 0 12px;
+        font-size: 16px;
+        line-height: 1.5;
+        color: $dk-muted;
+    }
+
+    .topics {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 8px;
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 8px 14px;
+            border-radius: 14px;
+            background: rgba(0, 224, 0, 0.05);
+            border: 1px solid rgba(0, 224, 0, 0.2);
+        }
+
+        p {
+            margin: 0;
+        }
+
+        .tt {
+            font-size: 16px;
             font-weight: 700;
             color: $dk-text;
         }
 
-        p {
-            margin: 0 0 16px;
-            font-size: 16px;
-            line-height: 1.6;
+        .tb {
+            font-size: 14px;
+            line-height: 1.4;
             color: $dk-muted;
         }
 
-        a {
-            font-weight: 600;
-            color: $dk-accent;
+        .tile.sm {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+        }
+    }
+
+    .before {
+        padding: 64px 6% 72px;
+        background: $dk-band;
+        border-top: 1px solid $dk-band-border;
+        border-bottom: 1px solid $dk-band-border;
+
+        @media (max-width: $mobile-width) {
+            padding: 48px 20px;
+        }
+
+        h2 {
+            margin: 0 0 28px;
+            font-size: 32px;
+            font-weight: 700;
+            color: $dk-text;
+            text-align: center;
+
+            @media (max-width: $mobile-width) {
+                font-size: 26px;
+            }
+        }
+    }
+
+    .before-inner {
+        max-width: var(--content-max);
+        margin: 0 auto;
+    }
+
+    .bx-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        align-items: stretch;
+
+        > :global(*) {
+            min-width: 0;
+        }
+
+        .bx-form {
+            grid-column: 3;
+            grid-row: 1 / span 2;
+        }
+
+        .bx-team {
+            grid-column: 1 / span 2;
+        }
+
+        .bx-team > :global(.card),
+        .bx-form > :global(.box) {
+            height: 100%;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 900px) {
+            grid-template-columns: minmax(0, 1fr);
+
+            .bx-form,
+            .bx-team {
+                grid-column: auto;
+                grid-row: auto;
+            }
         }
     }
 </style>
