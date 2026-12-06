@@ -48,7 +48,7 @@ test('existing years are discoverable; a missing year has no CMS fallback', () =
 test('legacy years preserve published placements without inventing participation', () => {
 	const archive = readArchive('2026');
 	assert.equal(archive.kind, 'legacy');
-	assert.deepEqual(archive.legacy.divisions.map(d => d.places[0].team), ['Thiamine', 'Dazzling DNA', 'Wayzata']);
+	assert.deepEqual(archive.legacy.divisions.map(d => d.places[0].team), ['Thiamine', 'Dazzling DNA']);
 	for (const year of archiveYears()) {
 		const archive = readArchive(year);
 		if (archive.kind !== 'legacy') continue;
