@@ -4,6 +4,7 @@
     import Seo from '$lib/components/Seo.svelte';
     import Bracket from '$lib/components/Bracket.svelte';
     import Podium from '$lib/components/Podium.svelte';
+    import Fireworks from '$lib/components/live/Fireworks.svelte';
 
     export let data: PageData;
 
@@ -46,9 +47,7 @@
             <svg class="trophy" width="180" height="180" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M56,56V112a72,72,0,0,0,144,0V56Z"></path><line x1="96" y1="224" x2="160" y2="224"></line><line x1="128" y1="184" x2="128" y2="224"></line><path d="M200,128h8a32,32,0,0,0,32-32V80a8,8,0,0,0-8-8H200"></path><path d="M56,128H48A32,32,0,0,1,16,96V80a8,8,0,0,1,8-8H56"></path></svg>
         </div>
         <div class="hero-inner">
-            <p class="eyebrow">Past competitions</p>
-            <h1>{eventData.name}</h1>
-            <p class="meta">{eventData.date} · {eventData.location ?? 'Online on Zoom'}</p>
+            <h1>BioBrawl Biology Bowl Past Results</h1>
             {#if years.length}
                 <nav class="chips" aria-label="Competition year">
                     {#each years as year (year)}
@@ -65,32 +64,15 @@
     </section>
 
     <section class="winners-section">
+        <Fireworks />
         <div class="wrap">
-            <h2 class="section-title">Congratulations to our winners</h2>
+            <h2 class="section-title">Congratulations to our <span class="year">{currentYear}</span> winners!</h2>
 
             {#if divisions.length}
-                {#if divisions.length > 1}
-                    <div class="division-tabs" role="tablist" aria-label="Competition divisions">
-                        {#each divisions as division, index (division.name)}
-                            <button
-                                id={`division-tab-${index}`}
-                                type="button"
-                                role="tab"
-                                aria-selected={activeDivision === index}
-                                aria-controls={`division-panel-${index}`}
-                                tabindex={activeDivision === index ? 0 : -1}
-                                class="tab"
-                                class:on={activeDivision === index}
-                                on:click={() => (activeDivision = index)}
-                                on:keydown={(event) => handleTabKey(event, index)}
-                            >
-                                {division.name}
-                            </button>
-                        {/each}
-                    </div>
-                {/if}
-
                 {@const division = divisions[activeDivision]}
+                {#if divisions.length === 1}
+                    <p class="division-title">{division.name}</p>
+                {/if}
                 <div
                     id={`division-panel-${activeDivision}`}
                     class="division-panel"
@@ -100,22 +82,60 @@
                         : undefined}
                     tabindex="0"
                 >
-                    {#if divisions.length === 1}
-                        <h3 class="division-title">{division.name}</h3>
-                    {/if}
                     {#key activeDivision}
                         <Podium places={division.places} />
                     {/key}
                 </div>
+                <div class="controls">
+                    {#if divisions.length > 1}
+                        <div class="division-tabs" role="tablist" aria-label="Competition divisions">
+                            {#each divisions as division, index (division.name)}
+                                <button
+                                    id={`division-tab-${index}`}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={activeDivision === index}
+                                    aria-controls={`division-panel-${index}`}
+                                    tabindex={activeDivision === index ? 0 : -1}
+                                    class="tab"
+                                    class:on={activeDivision === index}
+                                    on:click={() => (activeDivision = index)}
+                                    on:keydown={(event) => handleTabKey(event, index)}
+                                >
+                                    {division.name}
+                                </button>
+                            {/each}
+                        </div>
+                    {/if}
+                    <a class="detail-link" href="#details">See detailed results ↗</a>
+                </div>
             {:else}
                 <p class="empty">Placements were not recorded.</p>
+                <div class="controls"><a class="detail-link" href="#details">See detailed results ↗</a></div>
             {/if}
         </div>
     </section>
 
-    {#if snapshot}
-        <section class="extras">
-            <div class="wrap stack">
+    <section class="closing">
+        <div class="wrap">
+            <div class="card thanks">
+                <div class="icon-tile">
+                    <svg aria-hidden="true" width="30" height="30" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M128,216S24,160,24,94A54,54,0,0,1,128,73.2,54,54,0,0,1,232,94C232,160,128,216,128,216Z"></path></svg>
+                </div>
+                <h2>Thank you to everyone for participating</h2>
+                <p>See you at <a class="inline-link" href="/register">BioBrawl 2027</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="extras" id="details" aria-label="Detailed results">
+        <div class="wrap stack">
+            <h2 class="details-title">{eventData.name} · detailed results</h2>
+            <p class="details-meta">{eventData.date} · {eventData.location ?? 'Online on Zoom'}</p>
+            {#if snapshot?.results.description}
+                <p class="event-description">{snapshot.results.description}</p>
+            {/if}
+            {#if snapshot}
                 <section aria-label="Participation" class="card participation">
                     <h2>Participation</h2>
                     <p>{snapshot.participation.teamsPlayed} teams played · {snapshot.participation.studentsPlayed} students played · {snapshot.participation.schools.length} schools · {snapshot.participation.statesRepresented} states</p>
@@ -137,25 +157,6 @@
                         {/each}</ul>
                     </section>
                 {/if}
-            </div>
-        </section>
-    {/if}
-
-    <section class="closing">
-        <div class="wrap two-up">
-            <div class="card thanks">
-                <div class="icon-tile">
-                    <svg aria-hidden="true" width="30" height="30" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M128,216S24,160,24,94A54,54,0,0,1,128,73.2,54,54,0,0,1,232,94C232,160,128,216,128,216Z"></path></svg>
-                </div>
-                <h2>Thank you to everyone for participating</h2>
-                {#if snapshot?.results.description}
-                    <p class="event-description">{snapshot.results.description}</p>
-                {/if}
-                <p>See you at BioBrawl 2027.</p>
-                <a href="/register" class="cta">Register for 2027 <span class="arrow">→</span></a>
-            </div>
-
-            {#if snapshot}
                 <section class="card provenance" aria-label="Results provenance">
                     <h2>About this record</h2>
                     <p>Computed {snapshot.provenance.computedAt} by {snapshot.provenance.computedBy}. Verified matches only.</p>
@@ -250,12 +251,8 @@
         margin: 0 auto;
     }
 
-    .eyebrow {
-        @include dk-eyebrow;
-    }
-
     h1 {
-        margin: 0 0 8px;
+        margin: 0 0 24px;
         font-size: 48px;
         line-height: 1.15;
         font-weight: 700;
@@ -264,12 +261,6 @@
         @media (max-width: $mobile-width) {
             font-size: 34px;
         }
-    }
-
-    .meta {
-        margin: 0 0 28px;
-        font-size: 18px;
-        color: $dk-muted;
     }
 
     .chips,
@@ -316,6 +307,7 @@
     }
 
     .winners-section {
+        position: relative;
         padding: 64px 6% 40px;
 
         @media (max-width: $mobile-width) {
@@ -335,13 +327,45 @@
         }
     }
 
-    .division-tabs {
-        justify-content: center;
-        margin-bottom: 48px;
+    .year {
+        color: $dk-accent;
+    }
+
+    .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        max-width: 900px;
+        margin: 24px auto 0;
+    }
+
+    .detail-link {
+        margin-left: auto;
+        padding: 10px 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: $dk-accent;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+
+        &:focus-visible {
+            outline: 3px solid $dk-text;
+            outline-offset: 2px;
+        }
+    }
+
+    .inline-link {
+        font-weight: 600;
+        color: $dk-accent;
+        text-decoration: underline;
     }
 
     .division-title {
-        margin: 0 0 48px;
+        margin: 0 0 22px;
         font-size: 18px;
         font-weight: 600;
         text-align: center;
@@ -363,11 +387,27 @@
     }
 
     .extras {
-        padding: 24px 6% 0;
+        padding: 24px 6% 96px;
+        scroll-margin-top: 24px;
 
         @media (max-width: $mobile-width) {
-            padding: 24px 20px 0;
+            padding: 24px 20px 64px;
         }
+    }
+
+    .details-title {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 700;
+        color: $dk-text;
+    }
+
+    .details-meta,
+    .event-description {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.6;
+        color: $dk-muted;
     }
 
     .stack {
@@ -378,17 +418,11 @@
     }
 
     .closing {
-        padding: 40px 6% 96px;
+        padding: 40px 6% 56px;
 
         @media (max-width: $mobile-width) {
-            padding: 32px 20px 64px;
+            padding: 32px 20px 40px;
         }
-    }
-
-    .two-up {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
-        gap: 24px;
     }
 
     .card {
@@ -441,9 +475,6 @@
             font-size: 16px;
         }
 
-        .event-description {
-            max-width: 640px;
-        }
     }
 
     .icon-tile {
@@ -457,22 +488,6 @@
         background: rgba(0, 224, 0, 0.1);
         border: 1px solid rgba(0, 224, 0, 0.35);
         color: $dk-accent;
-    }
-
-    .cta {
-        @include dk-cta(small);
-
-        & {
-            margin-top: 8px;
-            padding: 13px 26px;
-            font-size: 16px;
-            gap: 12px;
-        }
-
-        &:focus-visible {
-            outline: 3px solid $dk-text;
-            outline-offset: 3px;
-        }
     }
 
     .source-reference {

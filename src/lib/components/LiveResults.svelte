@@ -18,6 +18,13 @@
 	$: labels = state.bundle ? timeLabels(state.bundle.updatedAt, visitorZone) : null;
 	$: start = eventStart(event);
 	$: preEvent = !snapshot && !state.bundle && !started && now > 0 && start !== null && now < start;
+	// Hero schedule rows come from the CMS schedule; the buzzer row uses the event's own date/time.
+	const MONTHS: Record<string, string> = { Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', Jun: 'June', Jul: 'July', Aug: 'August', Sep: 'September', Sept: 'September', Oct: 'October', Nov: 'November', Dec: 'December' };
+	const longDate = (when: string) => when.replace(/\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\./g, (_, m) => MONTHS[m]);
+	const cap = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+	$: presentation = event?.schedule?.find(item => item.when?.trim() && /presentation(?!.*releas)|pitch/i.test(item.label ?? ''));
+	$: presentationDate = presentation?.when ? longDate(presentation.when) : '';
+	$: presentationNote = (presentation?.note ?? '').split(';')[0].trim();
 	const phases = { round_robin: 'Round robin', bracket: 'Elimination bracket', complete: 'Competition complete' };
 </script>
 
@@ -25,13 +32,21 @@
 	<section class="hero">
 		<div class="hero-inner">
 			<div>
-				<p class="eyebrow">BioBrawl · Live results</p>
 				<h1>{event ? `${event.name} results` : 'BioBrawl results'}</h1>
 				{#if event}
-					<div class="meta">
-						<span><span class="ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="40" width="176" height="176" rx="8"></rect><line x1="176" y1="24" x2="176" y2="56"></line><line x1="80" y1="24" x2="80" y2="56"></line><line x1="40" y1="88" x2="216" y2="88"></line></svg></span>{event.date}</span>
-						{#if event.time}<span><span class="ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><circle cx="128" cy="128" r="96"></circle><polyline points="128 72 128 128 184 128"></polyline></svg></span>{event.time}</span>{/if}
-						{#if event.location}<span><span class="ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="64" width="160" height="128" rx="8"></rect><polyline points="184 112 232 80 232 176 184 144"></polyline></svg></span>{event.location}</span>{/if}
+					<div class="schedule">
+						<div class="meta">
+							<span class="label">Buzzer Challenge</span>
+							<span><span class="ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="40" width="176" height="176" rx="8"></rect><line x1="176" y1="24" x2="176" y2="56"></line><line x1="80" y1="24" x2="80" y2="56"></line><line x1="40" y1="88" x2="216" y2="88"></line></svg></span>{event.date}</span>
+							{#if event.time}<span><span class="ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><circle cx="128" cy="128" r="96"></circle><polyline points="128 72 128 128 184 128"></polyline></svg></span>{event.time}</span>{/if}
+						</div>
+						{#if presentation}
+							<div class="meta">
+								<span class="label">Presentation Challenge</span>
+								<span><span class="ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="40" width="176" height="176" rx="8"></rect><line x1="176" y1="24" x2="176" y2="56"></line><line x1="80" y1="24" x2="80" y2="56"></line><line x1="40" y1="88" x2="216" y2="88"></line></svg></span>{presentationDate}</span>
+								<span><span class="ico"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><circle cx="128" cy="128" r="96"></circle><polyline points="128 72 128 128 184 128"></polyline></svg></span>{presentationNote ? cap(presentationNote) : 'Sign up for slots (link TBA)'}</span>
+							</div>
+						{/if}
 					</div>
 				{/if}
 			</div>
@@ -73,8 +88,8 @@
 								<svg aria-hidden="true" width="36" height="36" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><circle cx="128" cy="128" r="24"></circle><path d="M80,176a64,64,0,0,1,0-96"></path><path d="M176,80a64,64,0,0,1,0,96"></path><path d="M48,208a112,112,0,0,1,0-160"></path><path d="M208,48a112,112,0,0,1,0,160"></path></svg>
 							</div>
 							<div>
-								<h2>Live results start on competition day</h2>
-								<p>Standings and brackets update here during the buzzer round. Final results are posted after the event.</p>
+								<h2>Live Results!</h2>
+								<p>Check back in on competition day for standings and brackets updates. Final results will also be posted here after the event.</p>
 							</div>
 						</div>
 						<div class="count">
@@ -86,18 +101,14 @@
 						<div class="card info">
 							<div class="icon-tile"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="48" width="192" height="160" rx="8"></rect><line x1="32" y1="96" x2="224" y2="96"></line><line x1="32" y1="152" x2="224" y2="152"></line><line x1="96" y1="96" x2="96" y2="208"></line></svg></div>
 							<h3>Round-robin standings</h3>
-							<p>Wins, ties, losses and points for each pool. Only verified results count, and provisional rankings may change.</p>
 						</div>
 						<div class="card info">
 							<div class="icon-tile"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="40" width="64" height="40" rx="6"></rect><rect x="24" y="176" width="64" height="40" rx="6"></rect><rect x="168" y="108" width="64" height="40" rx="6"></rect><polyline points="88 60 128 60 128 196 88 196"></polyline><line x1="128" y1="128" x2="168" y2="128"></line></svg></div>
 							<h3>Elimination bracket</h3>
-							<p>Winners and losers brackets, match by match, with the match being played highlighted.</p>
 						</div>
 						<div class="card info">
-							<div class="icon-tile"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M56,56V112a72,72,0,0,0,144,0V56Z"></path><line x1="96" y1="224" x2="160" y2="224"></line><line x1="128" y1="184" x2="128" y2="224"></line><path d="M200,128h8a32,32,0,0,0,32-32V80a8,8,0,0,0-8-8H200"></path><path d="M56,128H48A32,32,0,0,1,16,96V80a8,8,0,0,1,8-8H56"></path></svg></div>
-							<h3>Past competitions</h3>
-							<p>Winners from 2024, 2025 and 2026.</p>
-							<a class="more" href="/results/2026">View past results →</a>
+							<div class="icon-tile"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="48" width="192" height="120" rx="8"></rect><line x1="128" y1="168" x2="128" y2="208"></line><line x1="88" y1="208" x2="168" y2="208"></line></svg></div>
+							<h3>Presentation round</h3>
 						</div>
 					</div>
 				{:else if !state.bundle}
@@ -110,7 +121,7 @@
 				<noscript><p class="note">Live updates require JavaScript. Committed archives remain available through Past competitions.</p></noscript>
 				{#if state.bundle}
 					<LiveStandings standings={state.bundle.standings} />
-					<section aria-label="Elimination brackets" class="brackets"><h2>Elimination brackets</h2>
+					<section aria-label="Elimination bracket" class="brackets"><h2>Elimination bracket</h2>
 						{#each state.bundle.bracket.divisions as division (division.division)}<Bracket {division} />{/each}
 						{#if !state.bundle.bracket.divisions.length}<p class="note">The elimination bracket is not available yet.</p>{/if}
 					</section>
@@ -124,9 +135,10 @@
 	.live-page { min-width: 0; min-height: calc(100vh - 320px); color: $dk-body; background: $dk-page-bg; }
 	.hero { padding: 56px 6% 48px; background: $dk-hero-bg; @media (max-width: $mobile-width) { padding: 40px 20px 32px; } }
 	.hero-inner { max-width: var(--content-max); margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between; }
-	.eyebrow { @include dk-eyebrow; }
 	h1 { margin: 0 0 14px; font-size: 48px; line-height: 1.15; font-weight: 700; color: $dk-text; @media (max-width: $mobile-width) { font-size: 34px; } }
-	.meta { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 16px; color: $dk-muted; }
+	.schedule { display: flex; flex-direction: column; gap: 12px; }
+	.meta { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; font-size: 16px; color: $dk-muted; }
+	.label { min-width: 200px; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: $dk-accent; @media (max-width: $mobile-width) { min-width: 100%; } }
 	.meta > span { display: inline-flex; gap: 8px; align-items: center; }
 	.ico { display: flex; color: $dk-accent; }
 	.status { display: flex; align-items: center; gap: 14px; max-width: 520px; padding: 14px 20px; border-radius: 16px; background: rgba(2, 16, 7, 0.7); border: 1px solid rgba(60, 255, 90, 0.55); }
@@ -152,9 +164,8 @@
 	@media (prefers-reduced-motion: no-preference) { .icon-tile.big { animation: pulse 2.4s ease-in-out infinite; } }
 	@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(60, 255, 90, 0.45); } 50% { box-shadow: 0 0 0 14px rgba(60, 255, 90, 0); } }
 	.trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px; margin-top: -24px; }
-	.info h3 { margin: 16px 0 8px; font-size: 21px; font-weight: 700; color: $dk-text; }
-	.info p { font-size: 15px; margin: 0; }
-	.info p + .more { display: inline-block; margin-top: 14px; }
+	.info { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; opacity: 0.45; filter: grayscale(1); }
+	.info h3 { margin: 0; font-size: 21px; font-weight: 700; color: $dk-text; }
 	.more { font-weight: 600; color: $dk-accent; text-decoration: none; &:hover { text-decoration: underline; } &:focus-visible { outline: 2px solid $dk-text; outline-offset: 3px; } }
 	.warn { border-color: rgba(250, 204, 21, 0.5); }
 	.warn strong { color: #fde68a; font-size: 18px; }
