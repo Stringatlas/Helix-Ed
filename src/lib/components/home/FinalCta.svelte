@@ -29,7 +29,7 @@
         {:else}
             <h2>Registration for {event?.name ?? "BioBrawl"} is closed</h2>
             <p>{facts}</p>
-            <a class="cta" href="/register">Learn more <span class="arrow">→</span></a>
+            <a class="cta" href="/">Learn more <span class="arrow">→</span></a>
         {/if}
     </div>
 </section>

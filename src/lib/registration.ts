@@ -45,4 +45,4 @@ export const registrationOpen = derived<typeof currentEvent, boolean>(
     false,
 );
 
-export const registerHref = derived(currentEvent, ($event) => $event?.registration?.link || "/register");
+export const registerHref = derived(currentEvent, ($event) => $event?.registration?.link || "/");

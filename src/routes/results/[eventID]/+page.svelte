@@ -123,7 +123,7 @@
                     <svg aria-hidden="true" width="30" height="30" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M128,216S24,160,24,94A54,54,0,0,1,128,73.2,54,54,0,0,1,232,94C232,160,128,216,128,216Z"></path></svg>
                 </div>
                 <h2>Thank you to everyone for participating</h2>
-                <p>See you at <a class="inline-link" href="/register">BioBrawl 2027</a>.</p>
+                <p>See you at <a class="inline-link" href="/">BioBrawl 2027</a>.</p>
             </div>
         </div>
     </section>

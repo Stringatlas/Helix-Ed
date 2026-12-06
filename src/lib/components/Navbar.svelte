@@ -16,7 +16,7 @@
     let lastY = 0;
 
     $: registerOpen = $registrationOpen;
-    $: registerHref = registerOpen ? $openHref : "/register";
+    $: registerHref = registerOpen ? $openHref : "/";
     $: path = $page.url.pathname;
 
     function onScroll() {
@@ -88,8 +88,9 @@
         </a>
 
         <div id="nav-links" class={"nav-links" + (mobileMenuOpen ? " active" : "")} role="menubar">
-            <a href="https://helix-ed.org" role="menuitem">HelixEd</a>
-            <a href="/faq" role="menuitem" aria-current={path === "/faq" ? "page" : undefined}>Competition FAQ</a>
+            <a href="/" role="menuitem" aria-current={path === "/" ? "page" : undefined}>Home</a>
+            <a href="/about" role="menuitem" aria-current={path === "/about" ? "page" : undefined}>What is BioBrawl</a>
+            <a href="/faq" role="menuitem" aria-current={path === "/faq" ? "page" : undefined}>FAQs</a>
             <a href="/live" role="menuitem" aria-current={path === "/live" ? "page" : undefined}>Live results</a>
 
             <div class="dropdown" role="group" on:mouseleave={closeDropdown}>
@@ -122,6 +123,8 @@
                     {/each}
                 </ul>
             </div>
+
+            <a href="https://helix-ed.org" role="menuitem">HelixEd</a>
 
             <a class="nav-cta" href={registerHref} role="menuitem">
                 {#if registerOpen}
