@@ -38,9 +38,9 @@
 
     // Open/closed state per question, so each section can expand or collapse all.
     let openState: Record<string, boolean[]> = {};
-    $: for (const [gi, g] of groups.entries()) {
+    $: for (const g of groups) {
         if (!openState[g.id] || openState[g.id].length !== g.faqs.length) {
-            openState[g.id] = g.faqs.map((_, i) => gi === 0 && i === 0);
+            openState[g.id] = g.faqs.map(() => false);
         }
     }
     const allOpen = (id: string, state: Record<string, boolean[]>) => !!state[id]?.length && state[id].every(Boolean);
