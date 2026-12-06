@@ -35,20 +35,6 @@
           "award": "200"
         }
       ]
-    },
-    {
-      "name": "Mock",
-      "places": [
-        {
-          "rank": 1,
-          "team": "Wayzata",
-          "award": "100"
-        },
-        {
-          "rank": 2,
-          "team": "Cortisol & BISV 6"
-        }
-      ]
     }
   ],
   "bracketUrl": "https://docs.google.com/spreadsheets/d/1ZQP0s8jltLpYFIVDTIb6RmDJ8cJwJkwGA9isY_PObqA/htmlembed",
