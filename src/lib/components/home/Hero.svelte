@@ -1,22 +1,8 @@
 <script lang="ts">
     import { currentEvent } from "$lib/stores/stores";
-    import Countdown from "./Countdown.svelte";
-    import SchoolMap from "./SchoolMap.svelte";
-    import { registrationOpen, registerHref, parseDeadline } from "$lib/registration";
+    import { registrationOpen, registerHref } from "$lib/registration";
 
-    $: reg = $currentEvent?.registration;
     $: closed = !$registrationOpen;
-    $: deadline = parseDeadline(reg?.closesAt) !== null ? reg?.closesAt : undefined;
-    // "January 9 at 11:59 PM PT", derived from the machine-readable deadline (Pacific time).
-    function closesLabel(iso: string | undefined, fallback: string | undefined): string | undefined {
-        const t = parseDeadline(iso);
-        if (t === null) return fallback;
-        const d = new Date(t);
-        const day = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", month: "long", day: "numeric" }).format(d);
-        const time = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit" }).format(d);
-        return `${day} at ${time} PT`;
-    }
-    $: closesText = closesLabel(reg?.closesAt, reg?.closes);
     $: eventName = $currentEvent?.name ?? "BioBrawl";
 </script>
 
@@ -38,28 +24,15 @@
             {/if}
             {#if closed}
                 <p class="line">Registration for {eventName} is closed</p>
-            {:else}
-                <div class="deadline">
-                    {#if closesText}
-                        <p class="line">Registration closes <strong>{closesText}</strong></p>
-                    {/if}
-                    {#if deadline}
-                        <Countdown {deadline} />
-                    {/if}
-                </div>
             {/if}
         </div>
     </div>
-    <div class="schools">
-        <a href="#why" class="cue" aria-label="Scroll down to Why BioBrawl">
-            Competition details
-            <span class="chev">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>
-            </span>
-        </a>
-        <h2>Participating teams are from schools like</h2>
-        <SchoolMap />
-    </div>
+    <a href="#why" class="cue" aria-label="Scroll down to Why BioBrawl">
+        Competition details
+        <span class="chev">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+        </span>
+    </a>
 </section>
 
 <style lang="scss">
@@ -200,52 +173,12 @@
         }
     }
 
-    .deadline {
-        position: relative;
-        margin-top: 26px;
-
-        .line {
-            margin: 0 0 12px;
-            font-size: 15px;
-        }
-
-        @media (max-width: $mobile-width) {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-    }
-
     .line {
         margin: 24px 0 0;
         font-size: 16px;
         color: $dk-muted;
-
-        strong {
-            font-weight: 700;
-            color: $dk-text;
-        }
     }
 
-
-    .schools {
-        position: relative;
-        z-index: 2;
-        padding: 0 0 28px;
-        text-align: center;
-
-        h2 {
-            margin: 36px 0 28px;
-            padding: 0 24px;
-            font-size: 26px;
-            font-weight: 600;
-            color: $dk-text;
-
-            @media (max-width: $mobile-width) {
-                font-size: 20px;
-            }
-        }
-    }
 
     .cue {
         position: relative;

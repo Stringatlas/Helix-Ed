@@ -28,18 +28,10 @@
         ? `${caseOut?.when ? `Case out ${noYear(caseOut.when)} · ` : ""}Pitch ${noYear(pitch.when)}`
         : "Case out Jan 9 · Pitch Jan 22–24";
 
-    $: teamSize = $currentEvent?.teamSize ?? "3-5";
-    $: grades = $currentEvent?.grades ?? "6-12";
 </script>
 
 <section id="how" class="how">
     <h2>How it works</h2>
-    <ul class="pills">
-        <li><strong>Two events</strong></li>
-        <li>Teams of {teamSize}</li>
-        <li>Grades {grades}</li>
-        <li>Fully online</li>
-    </ul>
     <div class="grid">
         <article class="card" use:reveal>
             <div class="head">
@@ -81,31 +73,6 @@
     h2 {
         @include dk-section-title(center);
         margin-bottom: 16px;
-    }
-
-    .pills {
-        list-style: none;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-        margin: 0 auto 48px;
-        padding: 0;
-
-        li {
-            padding: 7px 14px;
-            border-radius: 999px;
-            background: rgba(124, 252, 138, 0.1);
-            border: 1px solid rgba(124, 252, 138, 0.35);
-            color: $dk-body;
-            font-size: 15px;
-            font-weight: 600;
-        }
-
-        strong {
-            color: $dk-accent;
-            font-weight: 700;
-        }
     }
 
     .grid {

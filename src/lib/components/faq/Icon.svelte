@@ -1,7 +1,8 @@
 <script lang="ts">
     export let name:
         | "trophy" | "team" | "help" | "doc" | "adduser" | "calendar" | "receipt"
-        | "grad" | "video" | "mail" | "check" | "chevron";
+        | "grad" | "video" | "mail" | "check" | "chevron"
+        | "medal" | "mic" | "flask" | "college" | "briefcase" | "book";
     export let size = 24;
     export let stroke = 16;
 </script>
@@ -31,5 +32,17 @@
         <polyline points="40 144 96 200 224 72" />
     {:else if name === "chevron"}
         <polyline points="64 96 128 160 192 96" />
+    {:else if name === "medal"}
+        <circle cx="128" cy="160" r="64" /><polyline points="96 32 128 96 160 32" /><polyline points="40 32 96 104" /><polyline points="216 32 160 104" />
+    {:else if name === "mic"}
+        <rect x="88" y="24" width="80" height="144" rx="40" /><line x1="128" y1="200" x2="128" y2="232" /><path d="M200,128a72,72,0,0,1-144,0" />
+    {:else if name === "flask"}
+        <path d="M104,32V93.8a8,8,0,0,1-1.1,4.1L41.4,200a16,16,0,0,0,13.7,24H200.9a16,16,0,0,0,13.7-24L153.1,97.9a8,8,0,0,1-1.1-4.1V32" /><line x1="88" y1="32" x2="168" y2="32" />
+    {:else if name === "college"}
+        <polygon points="8 96 128 32 248 96 128 160 8 96" /><path d="M56,121.6V184c0,8,32,32,72,32s72-24,72-32V121.6" />
+    {:else if name === "briefcase"}
+        <rect x="32" y="72" width="192" height="144" rx="8" /><path d="M168,72V56a16,16,0,0,0-16-16H104A16,16,0,0,0,88,56V72" />
+    {:else if name === "book"}
+        <path d="M48,32H160a40,40,0,0,1,40,40V224a32,32,0,0,0-32-32H48Z" /><path d="M208,32H96" /><line x1="80" y1="80" x2="160" y2="80" /><line x1="80" y1="112" x2="160" y2="112" />
     {/if}
 </svg>

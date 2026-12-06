@@ -164,7 +164,7 @@ test('live UI shows supplied rankings, ties, pending totals and resolution notes
 	rows[0].rank = 2; rows[0].ties = 1; rows[0].rankingPoints = null; rows[0].provisional = true; rows[0].unresolved = 'COIN_FLIP_NEEDED';
 	rows[1].decidedBy = 'TIEBREAKER_MATCH'; standings.divisions[0].pools[0].pool = 'Pool A';
 	const html = Standings.render({ standings }).html;
-	for (const text of ['Pool A', 'Pending', 'Provisional.', 'Coin flip needed.', 'Tiebreaker match.', 'Points against', '>T<']) assert.ok(html.includes(text), text);
+	for (const text of ['Pool A', 'Pending', '>Provisional<', 'Coin flip needed.', 'Tiebreaker match.', 'Points against', '>T<']) assert.ok(html.includes(text), text);
 	assert.ok(html.indexOf('Atlas') < html.indexOf('Birch'));
 });
 

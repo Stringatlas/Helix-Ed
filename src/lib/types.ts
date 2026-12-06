@@ -40,6 +40,12 @@ export interface EventData {
         date?: string;
     };
     contact?: string;
+    prizeTotal?: string;
+    guestSpeakers?: {
+        status?: string;
+        intro?: string;
+        topics?: { _key?: string; icon?: "flask" | "college" | "briefcase"; title?: string; blurb?: string }[];
+    };
     results?: {
         eliminationBracket?: string;
         /**
