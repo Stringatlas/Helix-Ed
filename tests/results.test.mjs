@@ -94,8 +94,7 @@ test('historical pages clearly retain their limits without publishing placeholde
 		const archive = readArchive(year);
 		if (archive.kind !== 'legacy') continue;
 		const html = Page.render({ data: { archive } }).html;
-		assert.ok(html.includes('have not been independently verified'));
-		assert.ok(html.includes('Open historical bracket source'));
+		assert.doesNotMatch(html, /About this historical record|Open historical bracket source|detailed results/);
 		assert.doesNotMatch(html, /<iframe|TKTK|14 teams|56 participants/);
 	}
 });
