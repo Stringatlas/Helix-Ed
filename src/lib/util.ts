@@ -39,3 +39,7 @@ export function throttle<T extends (...args: any[]) => any>(
         }
     };
 }
+/** Link attributes that open forms and documents hosted elsewhere (Zeffy, Google Docs/Forms) in a new tab. On-site links get none. */
+export function newTabAttrs(href: string | undefined | null): { target?: string; rel?: string } {
+    return /^https?:\/\//i.test(href ?? "") ? { target: "_blank", rel: "noopener noreferrer" } : {};
+}

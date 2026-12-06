@@ -2,6 +2,7 @@
     import { currentEvent } from "$lib/stores/stores";
     import { reveal } from "$lib/actions/reveal";
     import { registrationOpen, registerHref } from "$lib/registration";
+    import { newTabAttrs } from "$lib/util";
 
     $: event = $currentEvent;
     $: reg = event?.registration;
@@ -25,7 +26,7 @@
         {#if isOpen}
             <h2>Registration closes {deadline}</h2>
             <p>{facts}</p>
-            <a class="cta" href={$registerHref}>Register your team <span class="arrow">→</span></a>
+            <a class="cta" href={$registerHref} {...newTabAttrs($registerHref)}>Register your team <span class="arrow">→</span></a>
         {:else}
             <h2>Registration for {event?.name ?? "BioBrawl"} is closed</h2>
             <p>{facts}</p>

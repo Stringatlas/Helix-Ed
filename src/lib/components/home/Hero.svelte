@@ -1,6 +1,7 @@
 <script lang="ts">
     import { currentEvent } from "$lib/stores/stores";
     import { registrationOpen, registerHref } from "$lib/registration";
+    import { newTabAttrs } from "$lib/util";
 
     $: closed = !$registrationOpen;
     $: eventName = $currentEvent?.name ?? "BioBrawl";
@@ -20,7 +21,7 @@
             {#if closed}
                 <a href="/" class="cta secondary">Registration info <span class="arrow">→</span></a>
             {:else}
-                <a href={$registerHref} class="cta pulse">Register now! <span class="arrow">→</span></a>
+                <a href={$registerHref} {...newTabAttrs($registerHref)} class="cta pulse">Register now! <span class="arrow">→</span></a>
             {/if}
             {#if closed}
                 <p class="line">Registration for {eventName} is closed</p>

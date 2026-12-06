@@ -7,6 +7,7 @@
     import { page } from "$app/stores";
     import { afterNavigate } from "$app/navigation";
     import { registrationOpen, registerHref as openHref } from "$lib/registration";
+    import { newTabAttrs } from "$lib/util";
 
     // id of the dropdown currently open ("about" | "results"), or null.
     let openId: string | null = null;
@@ -190,7 +191,7 @@
 
             <a href="https://helix-ed.org" role="menuitem">HelixEd</a>
 
-            <a class="nav-cta" href={registerHref} role="menuitem">
+            <a class="nav-cta" href={registerHref} {...newTabAttrs(registerHref)} role="menuitem">
                 {#if registerOpen}
                     Register for BioBrawl {$currentEvent?.year ?? ""} <span class="arrow" aria-hidden="true">→</span>
                 {:else}

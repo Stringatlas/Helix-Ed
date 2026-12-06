@@ -3,7 +3,6 @@
     import LabTechniques from "$lib/components/icons/LabTechniques.svelte";
     import BuzzerRound from "$lib/components/icons/BuzzerRound.svelte";
     import RefundedDeposit from "$lib/components/icons/RefundedDeposit.svelte";
-    import GuestSpeaker from "$lib/components/icons/GuestSpeaker.svelte";
 
     const items = [
         {
@@ -11,28 +10,18 @@
             delay: -0.4,
             title: "Reading papers & lab techniques",
             text: "Interpreting the figures and data in scientific papers, and the laboratory techniques behind them.",
-            planned: false,
         },
         {
             icon: BuzzerRound,
             delay: -1.3,
             title: "How to play buzzer",
             text: "Rules, timing and strategy for the buzzer round.",
-            planned: false,
         },
         {
             icon: RefundedDeposit,
             delay: -2.2,
             title: "The business & investing side",
             text: "How investors evaluate biotech companies, from the underlying science to the financials and leadership.",
-            planned: false,
-        },
-        {
-            icon: GuestSpeaker,
-            delay: -3.1,
-            title: "FDA guest speaker",
-            text: "Planned: an overview of how new therapies are reviewed and approved.",
-            planned: true,
         },
     ];
 
@@ -46,7 +35,7 @@
     <ul class="grid">
         {#each items as item, i}
             <li use:reveal={{ delay: i * 90 }}>
-                <div class="tile" class:planned={item.planned}>
+                <div class="tile">
                     <svelte:component this={item.icon} size={38} delay={item.delay} />
                 </div>
                 <h3>{item.title}</h3>
@@ -85,13 +74,13 @@
         margin: 0;
         padding: 0;
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 48px;
         max-width: var(--content-max);
         margin-inline: auto;
 
         @media (max-width: 1100px) {
-            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
         }
 
         @media (max-width: $mobile-width) {
@@ -111,11 +100,6 @@
         background: rgba(0, 224, 0, 0.1);
         border: 1px solid rgba(0, 224, 0, 0.35);
         color: $dk-accent;
-
-        &.planned {
-            background: rgba(0, 224, 0, 0.05);
-            border: 1px dashed rgba(0, 224, 0, 0.5);
-        }
     }
 
     h3 {
