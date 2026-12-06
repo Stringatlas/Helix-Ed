@@ -7,9 +7,8 @@
     import Icon from "$lib/components/faq/Icon.svelte";
     import { registrationOpen, parseDeadline } from "$lib/registration";
 
-    // Needs Sanity field: not in the CMS yet (proposed: event.guestSpeakers {
-    // status: "TBA" | "announced", intro: string, topics[]: { icon, title, blurb } }).
-    const GUEST_SPEAKERS = {
+    // Fallback used when the event has no guestSpeakers field.
+    const FALLBACK_GUEST_SPEAKERS = {
         status: "TBA",
         intro: "Speakers will be announced soon. Talks will cover:",
         topics: [
@@ -19,11 +18,23 @@
         ] as { icon: "flask" | "college" | "briefcase"; title: string; blurb: string }[],
     };
 
-    // Needs Sanity field: the prize headline (proposed: event.prizeTotal, string, "Over $2,500").
-    const PRIZE_TOTAL = "Over $2,500";
+    const FALLBACK_PRIZE_TOTAL = "Over $2,500";
 
     $: ev = $currentEvent;
     $: reg = ev?.registration;
+    $: gs = ev?.guestSpeakers;
+    $: guests = {
+        status: gs?.status ?? FALLBACK_GUEST_SPEAKERS.status,
+        intro: gs?.intro ?? FALLBACK_GUEST_SPEAKERS.intro,
+        topics: (gs?.topics?.length
+            ? gs.topics.map((t) => ({
+                  icon: (t.icon ?? "flask") as "flask" | "college" | "briefcase",
+                  title: t.title ?? "",
+                  blurb: t.blurb ?? "",
+              }))
+            : FALLBACK_GUEST_SPEAKERS.topics),
+    };
+    $: prizeTotal = ev?.prizeTotal || FALLBACK_PRIZE_TOTAL;
     $: eventName = ev?.name ?? "BioBrawl 2027";
     $: deadline = parseDeadline(reg?.closesAt) !== null ? reg?.closesAt : undefined;
     $: open = $registrationOpen;
@@ -79,7 +90,7 @@
         ev?.teamSize ? { icon: "team", label: "Team size", value: `${ev.teamSize.replace("-", "–")} students` } : null,
         ev?.grades ? { icon: "grad", label: "Grades", value: ev.grades.replace("-", "–") } : null,
         ev?.location ? { icon: "video", label: "Location", value: ev.location } : null,
-        { icon: "trophy", label: "Prizes", value: PRIZE_TOTAL },
+        { icon: "trophy", label: "Prizes", value: prizeTotal },
     ].filter((d): d is Detail => d !== null);
 </script>
 
@@ -142,11 +153,11 @@
                         <div class="sp-head">
                             <div class="tile"><Icon name="mic" /></div>
                             <h2>Guest speakers</h2>
-                            <span class="badge">{GUEST_SPEAKERS.status}</span>
+                            <span class="badge">{guests.status}</span>
                         </div>
-                        <p class="sp-intro">{GUEST_SPEAKERS.intro}</p>
+                        <p class="sp-intro">{guests.intro}</p>
                         <ul class="topics" aria-label="Speaker topics">
-                            {#each GUEST_SPEAKERS.topics as t}
+                            {#each guests.topics as t}
                                 <li>
                                     <div class="tile sm"><Icon name={t.icon} size={18} /></div>
                                     <div>

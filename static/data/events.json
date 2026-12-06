@@ -65,6 +65,28 @@
         "note": "one 30-minute slot per team; details shared after Jan. 9"
       }
     ],
+    "prizeTotal": "Over $2,500",
+    "guestSpeakers": {
+      "status": "TBA",
+      "intro": "Speakers will be announced soon. Talks will cover:",
+      "topics": [
+        {
+          "icon": "flask",
+          "title": "Research",
+          "blurb": "What doing real science looks like"
+        },
+        {
+          "icon": "college",
+          "title": "College",
+          "blurb": "Studying biology after high school"
+        },
+        {
+          "icon": "briefcase",
+          "title": "Business & industry",
+          "blurb": "Careers in biotech, health and beyond"
+        }
+      ]
+    },
     "contact": "helixed.org@gmail.com",
     "eventID": "2027"
   },
