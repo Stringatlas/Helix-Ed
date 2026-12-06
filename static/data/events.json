@@ -26,20 +26,20 @@
       "interestForm": "https://docs.google.com/forms/d/e/1FAIpQLSdEaGXmKYxokd3oxaFAGM8a8oY07-LtmgB7NYuSl2vaQh_wgA/viewform"
     },
     "mock": {
-      "date": "Jan. 2, 2027, time TBA"
+      "date": "TBD"
     },
     "rulesWorkshop": {
-      "date": "Jan. 2, 2027, time TBA"
+      "date": "TBD"
     },
     "schedule": [
       {
         "label": "Rules Workshop and Mock Competition",
-        "when": "Jan. 2, 2027, time TBA",
+        "when": "TBD",
         "note": "optional"
       },
       {
         "label": "Basic Science Research Crash Course",
-        "when": "Jan. 3, 2027, time TBA",
+        "when": "TBD",
         "note": "optional"
       },
       {
