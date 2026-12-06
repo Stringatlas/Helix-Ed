@@ -70,9 +70,7 @@
 
             {#if divisions.length}
                 {@const division = divisions[activeDivision]}
-                {#if divisions.length === 1}
-                    <p class="division-title">{division.name}</p>
-                {/if}
+                <p class="division-title">{division.name}</p>
                 <div
                     id={`division-panel-${activeDivision}`}
                     class="division-panel"
@@ -107,11 +105,15 @@
                             {/each}
                         </div>
                     {/if}
-                    <a class="detail-link" href="#details">See detailed results ↗</a>
+                    {#if snapshot}
+                        <a class="detail-link" href="#details">See detailed results ↗</a>
+                    {/if}
                 </div>
             {:else}
                 <p class="empty">Placements were not recorded.</p>
-                <div class="controls"><a class="detail-link" href="#details">See detailed results ↗</a></div>
+                {#if snapshot}
+                    <div class="controls"><a class="detail-link" href="#details">See detailed results ↗</a></div>
+                {/if}
             {/if}
         </div>
     </section>
@@ -128,54 +130,44 @@
         </div>
     </section>
 
+    {#if snapshot}
     <section class="extras" id="details" aria-label="Detailed results">
         <div class="wrap stack">
-            <h2 class="details-title">{eventData.name} · detailed results</h2>
-            <p class="details-meta">{eventData.date} · {eventData.location ?? 'Online on Zoom'}</p>
-            {#if snapshot?.results.description}
+            {#if snapshot.results.description}
                 <p class="event-description">{snapshot.results.description}</p>
             {/if}
-            {#if snapshot}
-                <section aria-label="Participation" class="card participation">
-                    <h2>Participation</h2>
-                    <p>{snapshot.participation.teamsPlayed} teams played · {snapshot.participation.studentsPlayed} students played · {snapshot.participation.schools.length} schools · {snapshot.participation.statesRepresented} states</p>
-                    <p>{snapshot.participation.teamsRegistered} teams registered · {snapshot.participation.studentsRostered} students rostered</p>
-                    <p>Schools: {snapshot.participation.schools.join(', ')}</p>
-                    <p>States: {snapshot.participation.states.join(', ')}</p>
-                    {#each snapshot.participation.divisionBreakdown as group}
-                        <p>{group.division}: {group.teams} teams · {group.students} students</p>
-                    {/each}
-                </section>
-                {#each snapshot.results.bracketData as division (division.division)}
-                    <Bracket {division} />
+            <section aria-label="Participation" class="card participation">
+                <h2>Participation</h2>
+                <p>{snapshot.participation.teamsPlayed} teams played · {snapshot.participation.studentsPlayed} students played · {snapshot.participation.schools.length} schools · {snapshot.participation.statesRepresented} states</p>
+                <p>{snapshot.participation.teamsRegistered} teams registered · {snapshot.participation.studentsRostered} students rostered</p>
+                <p>Schools: {snapshot.participation.schools.join(', ')}</p>
+                <p>States: {snapshot.participation.states.join(', ')}</p>
+                {#each snapshot.participation.divisionBreakdown as group}
+                    <p>{group.division}: {group.teams} teams · {group.students} students</p>
                 {/each}
-                {#if snapshot.individualAwards?.length}
-                    <section aria-label="Individual awards" class="card">
-                        <h2>Individual awards</h2>
-                        <ul>{#each snapshot.individualAwards as award}
-                            <li>{award.recipient} · {award.team} · {award.division} · {award.scope}{award.category ? ` · ${award.category}` : ''}{award.coAward ? ' · Shared award' : ''}</li>
-                        {/each}</ul>
-                    </section>
-                {/if}
-                <section class="card provenance" aria-label="Results provenance">
-                    <h2>About this record</h2>
-                    <p>Computed {snapshot.provenance.computedAt} by {snapshot.provenance.computedBy}. Verified matches only.</p>
-                    <p class="source-reference">Source: {snapshot.provenance.sourceEventLog}</p>
-                    {#if snapshot.provenance.notes}<p>{snapshot.provenance.notes}</p>{/if}
-                    {#if snapshot.provenance.unverifiedYear}<p>Historical participation figures have not been independently verified.</p>{/if}
-                    <a class="ghost" href={`/data/results/${snapshot.eventID}.json`}>Download results JSON</a>
-                </section>
-            {:else if legacy}
-                <section class="card provenance" aria-label="Historical record limitations">
-                    <h2>About this historical record</h2>
-                    <p>These placements were preserved from the previous site. Participation totals and match-by-match results have not been independently verified.</p>
-                    <p>The original bracket is available as an external historical source; it is not part of this archived page.</p>
-                    <a class="ghost" href={legacy.bracketUrl} target="_blank" rel="noopener noreferrer">Open historical bracket source <span aria-hidden="true">↗</span></a>
-                    <details><summary>Source details</summary><p>{legacy.provenance.source}</p><p>Revision: {legacy.provenance.revision}</p></details>
+            </section>
+            {#each snapshot.results.bracketData as division (division.division)}
+                <Bracket {division} />
+            {/each}
+            {#if snapshot.individualAwards?.length}
+                <section aria-label="Individual awards" class="card">
+                    <h2>Individual awards</h2>
+                    <ul>{#each snapshot.individualAwards as award}
+                        <li>{award.recipient} · {award.team} · {award.division} · {award.scope}{award.category ? ` · ${award.category}` : ''}{award.coAward ? ' · Shared award' : ''}</li>
+                    {/each}</ul>
                 </section>
             {/if}
+            <section class="card provenance" aria-label="Results provenance">
+                <h2>About this record</h2>
+                <p>Computed {snapshot.provenance.computedAt} by {snapshot.provenance.computedBy}. Verified matches only.</p>
+                <p class="source-reference">Source: {snapshot.provenance.sourceEventLog}</p>
+                {#if snapshot.provenance.notes}<p>{snapshot.provenance.notes}</p>{/if}
+                {#if snapshot.provenance.unverifiedYear}<p>Historical participation figures have not been independently verified.</p>{/if}
+                <a class="ghost" href={`/data/results/${snapshot.eventID}.json`}>Download results JSON</a>
+            </section>
         </div>
     </section>
+    {/if}
 </div>
 
 <style lang="scss">
@@ -395,14 +387,6 @@
         }
     }
 
-    .details-title {
-        margin: 0;
-        font-size: 28px;
-        font-weight: 700;
-        color: $dk-text;
-    }
-
-    .details-meta,
     .event-description {
         margin: 0;
         font-size: 16px;
@@ -517,23 +501,6 @@
         &:focus-visible {
             outline: 3px solid $dk-text;
             outline-offset: 2px;
-        }
-    }
-
-    details {
-        margin-top: 18px;
-        font-size: 14px;
-        color: #7fb08b;
-
-        summary {
-            min-height: 32px;
-            cursor: pointer;
-        }
-
-        p {
-            margin: 8px 0 0;
-            font-size: 14px;
-            color: #7fb08b;
         }
     }
 </style>
