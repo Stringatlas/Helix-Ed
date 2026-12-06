@@ -72,8 +72,8 @@
 
     .intro {
         margin: 0 0 44px;
-        font-size: 18px;
-        line-height: 1.65;
+        font-size: 19px;
+        line-height: 1.55;
         color: $dk-muted;
         max-width: 720px;
 
