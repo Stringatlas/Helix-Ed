@@ -3,6 +3,7 @@
     import Seo from "$lib/components/Seo.svelte";
     import CompactCountdown from "$lib/components/register/CompactCountdown.svelte";
     import ResourceCard from "$lib/components/register/ResourceCard.svelte";
+    import { newTabAttrs } from "$lib/util";
     import ContactBox from "$lib/components/register/ContactBox.svelte";
     import Icon from "$lib/components/faq/Icon.svelte";
     import { registrationOpen, parseDeadline } from "$lib/registration";
@@ -112,7 +113,7 @@
 
                 {#if link && open}
                     <div class="cta-row">
-                        <a class="cta pulse" href={link} aria-label="Register your team for {eventName}">
+                        <a class="cta pulse" href={link} {...newTabAttrs(link)} aria-label="Register your team for {eventName}">
                             <Icon name="adduser" size={26} stroke={18} />
                             Register your team <span class="arrow">→</span>
                         </a>

@@ -1,5 +1,6 @@
 <script lang="ts">
     import Icon from "$lib/components/faq/Icon.svelte";
+    import { newTabAttrs } from "$lib/util";
 
     export let icon: "doc" | "book" | "adduser" | "help";
     export let title: string;
@@ -14,7 +15,7 @@
     <div class="tile"><Icon name={icon} size={26} /></div>
     <h3>{title}</h3>
     <p>{text}</p>
-    <a class="cta" {href}>{cta} <span class="arrow">→</span></a>
+    <a class="cta" {href} {...newTabAttrs(href)}>{cta} <span class="arrow">→</span></a>
 </div>
 
 <style lang="scss">

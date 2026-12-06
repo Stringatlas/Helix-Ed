@@ -45,13 +45,13 @@
             <ul>
                 {#each items as item}
                     <li>
-                        <span>{#each parts(item) as p}{#if p.href}<a href={p.href}>{p.text}</a>{:else}{p.text}{/if}{/each}</span>
+                        <span>{#each parts(item) as p}{#if p.href}<a href={p.href} target="_blank" rel="noopener noreferrer">{p.text}</a>{:else}{p.text}{/if}{/each}</span>
                     </li>
                 {/each}
             </ul>
         {:else}
             {#each lines as line}
-                <p>{#each parts(line) as p}{#if p.href}<a href={p.href}>{p.text}</a>{:else}{p.text}{/if}{/each}</p>
+                <p>{#each parts(line) as p}{#if p.href}<a href={p.href} target="_blank" rel="noopener noreferrer">{p.text}</a>{:else}{p.text}{/if}{/each}</p>
             {/each}
         {/if}
     </div>

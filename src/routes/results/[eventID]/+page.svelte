@@ -163,7 +163,7 @@
                 <p class="source-reference">Source: {snapshot.provenance.sourceEventLog}</p>
                 {#if snapshot.provenance.notes}<p>{snapshot.provenance.notes}</p>{/if}
                 {#if snapshot.provenance.unverifiedYear}<p>Historical participation figures have not been independently verified.</p>{/if}
-                <a class="ghost" href={`/data/results/${snapshot.eventID}.json`}>Download results JSON</a>
+                <a class="ghost" href={`/data/results/${snapshot.eventID}.json`} target="_blank" rel="noopener noreferrer">Download results JSON</a>
             </section>
         </div>
     </section>
