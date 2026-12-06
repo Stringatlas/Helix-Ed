@@ -14,7 +14,7 @@ export const handle: Handle = async ({ event, resolve }) => {
         event.url.pathname.match(/\.(jpg|jpeg|png|webp|svg|gif|ico|pdf|ttf|woff|woff2)$/)) {
         // Cache static assets for 1 year
         response.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
-    } else if (event.url.pathname === '/' || event.url.pathname.startsWith('/faq') || event.url.pathname.startsWith('/register')) {
+    } else if (event.url.pathname === '/' || event.url.pathname.startsWith('/faq') || event.url.pathname === '/about') {
         // Cache pages for 5 minutes with revalidation
         response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=300, stale-while-revalidate=600');
     }

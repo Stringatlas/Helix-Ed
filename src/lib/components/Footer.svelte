@@ -22,7 +22,8 @@
         <nav class="columns" aria-label="Footer">
             <div class="col">
                 <h2>BioBrawl</h2>
-                <a href="/register">Register</a>
+                <a href="/">Home</a>
+                <a href="/about">What is BioBrawl</a>
                 {#if $currentEvent?.rules}
                     <a href={$currentEvent.rules} rel="noopener noreferrer" target="_blank">Information document</a>
                 {/if}

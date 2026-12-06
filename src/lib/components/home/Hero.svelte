@@ -18,7 +18,7 @@
                 <span class="nb">in the <span class="hl">real world</span></span>
             </h1>
             {#if closed}
-                <a href="/register" class="cta secondary">Registration info <span class="arrow">→</span></a>
+                <a href="/" class="cta secondary">Registration info <span class="arrow">→</span></a>
             {:else}
                 <a href={$registerHref} class="cta pulse">Register now! <span class="arrow">→</span></a>
             {/if}
