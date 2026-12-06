@@ -5,9 +5,11 @@
     export let events: (EventData & { hasResults: boolean })[] = [];
     import { onMount, onDestroy } from "svelte";
     import { page } from "$app/stores";
+    import { afterNavigate } from "$app/navigation";
     import { registrationOpen, registerHref as openHref } from "$lib/registration";
 
-    let isDropdownOpen = false;
+    // id of the dropdown currently open ("about" | "results"), or null.
+    let openId: string | null = null;
     let isMobile = false;
     let mobileMenuOpen = false;
     let mediaQuery: MediaQueryList | null = null;
@@ -18,12 +20,15 @@
     $: registerOpen = $registrationOpen;
     $: registerHref = registerOpen ? $openHref : "/";
     $: path = $page.url.pathname;
+    $: latestEvent = events.find((e) => e.hasResults);
+    $: aboutActive = path === "/about" || path === "/faq";
+    $: resultsActive = path === "/live" || path.startsWith("/results/");
 
     function onScroll() {
         const y = window.scrollY || 0;
         const hide = y > 120 && y > lastY + 4;
         const show = y < lastY - 4 || y <= 120;
-        if (hide && !navHidden && !mobileMenuOpen && !isDropdownOpen) navHidden = true;
+        if (hide && !navHidden && !mobileMenuOpen && !openId) navHidden = true;
         else if (show && navHidden) navHidden = false;
         if (Math.abs(y - lastY) > 4) lastY = y;
     }
@@ -38,9 +43,9 @@
             // Update mobile detection on resize
             mediaQueryHandler = (e: MediaQueryListEvent) => {
                 isMobile = e.matches;
-                if (!isMobile && isDropdownOpen) {
+                if (!isMobile && openId) {
                     // Close dropdown when switching to desktop
-                    isDropdownOpen = false;
+                    openId = null;
                 }
             };
             mediaQuery.addEventListener('change', mediaQueryHandler);
@@ -57,28 +62,54 @@
         }
     });
 
-    function toggleDropdown() {
-        isDropdownOpen = !isDropdownOpen;
+    function toggleDropdown(id: string) {
+        openId = openId === id ? null : id;
     }
 
-    function openDropdown() {
+    function openDropdown(id: string) {
         // Only auto-open on hover for desktop
         if (!isMobile) {
-            isDropdownOpen = true;
+            openId = id;
         }
     }
 
-    function closeDropdown() {
+    function closeDropdown(id: string) {
         // Only auto-close on mouse leave for desktop
-        if (!isMobile) {
-            isDropdownOpen = false;
+        if (!isMobile && openId === id) {
+            openId = null;
         }
     }
+
+    function onFocusOut(e: FocusEvent, id: string) {
+        const next = e.relatedTarget as Node | null;
+        if (openId === id && next && !(e.currentTarget as HTMLElement).contains(next)) {
+            openId = null;
+        }
+    }
+
+    function onWindowKeydown(e: KeyboardEvent) {
+        if (e.key === "Escape" && openId) {
+            const trigger = document.getElementById(openId + "-trigger");
+            openId = null;
+            trigger?.focus();
+        }
+    }
+
+    function onWindowClick(e: MouseEvent) {
+        if (openId && !(e.target as Element | null)?.closest(".dropdown")) openId = null;
+    }
+
+    afterNavigate(() => {
+        openId = null;
+        mobileMenuOpen = false;
+    });
 
     function toggleMobileMenu() {
         mobileMenuOpen = !mobileMenuOpen;
     }
 </script>
+
+<svelte:window on:keydown={onWindowKeydown} on:click={onWindowClick} />
 
 <nav aria-label="Main navigation" class:hidden={navHidden} on:focusin={() => (navHidden = false)}>
     <div class="nav-container">
@@ -89,38 +120,71 @@
 
         <div id="nav-links" class={"nav-links" + (mobileMenuOpen ? " active" : "")} role="menubar">
             <a href="/" role="menuitem" aria-current={path === "/" ? "page" : undefined}>Home</a>
-            <a href="/about" role="menuitem" aria-current={path === "/about" ? "page" : undefined}>What is BioBrawl</a>
-            <a href="/faq" role="menuitem" aria-current={path === "/faq" ? "page" : undefined}>FAQs</a>
-            <a href="/live" role="menuitem" aria-current={path === "/live" ? "page" : undefined}>Live results</a>
-
-            <div class="dropdown" role="group" on:mouseleave={closeDropdown}>
+            <div class="dropdown" role="group" on:mouseleave={() => closeDropdown("about")} on:focusout={(e) => onFocusOut(e, "about")}>
                 <button
-                    id="past-competitions"
-                    on:mouseenter={openDropdown}
-                    on:click={toggleDropdown}
-                    aria-expanded={isDropdownOpen}
+                    id="about-trigger"
+                    on:mouseenter={() => openDropdown("about")}
+                    on:click={() => toggleDropdown("about")}
+                    aria-expanded={openId === "about"}
                     aria-haspopup="true"
-                    aria-controls="dropdown-menu"
+                    aria-controls="about-menu"
                     class="dropdown-trigger"
+                    class:active={aboutActive}
                     role="menuitem"
                 >
-                    Past competitions
-                    <svg class="dropdown-icon" class:open={isDropdownOpen} width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    About us
+                    <svg class="dropdown-icon" class:open={openId === "about"} width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                         <path d="M4 6l4 4 4-4H4z"/>
                     </svg>
                 </button>
                 <ul
-                    id="dropdown-menu"
+                    id="about-menu"
                     class="dropdown-menu"
-                    class:active={isDropdownOpen}
+                    class:active={openId === "about"}
                     role="menu"
-                    aria-labelledby="past-competitions"
+                    aria-labelledby="about-trigger"
                 >
-                    {#each events.filter(e => e.hasResults) as event}
-                        <li role="none">
-                            <a href={`/results/${event.eventID}`} role="menuitem" aria-current={path === `/results/${event.eventID}` ? "page" : undefined}>BioBrawl {event.year}</a>
-                        </li>
-                    {/each}
+                    <li role="none">
+                        <a href="/about" role="menuitem" aria-current={path === "/about" ? "page" : undefined}>What is BioBrawl</a>
+                    </li>
+                    <li role="none">
+                        <a href="/faq" role="menuitem" aria-current={path === "/faq" ? "page" : undefined}>FAQ</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="dropdown" role="group" on:mouseleave={() => closeDropdown("results")} on:focusout={(e) => onFocusOut(e, "results")}>
+                <button
+                    id="results-trigger"
+                    on:mouseenter={() => openDropdown("results")}
+                    on:click={() => toggleDropdown("results")}
+                    aria-expanded={openId === "results"}
+                    aria-haspopup="true"
+                    aria-controls="results-menu"
+                    class="dropdown-trigger"
+                    class:active={resultsActive}
+                    role="menuitem"
+                >
+                    Results
+                    <svg class="dropdown-icon" class:open={openId === "results"} width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path d="M4 6l4 4 4-4H4z"/>
+                    </svg>
+                </button>
+                <ul
+                    id="results-menu"
+                    class="dropdown-menu"
+                    class:active={openId === "results"}
+                    role="menu"
+                    aria-labelledby="results-trigger"
+                >
+                    <li role="none">
+                        <a href="/live" role="menuitem" aria-current={path === "/live" ? "page" : undefined}>Live results</a>
+                    </li>
+                    {#if latestEvent}
+                    <li role="none">
+                        <a href={`/results/${latestEvent.eventID}`} role="menuitem" aria-current={path.startsWith("/results/") ? "page" : undefined}>Past competitions</a>
+                    </li>
+                    {/if}
                 </ul>
             </div>
 
@@ -239,6 +303,7 @@
         transition: color 0.2s ease, border-color 0.2s ease;
 
         &:hover,
+        &.active,
         &[aria-expanded="true"] {
             color: $dk-accent;
             border-bottom-color: $dk-accent;
