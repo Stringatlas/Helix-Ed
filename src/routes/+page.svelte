@@ -103,8 +103,7 @@
 />
 
 <div class="page">
-    <!-- The hero holds still while the details slide over it, then the details
-         hold still while "Before you compete" slides over them. -->
+    <!-- The hero holds still while the registration details slide over it. -->
     <StickyStack>
     <section class="hero" slot="under">
         <div class="art" aria-hidden="true">
@@ -134,8 +133,7 @@
 
     <svelte:fragment slot="over">
     {#if ev}
-        <StickyStack>
-        <section class="cards" slot="under">
+        <section class="cards">
             <div class="two">
                 <div class="stack">
                     <div class="panel details">
@@ -202,7 +200,7 @@
             </div>
         </section>
 
-        <section class="before" slot="over">
+        <section class="before">
             <div class="before-inner">
                 <h2>Before you compete</h2>
                 <div class="bx-grid">
@@ -225,7 +223,6 @@
                 </div>
             </div>
         </section>
-        </StickyStack>
     {/if}
     </svelte:fragment>
     </StickyStack>
