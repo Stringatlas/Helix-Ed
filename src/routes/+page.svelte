@@ -1,10 +1,10 @@
 <script lang="ts">
     import { currentEvent } from "$lib/stores/stores";
     import Seo from "$lib/components/Seo.svelte";
+    import StickyStack from "$lib/components/StickyStack.svelte";
     import CompactCountdown from "$lib/components/register/CompactCountdown.svelte";
     import ResourceCard from "$lib/components/register/ResourceCard.svelte";
     import { newTabAttrs } from "$lib/util";
-    import ContactBox from "$lib/components/register/ContactBox.svelte";
     import Icon from "$lib/components/faq/Icon.svelte";
     import { registrationOpen, parseDeadline } from "$lib/registration";
 
@@ -40,7 +40,6 @@
     $: deadline = parseDeadline(reg?.closesAt) !== null ? reg?.closesAt : undefined;
     $: open = $registrationOpen;
     $: link = reg?.link || reg?.alternativeLink;
-    $: contact = ev?.contact ?? "helixed.org@gmail.com";
     $: fee = ev?.registrationFee ?? 10;
 
     // "Jan. 9, 2027 at 11:59 PM PT" -> "Jan 9, 11:59 PM PT"
@@ -102,7 +101,9 @@
 />
 
 <div class="page">
-    <section class="hero">
+    <!-- The hero holds still while the registration details slide over it. -->
+    <StickyStack>
+    <section class="hero" slot="under">
         <div class="art" aria-hidden="true">
             <div class="glow"></div>
             <img class="stag" src="/images/biobrawl-stag.webp" alt="" width="480" height="488" />
@@ -128,6 +129,7 @@
         </div>
     </section>
 
+    <svelte:fragment slot="over">
     {#if ev}
         <section class="cards">
             <div class="two">
@@ -215,11 +217,12 @@
                             />
                         </div>
                     {/if}
-                    <div class="bx-form"><ContactBox {contact} rows={6} /></div>
                 </div>
             </div>
         </section>
     {/if}
+    </svelte:fragment>
+    </StickyStack>
 </div>
 
 <style lang="scss">
@@ -676,29 +679,13 @@
             min-width: 0;
         }
 
-        .bx-form {
-            grid-column: 3;
-            grid-row: 1 / span 2;
-        }
-
-        .bx-team {
-            grid-column: 1 / span 2;
-        }
-
-        .bx-team > :global(.card),
-        .bx-form > :global(.box) {
+        .bx-team > :global(.card) {
             height: 100%;
             box-sizing: border-box;
         }
 
         @media (max-width: 900px) {
             grid-template-columns: minmax(0, 1fr);
-
-            .bx-form,
-            .bx-team {
-                grid-column: auto;
-                grid-row: auto;
-            }
         }
     }
 </style>
