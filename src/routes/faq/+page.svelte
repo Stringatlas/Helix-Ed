@@ -2,7 +2,6 @@
     import FaqCard from "$lib/components/FaqCard.svelte";
     import Icon from "$lib/components/faq/Icon.svelte";
     import ResourceCard from "$lib/components/register/ResourceCard.svelte";
-    import ContactBox from "$lib/components/register/ContactBox.svelte";
     import type { PageData } from "./$types";
     import Seo from "$lib/components/Seo.svelte";
     import { currentEvent } from "$lib/stores/stores";
@@ -116,7 +115,6 @@
                 {#if interest}
                     <ResourceCard icon="adduser" title="No team yet?" text="We'll match you with teammates." href={interest} cta="Interest form" />
                 {/if}
-                <ContactBox {contact} rows={3} />
             </aside>
         </div>
     </section>
