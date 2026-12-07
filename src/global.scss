@@ -53,7 +53,9 @@ body {
     font-size: $font-size-base;
     line-height: $line-height-normal;
     color: $text-color;
-    background-color: $background-color;
+    // Dark like the hero, so the translucent sticky nav reads as the hero colour
+    // (over white it looked grey) and overscroll doesn't flash white.
+    background-color: $dk-forest-deep;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }

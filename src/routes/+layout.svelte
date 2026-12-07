@@ -2,12 +2,13 @@
     import Footer from "$lib/components/Footer.svelte";
     import BioBrawlNavbar from "$lib/components/Navbar.svelte";
     import "../global.scss";
+    import "$lib/pipette-cursor.css";
     import type { LayoutData } from "./$types";
     export let data: LayoutData;
     
 </script>
 
-<div class="app-layout">
+<div class="app-layout pipette">
     <BioBrawlNavbar events={data.events} />
     
     <main class="main-content">
