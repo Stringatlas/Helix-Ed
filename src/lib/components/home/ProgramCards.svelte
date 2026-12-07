@@ -22,7 +22,7 @@
                 <p class="text">
                     <strong>Math, physics, chemistry, biology &amp; economics.</strong> A strong start before the school year.
                 </p>
-                <a class="link" href="/#courses">Explore summer courses →</a>
+                <a class="link" href="/#courses">Explore summer courses <span class="arrow" aria-hidden="true">→</span></a>
             </div>
             <div class="card dark" use:reveal={{ delay: 80 }}>
                 <div class="head">
@@ -35,7 +35,7 @@
                 <p class="text">
                     Our annual online biology competition for grades 6–12.{#if registrationOpen}{" "}Registration for BioBrawl {BIOBRAWL_PROMO.year} is open now.{/if}
                 </p>
-                <a class="link" href={BIOBRAWL_PROMO.url}>Learn about BioBrawl →</a>
+                <a class="link" href={BIOBRAWL_PROMO.url}>Learn about BioBrawl <span class="arrow" aria-hidden="true">→</span></a>
             </div>
         </div>
     </div>
@@ -67,7 +67,7 @@
     }
 
     .card {
-        @include lift;
+        @include lift(".tile :global(svg)", ".arrow");
         border-radius: $radius-panel;
         padding: 40px;
         display: flex;

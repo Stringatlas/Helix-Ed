@@ -65,7 +65,7 @@
         display: flex;
         flex-wrap: wrap;
         @include card(28px);
-        @include lift;
+        @include lift(".badge");
     }
     .tile {
         flex: 0 0 260px;
