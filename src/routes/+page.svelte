@@ -7,7 +7,6 @@
     import WhyHelixEd from "$lib/components/home/WhyHelixEd.svelte";
     import InterestSignup from "$lib/components/home/InterestSignup.svelte";
     import Seo from "$lib/components/Seo.svelte";
-    import StickyStack from "$lib/components/StickyStack.svelte";
     import { page } from "$app/stores";
 </script>
 
@@ -17,15 +16,9 @@
 />
 
 <div class="home">
-    <!-- The hero holds still while the BioBrawl promo slides over it, then the
-         promo holds still while the program cards slide over it. -->
-    <StickyStack offset={0}>
-        <KaryotypeHero slot="under" />
-        <StickyStack slot="over">
-            <BioBrawlPromo slot="under" />
-            <ProgramCards slot="over" />
-        </StickyStack>
-    </StickyStack>
+    <KaryotypeHero />
+    <BioBrawlPromo />
+    <ProgramCards />
     <CourseGrid featuredSubjects={$page.data.uiCopy?.featuredSubjects ?? []} />
     <WhyHelixEd />
     <InterestSignup />
