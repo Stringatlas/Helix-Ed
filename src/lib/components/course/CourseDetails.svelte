@@ -2,6 +2,7 @@
     import type { Course } from "$lib/types";
     import { reveal } from "$lib/actions/reveal";
     import CoursePageGlyph from "$lib/components/icons/CoursePageGlyph.svelte";
+    import SupplyDemandDemo from "./SupplyDemandDemo.svelte";
     import { boldSegments, summaryText, formatLabel } from "$lib/components/enroll/courseText";
 
     export let course: Course;
@@ -10,6 +11,7 @@
     $: who = course.gradeLevel || course.studentDescription;
     $: format = formatLabel(course);
     $: content = course.content?.trim();
+    $: isEconomics = course.subject?.toLowerCase().includes("econ") ?? false;
 </script>
 
 <div class="col">
@@ -51,6 +53,13 @@
             </div>
         {/if}
     </div>
+    {#if isEconomics}
+        <div class="card" use:reveal>
+            <h2>Try it: supply and demand</h2>
+            <p class="lead">Drag the chart sideways or move the slider to shift demand, and watch where price and quantity settle.</p>
+            <SupplyDemandDemo />
+        </div>
+    {/if}
     {#if content}
         <div class="card" use:reveal>
             <h2>Course content</h2>

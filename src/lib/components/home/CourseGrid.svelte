@@ -39,7 +39,7 @@
                     <span class="icon" style="background: {t.bg}; color: {t.fg}">
                         <SubjectIcon subject={label} size={30} />
                     </span>
-                    <h3>{label}</h3>
+                    <h3>{label} <span class="arrow" aria-hidden="true">→</span></h3>
                     <p>Intro course</p>
                 </a>
             {/each}
@@ -86,7 +86,7 @@
     }
     .tile {
         @include card;
-        @include lift;
+        @include lift(".icon :global(svg)", ".arrow");
         display: block;
         padding: 30px;
         color: $ink;
@@ -109,9 +109,17 @@
         margin-bottom: 18px;
     }
     h3 {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
         margin: 0 0 6px;
         font-size: 21px;
         font-weight: 800;
+    }
+    h3 .arrow {
+        color: $green-text;
+        font-size: 18px;
     }
     p {
         margin: 0;
