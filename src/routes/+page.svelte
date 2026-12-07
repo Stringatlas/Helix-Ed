@@ -1,6 +1,7 @@
 <script lang="ts">
     import { currentEvent } from "$lib/stores/stores";
     import Seo from "$lib/components/Seo.svelte";
+    import StickyStack from "$lib/components/StickyStack.svelte";
     import CompactCountdown from "$lib/components/register/CompactCountdown.svelte";
     import ResourceCard from "$lib/components/register/ResourceCard.svelte";
     import { newTabAttrs } from "$lib/util";
@@ -102,7 +103,10 @@
 />
 
 <div class="page">
-    <section class="hero">
+    <!-- The hero holds still while the details slide over it, then the details
+         hold still while "Before you compete" slides over them. -->
+    <StickyStack>
+    <section class="hero" slot="under">
         <div class="art" aria-hidden="true">
             <div class="glow"></div>
             <img class="stag" src="/images/biobrawl-stag.webp" alt="" width="480" height="488" />
@@ -128,8 +132,10 @@
         </div>
     </section>
 
+    <svelte:fragment slot="over">
     {#if ev}
-        <section class="cards">
+        <StickyStack>
+        <section class="cards" slot="under">
             <div class="two">
                 <div class="stack">
                     <div class="panel details">
@@ -196,7 +202,7 @@
             </div>
         </section>
 
-        <section class="before">
+        <section class="before" slot="over">
             <div class="before-inner">
                 <h2>Before you compete</h2>
                 <div class="bx-grid">
@@ -219,7 +225,10 @@
                 </div>
             </div>
         </section>
+        </StickyStack>
     {/if}
+    </svelte:fragment>
+    </StickyStack>
 </div>
 
 <style lang="scss">

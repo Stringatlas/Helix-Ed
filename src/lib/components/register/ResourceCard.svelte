@@ -21,6 +21,7 @@
 <style lang="scss">
     .card {
         @include dk-card;
+        @include dk-lift(".tile :global(svg)", ".cta .arrow");
         padding: 22px 24px;
         display: grid;
         grid-template-columns: auto 1fr;
