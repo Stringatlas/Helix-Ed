@@ -3,7 +3,7 @@ import { derived, get, writable } from "svelte/store";
 import { client } from "./sanityClient";
 import type { Course, Instructor, UICopy } from "$lib/types";
 
-const instructorQuery = `*[_type == "instructor"]{..., "imageUrl": image.asset->url}`;
+const instructorQuery = `*[_type == "instructor"]{..., "imageUrl": image.asset->url, "biobrawlRoles": biobrawlRoles[]->{_id, title, sortOrder}}`;
 const courseQuery = `*[_type == "course"]{..., "posterUrl": poster.asset->url}`;
 const uiCopyQuery = `*[_type == "uiCopy"][0]{featuredSubjects, enrollNote}`;
 

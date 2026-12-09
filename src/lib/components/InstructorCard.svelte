@@ -17,7 +17,7 @@
                         <h3 class="additional-role">{instructorData.additionalRole}</h3>
                     {/if}
                     <h3>
-                        {instructorData.subjects
+                        {(instructorData.subjects ?? [])
                             .map(subject => capitalizeFirstLetter(subject))
                             .join(", ")} {instructorData.role}
                     </h3>

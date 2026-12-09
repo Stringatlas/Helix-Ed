@@ -1,18 +1,25 @@
 // types from sanityio schemas
+export type BiobrawlRole = {
+    _id: string;
+    title: string;
+    sortOrder?: number;
+};
+
 export type Instructor = {
     name: string;
-    school: string;
+    school?: string;
     schoolShort?: string;
-    subjects: Array<string>;
-    role: string;
+    subjects?: Array<string>;
+    role?: string;
     officer?: string;
     additionalRole?: string;
-    bio: string;
+    bio?: string;
     imageUrl: string;
     image?: { alt: string };
     sortOrder?: number;
     achievements?: Array<string>;
     teamGroups?: Array<string>;
+    biobrawlRoles?: Array<BiobrawlRole>;
     pastMember?: boolean;
 };
 
