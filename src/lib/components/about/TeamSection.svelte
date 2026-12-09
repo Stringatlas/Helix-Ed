@@ -1,7 +1,7 @@
 <script lang="ts">
     import { tick } from "svelte";
     import { reveal } from "$lib/actions/reveal";
-    import type { Instructor } from "$lib/types";
+    import type { BiobrawlRole, Instructor } from "$lib/types";
     import TeamCard from "./TeamCard.svelte";
 
     export let instructors: Instructor[] = [];
@@ -20,13 +20,38 @@
     $: leadership = [...byOrder(current.filter((i) => i.officer)), ...byOrder(mascots)];
     $: teaching = byOrder(current.filter((i) => i.role === "Teacher" && !i.officer));
     $: assistants = byOrder(current.filter((i) => i.role === "TA"));
-    $: committee = byOrder(current.filter((i) => i.teamGroups?.includes("biobrawlCommittee")));
+    // BioBrawl tab: people grouped by their editable BioBrawl roles. Legacy fallback:
+    // teamGroups "biobrawlCommittee" with no roles lands in a "BioBrawl Committee" group
+    // (merged into a real role of that exact title when one exists).
+    const LEGACY_TITLE = "BioBrawl Committee";
+    $: bbGroups = buildBbGroups(current);
+    $: committee = byOrder(current.filter((i) => i.biobrawlRoles?.length || i.teamGroups?.includes("biobrawlCommittee")));
+
+    function buildBbGroups(people: Instructor[]) {
+        const map = new Map<string, { role: BiobrawlRole; people: Instructor[] }>();
+        for (const p of people) {
+            for (const r of p.biobrawlRoles ?? []) {
+                if (!r?._id) continue;
+                if (!map.has(r._id)) map.set(r._id, { role: r, people: [] });
+                map.get(r._id)!.people.push(p);
+            }
+        }
+        const legacy = people.filter((p) => !p.biobrawlRoles?.length && p.teamGroups?.includes("biobrawlCommittee"));
+        if (legacy.length) {
+            const existing = [...map.values()].find((g) => g.role.title === LEGACY_TITLE);
+            if (existing) existing.people.push(...legacy);
+            else map.set("legacy-committee", { role: { _id: "legacy-committee", title: LEGACY_TITLE }, people: legacy });
+        }
+        return [...map.values()]
+            .sort((a, b) => (a.role.sortOrder ?? 999) - (b.role.sortOrder ?? 999) || a.role.title.localeCompare(b.role.title))
+            .map((g) => ({ id: g.role._id, title: g.role.title, people: byOrder(g.people) }));
+    }
     $: past = byOrder(instructors.filter((i) => !isMascot(i) && i.pastMember));
     $: groups = {
         lead: { label: "Leadership", people: leadership },
         inst: { label: "Instructors", people: teaching },
         ta: { label: "TAs", people: assistants },
-        bb: { label: "BioBrawl Committee", people: committee },
+        bb: { label: "BioBrawl", people: committee },
         past: { label: "Past Members", people: past },
     } as Record<Tab, { label: string; people: Instructor[] }>;
     $: loaded = instructors.length > 0;
@@ -82,7 +107,16 @@
         {#each tabs as t}
             {#if active === t}
                 <div class="scroll" role="tabpanel" id="panel-{t}" aria-labelledby="tab-{t}">
-                    {#if groups[t].people.length}
+                    {#if t === "bb" && bbGroups.length}
+                        {#each bbGroups as g (g.id)}
+                            <h3 class="role-head">{g.title}</h3>
+                            <div class="grid">
+                                {#each g.people as person (person.name)}
+                                    <TeamCard {person} on:willtoggle={animateReflow} />
+                                {/each}
+                            </div>
+                        {/each}
+                    {:else if groups[t].people.length}
                         <div class="grid">
                             {#each groups[t].people as person (person.name)}
                                 <TeamCard {person} on:willtoggle={animateReflow} />
@@ -157,6 +191,13 @@
         overscroll-behavior: contain;
         @media (max-width: $mobile-width) {
             max-height: 640px;
+        }
+    }
+    .role-head {
+        @include eyebrow;
+        margin: 28px 0 14px;
+        &:first-child {
+            margin-top: 0;
         }
     }
     .grid {

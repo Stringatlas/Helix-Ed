@@ -21,9 +21,13 @@
     $: mascot = person.role === "Mascot";
     $: schoolLabel = person.schoolShort?.trim() || person.school;
     $: subjClass = subjectClass(person.subjects?.[0]);
+    // BioBrawl-only people have no HelixEd role: show their BioBrawl role titles instead.
+    $: bbTitles = (person.biobrawlRoles ?? []).map((r) => r.title).join(", ");
     $: roleLabel = mascot
         ? ""
-        : [
+        : !person.role
+          ? bbTitles
+          : [
               (person.subjects ?? []).map(capitalizeFirstLetter).join(", "),
               person.role === "TA" ? "TA" : "Instructor",
           ]
@@ -89,6 +93,8 @@
                                 >
                             </span><span class="sch-text">{schoolLabel}</span>
                         </p>
+                    {:else if !person.role && bbTitles}
+                        <p class="sch"><span class="sch-text">{bbTitles}</span></p>
                     {/if}
                 </div>
                 {#if tag || person.bio}
@@ -123,7 +129,7 @@
                     <p class="role">{tag || roleLabel}</p>
                 </div>
             </div>
-            <p class="full">{person.bio || "Bio coming soon."}</p>
+            {#if person.bio || person.role}<p class="full">{person.bio || "Bio coming soon."}</p>{/if}
         </div>
     </div>
 </div>
