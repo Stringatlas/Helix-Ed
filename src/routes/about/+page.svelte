@@ -10,7 +10,10 @@
     import HowItWorks from "$lib/components/home/HowItWorks.svelte";
     import Workshops from "$lib/components/home/Workshops.svelte";
     import Organizers from "$lib/components/home/Organizers.svelte";
+    import Team from "$lib/components/home/Team.svelte";
     import FinalCta from "$lib/components/home/FinalCta.svelte";
+
+    export let data: { team: import("$lib/team").TeamGroup[] };
 
     const origin = "https://biobrawl.helix-ed.org";
     const online = {
@@ -73,6 +76,7 @@
     <HowItWorks />
     <Workshops />
     <Organizers />
+    <Team groups={data.team} />
     <FinalCta />
 </div>
 

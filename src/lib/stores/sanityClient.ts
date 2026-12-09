@@ -9,3 +9,11 @@ export const client = createClient({
   resultSourceMap: false, // Disable source maps for better performance
   stega: false // Disable stega encoding
 });
+
+// People live in the HelixEd Sanity project, not the BioBrawl one above.
+export const helixedClient = createClient({
+  projectId: "snhw886v",
+  dataset: "production",
+  apiVersion: "2024-01-01",
+  useCdn: true
+});
