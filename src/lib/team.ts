@@ -13,7 +13,7 @@ export type TeamPerson = {
 };
 export type TeamGroup = { id: string; title: string; people: TeamPerson[] };
 
-const QUERY = `{"roles": *[_type=="biobrawlRole"]{_id,title,sortOrder}, "people": *[_type=="instructor" && pastMember != true && (count(biobrawlRoles) > 0 || "biobrawlCommittee" in teamGroups)]{_id,name,school,schoolShort,bio,additionalRole,sortOrder,teamGroups,"imageUrl": image.asset->url,"alt": image.alt,"biobrawlRoles": biobrawlRoles[]->{_id,title}}}`;
+const QUERY = `{"roles": *[_type=="biobrawlRole"]{_id,title,sortOrder,showOnBiobrawl}, "people": *[_type=="instructor" && pastMember != true && (count(roles[@->showOnBiobrawl == true]) > 0 || count(biobrawlRoles) > 0 || "biobrawlCommittee" in teamGroups)]{_id,name,school,schoolShort,bio,additionalRole,sortOrder,teamGroups,"imageUrl": image.asset->url,"alt": image.alt,"roles": roles[]->{_id,title,showOnBiobrawl},"biobrawlRoles": biobrawlRoles[]->{_id,title}}}`;
 
 const LEGACY_TITLE = "BioBrawl Committee";
 const byOrder = (a?: number, b?: number) => (a ?? 999) - (b ?? 999);
@@ -22,28 +22,44 @@ const byOrder = (a?: number, b?: number) => (a ?? 999) - (b ?? 999);
 export async function loadTeam(): Promise<TeamGroup[]> {
     try {
         const data = await helixedClient.fetch(QUERY);
-        const roles: { _id: string; title: string; sortOrder?: number }[] = data?.roles ?? [];
+        const roles: { _id: string; title: string; sortOrder?: number; showOnBiobrawl?: boolean }[] = data?.roles ?? [];
         const people: any[] = data?.people ?? [];
         const groups = new Map<string, { title: string; sortOrder?: number; people: TeamPerson[] }>();
-        for (const r of roles) if (r?.title) groups.set(r._id, { title: r.title, sortOrder: r.sortOrder, people: [] });
+        const sortOf = new Map<string, number | undefined>();
+        // Only showOnBiobrawl roles become groups; legacy biobrawlRoles refs are added lazily below.
+        for (const r of roles) {
+            if (!r?.title) continue;
+            sortOf.set(r._id, r.sortOrder);
+            if (r.showOnBiobrawl === true) groups.set(r._id, { title: r.title, sortOrder: r.sortOrder, people: [] });
+        }
 
         let legacyKey: string | undefined;
         for (const [k, g] of groups) if (g.title === LEGACY_TITLE) legacyKey = k;
 
         for (const p of people) {
-            const refs = (p.biobrawlRoles ?? []).filter((r: any) => r?._id);
-            let targets: string[] = refs.map((r: any) => r._id);
-            if (!targets.length && p.teamGroups?.includes("biobrawlCommittee")) {
-                if (!legacyKey) {
-                    legacyKey = "__legacy";
-                    groups.set(legacyKey, { title: LEGACY_TITLE, sortOrder: undefined, people: [] });
+            // Unified `roles` holds every role (HelixEd ones too); keep only the BioBrawl ones.
+            const unified = (p.roles ?? []).filter((r: any) => r?._id);
+            let refs: any[];
+            let targets: string[];
+            if (unified.length) {
+                refs = unified.filter((r: any) => r.showOnBiobrawl === true);
+                targets = refs.map((r: any) => r._id);
+            } else {
+                // Not yet migrated: biobrawlRoles were all BioBrawl roles, then the legacy committee flag.
+                refs = (p.biobrawlRoles ?? []).filter((r: any) => r?._id);
+                targets = refs.map((r: any) => r._id);
+                if (!targets.length && p.teamGroups?.includes("biobrawlCommittee")) {
+                    if (!legacyKey) {
+                        legacyKey = "__legacy";
+                        groups.set(legacyKey, { title: LEGACY_TITLE, sortOrder: undefined, people: [] });
+                    }
+                    targets = [legacyKey];
                 }
-                targets = [legacyKey];
             }
             for (const t of targets) {
                 if (!groups.has(t)) {
                     const ref = refs.find((r: any) => r._id === t);
-                    groups.set(t, { title: ref.title, sortOrder: undefined, people: [] });
+                    groups.set(t, { title: ref.title, sortOrder: sortOf.get(t), people: [] });
                 }
                 groups.get(t)!.people.push(p);
             }
