@@ -63,7 +63,8 @@ export async function loadTeam(): Promise<TeamGroup[]> {
                 }
                 groups.get(t)!.people.push(p);
             }
-        }        return [...groups.entries()]
+        }
+        return [...groups.entries()]
             .filter(([, g]) => g.people.length)
             .sort(([, a], [, b]) => byOrder(a.sortOrder, b.sortOrder) || a.title.localeCompare(b.title))
             .map(([id, g]) => ({
