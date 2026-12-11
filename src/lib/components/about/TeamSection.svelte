@@ -14,8 +14,10 @@
     const titleKey = (t: string) => t.trim().toLowerCase();
     const label = (t: string) => (t === "Teacher" ? "Instructor" : t);
 
-    $: current = instructors.filter((i) => !i.pastMember);
-    $: past = instructors.filter((i) => i.pastMember).sort(bySort);
+    // Missing orgs (pre-backfill) keeps the old behaviour; [] means on neither site.
+    $: onSite = instructors.filter((i) => !i.orgs || i.orgs.includes("helixed"));
+    $: current = onSite.filter((i) => !i.pastMember);
+    $: past = onSite.filter((i) => i.pastMember).sort(bySort);
     // Officers first, then everyone else, mascots last; each band by sortOrder.
     $: everyone = [
         ...current.filter((i) => i.officer && !isMascot(i)).sort(bySort),

@@ -19,6 +19,7 @@ export type Instructor = {
     imageUrl: string;
     image?: { alt: string };
     sortOrder?: number;
+    orgs?: string[] | null;
     achievements?: Array<string>;
     teamGroups?: Array<string>;
     roles?: Array<Role>;
