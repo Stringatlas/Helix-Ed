@@ -1,64 +1,60 @@
 <script lang="ts">
     import { tick } from "svelte";
     import { reveal } from "$lib/actions/reveal";
-    import type { BiobrawlRole, Instructor } from "$lib/types";
+    import type { Instructor } from "$lib/types";
     import TeamCard from "./TeamCard.svelte";
 
     export let instructors: Instructor[] = [];
 
-    type Tab = "lead" | "inst" | "ta" | "bb" | "past";
-    let active: Tab = "lead";
+    // Single-select filter: "all", "lead", "past" or "role:<lowercased title>".
+    let active = "all";
 
-    const byOrder = (list: Instructor[]) => [...list].sort((a, b) => (a.sortOrder || 999) - (b.sortOrder || 999));
-
+    const bySort = (a: Instructor, b: Instructor) => (a.sortOrder || 999) - (b.sortOrder || 999);
     const isMascot = (i: Instructor) => i.role === "Mascot";
-    // Current people: not a mascot, not a past member.
-    $: current = instructors.filter((i) => !isMascot(i) && !i.pastMember);
-    $: mascots = instructors.filter((i) => isMascot(i) && !i.pastMember);
+    const titleKey = (t: string) => t.trim().toLowerCase();
+    const label = (t: string) => (t === "Teacher" ? "Instructor" : t);
 
-    // Mascots (Timmy) sit at the end of Leadership.
-    $: leadership = [...byOrder(current.filter((i) => i.officer)), ...byOrder(mascots)];
-    $: teaching = byOrder(current.filter((i) => i.role === "Teacher" && !i.officer));
-    $: assistants = byOrder(current.filter((i) => i.role === "TA"));
-    // BioBrawl tab: people grouped by their editable BioBrawl roles. Legacy fallback:
-    // teamGroups "biobrawlCommittee" with no roles lands in a "BioBrawl Committee" group
-    // (merged into a real role of that exact title when one exists).
-    const LEGACY_TITLE = "BioBrawl Committee";
-    $: bbGroups = buildBbGroups(current);
-    $: committee = byOrder(current.filter((i) => i.biobrawlRoles?.length || i.teamGroups?.includes("biobrawlCommittee")));
+    $: current = instructors.filter((i) => !i.pastMember);
+    $: past = instructors.filter((i) => i.pastMember).sort(bySort);
+    // Officers first, then everyone else, mascots last; each band by sortOrder.
+    $: everyone = [
+        ...current.filter((i) => i.officer && !isMascot(i)).sort(bySort),
+        ...current.filter((i) => !i.officer && !isMascot(i)).sort(bySort),
+        ...current.filter(isMascot).sort(bySort),
+    ];
 
-    function buildBbGroups(people: Instructor[]) {
-        const map = new Map<string, { role: BiobrawlRole; people: Instructor[] }>();
-        for (const p of people) {
-            for (const r of p.biobrawlRoles ?? []) {
-                if (!r?._id) continue;
-                if (!map.has(r._id)) map.set(r._id, { role: r, people: [] });
-                map.get(r._id)!.people.push(p);
+    // One chip per role title that has a current person, deduped by title.
+    $: roleChips = (() => {
+        const map = new Map<string, { key: string; title: string; sortOrder: number }>();
+        for (const p of current) {
+            for (const r of p.roles ?? []) {
+                const key = titleKey(r.title);
+                const order = r.sortOrder ?? 999;
+                const seen = map.get(key);
+                if (!seen) map.set(key, { key, title: r.title, sortOrder: order });
+                else if (order < seen.sortOrder) seen.sortOrder = order;
             }
         }
-        const legacy = people.filter((p) => !p.biobrawlRoles?.length && p.teamGroups?.includes("biobrawlCommittee"));
-        if (legacy.length) {
-            const existing = [...map.values()].find((g) => g.role.title === LEGACY_TITLE);
-            if (existing) existing.people.push(...legacy);
-            else map.set("legacy-committee", { role: { _id: "legacy-committee", title: LEGACY_TITLE }, people: legacy });
-        }
-        return [...map.values()]
-            .sort((a, b) => (a.role.sortOrder ?? 999) - (b.role.sortOrder ?? 999) || a.role.title.localeCompare(b.role.title))
-            .map((g) => ({ id: g.role._id, title: g.role.title, people: byOrder(g.people) }));
-    }
-    $: past = byOrder(instructors.filter((i) => !isMascot(i) && i.pastMember));
-    $: groups = {
-        lead: { label: "Leadership", people: leadership },
-        inst: { label: "Instructors", people: teaching },
-        ta: { label: "TAs", people: assistants },
-        bb: { label: "BioBrawl", people: committee },
-        past: { label: "Past Members", people: past },
-    } as Record<Tab, { label: string; people: Instructor[] }>;
-    $: loaded = instructors.length > 0;
+        return [...map.values()].sort((a, b) => a.sortOrder - b.sortOrder || a.title.localeCompare(b.title));
+    })();
 
-    // The first three tabs always show; BioBrawl Committee and Past Members only when they have people.
-    $: tabs = (["lead", "inst", "ta", "bb", "past"] as Tab[]).filter((t) => t === "lead" || t === "inst" || t === "ta" || groups[t].people.length > 0);
-    $: if (!tabs.includes(active)) active = "lead";
+    $: chips = [
+        { id: "all", label: "All" },
+        { id: "lead", label: "Leadership" },
+        ...roleChips.map((c) => ({ id: `role:${c.key}`, label: label(c.title) })),
+        ...(past.length ? [{ id: "past", label: "Past Members" }] : []),
+    ];
+    $: if (!chips.some((c) => c.id === active)) active = "all";
+
+    $: shown =
+        active === "past"
+            ? past
+            : active === "lead"
+              ? everyone.filter((i) => i.officer)
+              : active.startsWith("role:")
+                ? everyone.filter((i) => (i.roles ?? []).some((r) => `role:${titleKey(r.title)}` === active))
+                : everyone;
+    $: loaded = instructors.length > 0;
 
     // A flipped card spans two grid slots, so it widens to the right and the cards
     // after it shift along (wrapping to the next row). FLIP animation: measure
@@ -91,43 +87,31 @@
     }
 </script>
 
+
 <section id="team">
     <div class="inner" use:reveal>
         <p class="eyebrow">Our team</p>
         <h2>Meet our team :)</h2>
 
-        <div class="tabs" role="tablist" aria-label="Team groups">
-            {#each tabs as t}
-                <button type="button" role="tab" id="tab-{t}" aria-selected={active === t} aria-controls="panel-{t}" class="tab" class:on={active === t} on:click={() => (active = t)}>
-                    {groups[t].label}
+        <div class="tabs" role="group" aria-label="Filter team">
+            {#each chips as c (c.id)}
+                <button type="button" class="tab" class:on={active === c.id} aria-pressed={active === c.id} on:click={() => (active = c.id)}>
+                    {c.label}
                 </button>
             {/each}
         </div>
 
-        {#each tabs as t}
-            {#if active === t}
-                <div class="scroll" role="tabpanel" id="panel-{t}" aria-labelledby="tab-{t}">
-                    {#if t === "bb" && bbGroups.length}
-                        {#each bbGroups as g (g.id)}
-                            <h3 class="role-head">{g.title}</h3>
-                            <div class="grid">
-                                {#each g.people as person (person.name)}
-                                    <TeamCard {person} on:willtoggle={animateReflow} />
-                                {/each}
-                            </div>
-                        {/each}
-                    {:else if groups[t].people.length}
-                        <div class="grid">
-                            {#each groups[t].people as person (person.name)}
-                                <TeamCard {person} on:willtoggle={animateReflow} />
-                            {/each}
-                        </div>
-                    {:else}
-                        <p class="empty">{loaded ? "Nobody to show here yet." : "Loading our team..."}</p>
-                    {/if}
+        <div class="scroll">
+            {#if shown.length}
+                <div class="grid">
+                    {#each shown as person (person.name)}
+                        <TeamCard {person} on:willtoggle={animateReflow} />
+                    {/each}
                 </div>
+            {:else}
+                <p class="empty">{loaded ? "Nobody to show here yet." : "Loading our team..."}</p>
             {/if}
-        {/each}
+        </div>
     </div>
 </section>
 
@@ -191,13 +175,6 @@
         overscroll-behavior: contain;
         @media (max-width: $mobile-width) {
             max-height: 640px;
-        }
-    }
-    .role-head {
-        @include eyebrow;
-        margin: 28px 0 14px;
-        &:first-child {
-            margin-top: 0;
         }
     }
     .grid {

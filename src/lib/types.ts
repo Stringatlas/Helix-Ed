@@ -1,9 +1,11 @@
 // types from sanityio schemas
-export type BiobrawlRole = {
+export type Role = {
     _id: string;
     title: string;
     sortOrder?: number;
+    showOnBiobrawl?: boolean;
 };
+export type BiobrawlRole = Role;
 
 export type Instructor = {
     name: string;
@@ -19,6 +21,7 @@ export type Instructor = {
     sortOrder?: number;
     achievements?: Array<string>;
     teamGroups?: Array<string>;
+    roles?: Array<Role>;
     biobrawlRoles?: Array<BiobrawlRole>;
     pastMember?: boolean;
 };

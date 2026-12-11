@@ -1,9 +1,36 @@
 import { browser } from "$app/environment";
 import { derived, get, writable } from "svelte/store";
 import { client } from "./sanityClient";
-import type { Course, Instructor, UICopy } from "$lib/types";
+import type { Course, Instructor, Role, UICopy } from "$lib/types";
 
-const instructorQuery = `*[_type == "instructor"]{..., "imageUrl": image.asset->url, "biobrawlRoles": biobrawlRoles[]->{_id, title, sortOrder}}`;
+const instructorQuery = `*[_type == "instructor"]{..., "imageUrl": image.asset->url, "roles": roles[]->{_id, title, sortOrder, showOnBiobrawl}, "biobrawlRoles": biobrawlRoles[]->{_id, title, sortOrder, showOnBiobrawl}}`;
+
+// One list of roles per person. Documents not yet migrated still carry the old
+// `role` string, `biobrawlRoles` and teamGroups, so build roles from those when
+// `roles` is empty. Then derive the legacy `role` string (Mascot > Teacher > TA)
+// that the course pages and the teachers / tas stores still read.
+export function normalizeRoles(person: Instructor): Instructor {
+    let roles = (person.roles ?? []).filter((r) => r?.title);
+    if (!roles.length) {
+        roles = [];
+        if (person.role) roles.push({ _id: `legacy-${person.role}`, title: person.role });
+        const bb = (person.biobrawlRoles ?? []).filter((r) => r?.title);
+        roles.push(...bb);
+        if (!bb.length && person.teamGroups?.includes("biobrawlCommittee")) {
+            roles.push({ _id: "legacy-committee", title: "BioBrawl Committee" });
+        }
+    }
+    const seen = new Set<string>();
+    const unique: Role[] = roles.filter((r) => {
+        const key = r.title.trim().toLowerCase();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+    });
+    const has = (title: string) => unique.some((r) => r.title.trim().toLowerCase() === title.toLowerCase());
+    const role = ["Mascot", "Teacher", "TA"].find(has);
+    return { ...person, roles: unique, role };
+}
 const courseQuery = `*[_type == "course"]{..., "posterUrl": poster.asset->url}`;
 const uiCopyQuery = `*[_type == "uiCopy"][0]{featuredSubjects, enrollNote}`;
 
@@ -72,7 +99,8 @@ export function seedUICopy(data: UICopy) {
 }
 
 async function requestInstructors() {
-    return client.fetch<Instructor[]>(instructorQuery);
+    const data = await client.fetch<Instructor[]>(instructorQuery);
+    return data.map(normalizeRoles);
 }
 
 async function requestCourses() {
