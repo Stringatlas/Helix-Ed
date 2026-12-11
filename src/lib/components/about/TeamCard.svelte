@@ -6,6 +6,7 @@
 <script lang="ts">
     import { createEventDispatcher } from "svelte";
     import type { Instructor } from "$lib/types";
+    import { capitalizeFirstLetter } from "$lib/util";
     import SubjectBackArt from "./SubjectBackArt.svelte";
 
     export let person: Instructor;
@@ -21,10 +22,15 @@
     $: schoolLabel = person.schoolShort?.trim() || person.school;
     $: subjClass = subjectClass(person.subjects?.[0]);
     // Every role title the person holds, comma-separated; nobody gets a default role.
+    // Teaching roles keep their subjects in front, e.g. "Biology Instructor, Web Developer".
+    $: subjectsLabel = (person.subjects ?? []).map(capitalizeFirstLetter).join(", ");
     $: roleLabel = mascot
         ? ""
         : (person.roles ?? [])
-              .map((r) => (r.title === "Teacher" ? "Instructor" : r.title))
+              .map((r) => {
+                  if (r.title !== "Teacher" && r.title !== "TA") return r.title;
+                  return [subjectsLabel, r.title === "Teacher" ? "Instructor" : "TA"].filter(Boolean).join(" ");
+              })
               .join(", ");
     $: teaches = person.role === "Teacher" || person.role === "TA";
     $: tag = person.additionalRole?.trim();
