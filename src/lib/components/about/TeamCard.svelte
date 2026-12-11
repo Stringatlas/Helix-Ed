@@ -6,7 +6,6 @@
 <script lang="ts">
     import { createEventDispatcher } from "svelte";
     import type { Instructor } from "$lib/types";
-    import { capitalizeFirstLetter } from "$lib/util";
     import SubjectBackArt from "./SubjectBackArt.svelte";
 
     export let person: Instructor;
@@ -21,18 +20,13 @@
     $: mascot = person.role === "Mascot";
     $: schoolLabel = person.schoolShort?.trim() || person.school;
     $: subjClass = subjectClass(person.subjects?.[0]);
-    // BioBrawl-only people have no HelixEd role: show their BioBrawl role titles instead.
-    $: bbTitles = (person.biobrawlRoles ?? []).map((r) => r.title).join(", ");
+    // Every role title the person holds, comma-separated; nobody gets a default role.
     $: roleLabel = mascot
         ? ""
-        : !person.role
-          ? bbTitles
-          : [
-              (person.subjects ?? []).map(capitalizeFirstLetter).join(", "),
-              person.role === "TA" ? "TA" : "Instructor",
-          ]
-              .filter(Boolean)
-              .join(" ");
+        : (person.roles ?? [])
+              .map((r) => (r.title === "Teacher" ? "Instructor" : r.title))
+              .join(", ");
+    $: teaches = person.role === "Teacher" || person.role === "TA";
     $: tag = person.additionalRole?.trim();
     // Sanity's CDN resizes on the fly; cards never show more than ~600px wide.
     $: photo = person.imageUrl ? `${person.imageUrl}?w=640&auto=format&fit=max` : undefined;
@@ -93,8 +87,8 @@
                                 >
                             </span><span class="sch-text">{schoolLabel}</span>
                         </p>
-                    {:else if !person.role && bbTitles}
-                        <p class="sch"><span class="sch-text">{bbTitles}</span></p>
+                    {:else if roleLabel}
+                        <p class="sch"><span class="sch-text">{roleLabel}</span></p>
                     {/if}
                 </div>
                 {#if tag || person.bio}
@@ -129,7 +123,7 @@
                     <p class="role">{tag || roleLabel}</p>
                 </div>
             </div>
-            {#if person.bio || person.role}<p class="full">{person.bio || "Bio coming soon."}</p>{/if}
+            {#if person.bio || teaches}<p class="full">{person.bio || "Bio coming soon."}</p>{/if}
         </div>
     </div>
 </div>
