@@ -28,7 +28,8 @@ export function normalizeRoles(person: Instructor): Instructor {
         return true;
     });
     const has = (title: string) => unique.some((r) => r.title.trim().toLowerCase() === title.toLowerCase());
-    const role = ["Mascot", "Teacher", "TA"].find(has);
+    // The mascot role is titled "Good Kitty" in Sanity; "Mascot" is its old title.
+    const role = has("Good Kitty") || has("Mascot") ? "Mascot" : ["Teacher", "TA"].find(has);
     return { ...person, roles: unique, role };
 }
 const courseQuery = `*[_type == "course"]{..., "posterUrl": poster.asset->url}`;

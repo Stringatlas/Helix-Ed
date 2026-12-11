@@ -6,8 +6,9 @@
 
     export let instructors: Instructor[] = [];
 
-    // Single-select filter: "all", "lead", "past" or "role:<lowercased title>".
-    let active = "all";
+    // Single-select filter: "lead", "past" or "role:<lowercased title>". No chip
+    // selected ("") shows everyone; clicking the selected chip clears it.
+    let active = "";
 
     const bySort = (a: Instructor, b: Instructor) => (a.sortOrder || 999) - (b.sortOrder || 999);
     const isMascot = (i: Instructor) => i.role === "Mascot";
@@ -41,12 +42,11 @@
     })();
 
     $: chips = [
-        { id: "all", label: "All" },
         { id: "lead", label: "Leadership" },
         ...roleChips.map((c) => ({ id: `role:${c.key}`, label: label(c.title) })),
         ...(past.length ? [{ id: "past", label: "Past Members" }] : []),
     ];
-    $: if (!chips.some((c) => c.id === active)) active = "all";
+    $: if (active && !chips.some((c) => c.id === active)) active = "";
 
     $: shown =
         active === "past"
@@ -97,7 +97,7 @@
 
         <div class="tabs" role="group" aria-label="Filter team">
             {#each chips as c (c.id)}
-                <button type="button" class="tab" class:on={active === c.id} aria-pressed={active === c.id} on:click={() => (active = c.id)}>
+                <button type="button" class="tab" class:on={active === c.id} aria-pressed={active === c.id} on:click={() => (active = active === c.id ? "" : c.id)}>
                     {c.label}
                 </button>
             {/each}
