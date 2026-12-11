@@ -13,9 +13,10 @@ export type TeamPerson = {
 };
 export type TeamGroup = { id: string; title: string; people: TeamPerson[] };
 
-const QUERY = `{"roles": *[_type=="biobrawlRole"]{_id,title,sortOrder,showOnBiobrawl}, "people": *[_type=="instructor" && pastMember != true && (count(roles[@->showOnBiobrawl == true]) > 0 || count(biobrawlRoles) > 0 || "biobrawlCommittee" in teamGroups)]{_id,name,school,schoolShort,bio,additionalRole,sortOrder,teamGroups,"imageUrl": image.asset->url,"alt": image.alt,"roles": roles[]->{_id,title,showOnBiobrawl},"biobrawlRoles": biobrawlRoles[]->{_id,title}}}`;
+const QUERY = `{"roles": *[_type=="biobrawlRole"]{_id,title,sortOrder,showOnBiobrawl}, "people": *[_type=="instructor" && pastMember != true && (("biobrawl" in orgs) || (!defined(orgs) && (count(roles[@->showOnBiobrawl == true]) > 0 || count(biobrawlRoles) > 0 || "biobrawlCommittee" in teamGroups)))]{_id,name,orgs,school,schoolShort,bio,additionalRole,sortOrder,teamGroups,"imageUrl": image.asset->url,"alt": image.alt,"roles": roles[]->{_id,title,showOnBiobrawl},"biobrawlRoles": biobrawlRoles[]->{_id,title}}}`;
 
 const LEGACY_TITLE = "BioBrawl Committee";
+const TEAM_ID = "__team";
 const byOrder = (a?: number, b?: number) => (a ?? 999) - (b ?? 999);
 
 // Never throws: the schema may not be deployed yet, and the page must not break.
@@ -55,6 +56,11 @@ export async function loadTeam(): Promise<TeamGroup[]> {
                     }
                     targets = [legacyKey];
                 }
+            }
+            // Opted in via orgs but holding no BioBrawl role: list under a trailing "Team" group.
+            if (!targets.length && p.orgs?.includes("biobrawl")) {
+                if (!groups.has(TEAM_ID)) groups.set(TEAM_ID, { title: "Team", sortOrder: 1000, people: [] });
+                targets = [TEAM_ID];
             }
             for (const t of targets) {
                 if (!groups.has(t)) {
