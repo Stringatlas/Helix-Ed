@@ -1,4 +1,5 @@
 <script lang="ts">
+    import TiltLogo from "$lib/components/TiltLogo.svelte";
     import FaqCard from "$lib/components/FaqCard.svelte";
     import Icon from "$lib/components/faq/Icon.svelte";
     import ResourceCard from "$lib/components/register/ResourceCard.svelte";
@@ -75,7 +76,7 @@
     <section class="hero">
         <div class="art" aria-hidden="true">
             <div class="glow"></div>
-            <img class="stag" src="/images/biobrawl-stag.webp" alt="" width="480" height="488" />
+            <TiltLogo class="stag" src="/images/biobrawl-stag.webp" width={480} height={488} />
         </div>
         <div class="hero-inner">
             <div class="hero-copy">
@@ -163,7 +164,7 @@
         filter: blur(45px);
     }
 
-    .stag {
+    .art :global(.stag) {
         position: relative;
         width: 170px;
         height: auto;
@@ -174,11 +175,14 @@
     .hero-inner {
         position: relative;
         z-index: 2;
+        // Spans the hero, so let hovers fall through to the stag behind it.
+        pointer-events: none;
         max-width: var(--content-max);
         margin: 0 auto;
     }
 
     .hero-copy {
+        pointer-events: auto;
         max-width: 760px;
     }
 

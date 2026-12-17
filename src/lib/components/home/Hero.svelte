@@ -1,4 +1,5 @@
 <script lang="ts">
+    import TiltLogo from "$lib/components/TiltLogo.svelte";
     import { currentEvent } from "$lib/stores/stores";
     import { registrationOpen, registerHref } from "$lib/registration";
     import { newTabAttrs } from "$lib/util";
@@ -11,7 +12,7 @@
     <div class="main">
         <div class="art" aria-hidden="true">
             <div class="glow"></div>
-            <img class="stag" src="/images/biobrawl-stag.webp" alt="" width="480" height="488" />
+            <TiltLogo class="stag" src="/images/biobrawl-stag.webp" width={480} height={488} />
         </div>
         <div class="copy">
             <h1>
@@ -103,7 +104,7 @@
         filter: blur(45px);
     }
 
-    .stag {
+    .art :global(.stag) {
         position: relative;
         width: 380px;
         height: auto;
@@ -232,7 +233,7 @@
         .glow {
             animation: glow 7s ease-in-out infinite;
         }
-        .stag {
+        .art :global(.stag) {
             animation: stagFloat 6s ease-in-out infinite;
         }
     }
