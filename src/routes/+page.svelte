@@ -1,4 +1,5 @@
 <script lang="ts">
+    import TiltLogo from "$lib/components/TiltLogo.svelte";
     import { currentEvent } from "$lib/stores/stores";
     import Seo from "$lib/components/Seo.svelte";
     import StickyStack from "$lib/components/StickyStack.svelte";
@@ -106,7 +107,7 @@
     <section class="hero" slot="under">
         <div class="art" aria-hidden="true">
             <div class="glow"></div>
-            <img class="stag" src="/images/biobrawl-stag.webp" alt="" width="480" height="488" />
+            <TiltLogo class="stag" src="/images/biobrawl-stag.webp" width={480} height={488} />
         </div>
         <div class="hero-inner">
             <div class="hero-copy">
@@ -268,7 +269,7 @@
         filter: blur(45px);
     }
 
-    .stag {
+    .art :global(.stag) {
         position: relative;
         width: 240px;
         height: auto;
@@ -280,7 +281,7 @@
         .glow {
             animation: glow 7s ease-in-out infinite;
         }
-        .stag {
+        .art :global(.stag) {
             animation: stagFloat 6s ease-in-out infinite;
         }
         .pulse {
@@ -306,11 +307,14 @@
     .hero-inner {
         position: relative;
         z-index: 2;
+        // Spans the hero, so let hovers fall through to the stag behind it.
+        pointer-events: none;
         max-width: var(--content-max);
         margin: 0 auto;
     }
 
     .hero-copy {
+        pointer-events: auto;
         max-width: 760px;
     }
 

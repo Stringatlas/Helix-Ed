@@ -1,4 +1,5 @@
 <script lang="ts">
+    import TiltLogo from "$lib/components/TiltLogo.svelte";
     import { currentEvent } from "$lib/stores/stores";
     import { reveal } from "$lib/actions/reveal";
     import { registrationOpen, registerHref } from "$lib/registration";
@@ -22,7 +23,7 @@
 <section class="final">
     <div class="band" use:reveal>
         <div class="glow" aria-hidden="true"></div>
-        <img class="stag" src="/images/biobrawl-stag.webp" alt="" width="96" height="98" />
+        <TiltLogo class="stag" src="/images/biobrawl-stag.webp" width={96} height={98} />
         {#if isOpen}
             <h2>Registration closes {deadline}</h2>
             <p>{facts}</p>
@@ -76,7 +77,7 @@
         }
     }
 
-    .stag {
+    .band :global(.stag) {
         position: relative;
         width: 96px;
         height: auto;
