@@ -20,9 +20,10 @@
             id: "g1",
             title: "Teams & registration",
             icon: "team" as const,
-            match: /people|per team|have a team|teams can|too late|sign up|registration fee/i,
+            match: /people|per team|have a team|teams can|too late|sign up|registration fee|science olympiad|grades 6|captain|mentor|consent|release form/i,
         },
         { id: "g2", title: "Prizes & divisions", icon: "medal" as const, match: /prize|mixed|division/i },
+        { id: "g3", title: "Workshops", icon: "calendar" as const, match: /workshop/i },
     ];
 
     function group(faqs: Faq[]) {
@@ -89,7 +90,7 @@
         <div class="layout">
             <div class="main">
                 {#if data.unavailable}
-                    <p class="notice">FAQs are temporarily unavailable. Contact <a href="mailto:{contact}">{contact}</a> with questions.</p>
+                    <p class="notice">Some FAQs are temporarily unavailable. Contact <a href="mailto:{contact}">{contact}</a> with questions.</p>
                 {/if}
                 {#each groups as g}
                     <div id={g.id} class="group">
