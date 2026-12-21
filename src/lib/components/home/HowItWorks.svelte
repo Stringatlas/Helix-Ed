@@ -42,7 +42,7 @@
                 </div>
             </div>
             <p class="body"><strong class="hi">Science Bowl-style</strong> toss-ups and bonuses across the <strong>life sciences</strong>.</p>
-            <p class="note">Preparation: the “How to play buzzer” workshop</p>
+            <p class="note">Try a practice match at the optional <strong>Science Day</strong> workshop.</p>
         </article>
         <article class="card" use:reveal={{ delay: 80 }}>
             <div class="head">
@@ -58,8 +58,7 @@
                 <li><span class="ck"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><polyline points="40 144 96 200 224 72" /></svg></span><span><strong>Pitch</strong> it to a client, then <strong>defend it</strong> in Q&amp;A</span></li>
             </ul>
             <p class="note">
-                <strong>AI tools:</strong> use what you like to prepare; be ready to
-                <strong class="hi">explain your reasoning</strong> in Q&amp;A.
+                Practice answering judges’ questions and checking AI summaries at the optional <strong>Business Day</strong> workshop.
             </p>
         </article>
     </div>

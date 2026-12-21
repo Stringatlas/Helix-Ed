@@ -194,6 +194,9 @@
                                 </li>
                             {/each}
                         </ol>
+                        {#if ev?.year === 2027}
+                            <a class="agenda" href="/about#workshops">View the workshop agenda →</a>
+                        {/if}
                     </div>
                 {/if}
             </div>
@@ -458,6 +461,13 @@
         p {
             margin: 0;
         }
+    }
+
+    .agenda {
+        display: inline-block;
+        margin-top: 20px;
+        color: $dk-accent;
+        font-weight: 600;
     }
 
     .timeline {

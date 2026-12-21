@@ -26,21 +26,21 @@
       "interestForm": "https://docs.google.com/forms/d/e/1FAIpQLSdEaGXmKYxokd3oxaFAGM8a8oY07-LtmgB7NYuSl2vaQh_wgA/viewform"
     },
     "mock": {
-      "date": "TBD"
+      "date": "Jan. 3, 2027, 11:15 AM–noon PT (tentative)"
     },
     "rulesWorkshop": {
-      "date": "TBD"
+      "date": "Jan. 3, 2027, 11:15 AM–noon PT (tentative)"
     },
     "schedule": [
       {
-        "label": "Rules Workshop and Mock Competition",
-        "when": "TBD",
-        "note": "optional"
+        "label": "Business Day workshops",
+        "when": "Jan. 2, 2027, 10 AM–noon PT",
+        "note": "optional · tentative"
       },
       {
-        "label": "Basic Science Research Crash Course",
-        "when": "TBD",
-        "note": "optional"
+        "label": "Science Day workshops and mini mock",
+        "when": "Jan. 3, 2027, 10 AM–noon PT",
+        "note": "optional · tentative"
       },
       {
         "label": "Registration and Roster Change Deadline",
@@ -68,7 +68,7 @@
     "prizeTotal": "Over $2,500",
     "guestSpeakers": {
       "status": "TBA",
-      "intro": "Speakers will be announced soon. Talks will cover:",
+      "intro": "Join us between buzzer matches on January 16. Talk times will be posted with the bracket after January 9.",
       "topics": [
         {
           "icon": "flask",
@@ -81,9 +81,9 @@
           "blurb": "Studying biology after high school"
         },
         {
-          "icon": "briefcase",
-          "title": "Business & industry",
-          "blurb": "Careers in biotech, health and beyond"
+          "icon": "college",
+          "title": "Medical school",
+          "blurb": "How to prepare and what to expect"
         }
       ]
     },
