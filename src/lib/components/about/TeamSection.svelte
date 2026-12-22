@@ -174,7 +174,6 @@
         margin: -6px;
         scrollbar-width: thin;
         scrollbar-color: #9fd8ae transparent;
-        overscroll-behavior: contain;
         @media (max-width: $mobile-width) {
             max-height: 640px;
         }

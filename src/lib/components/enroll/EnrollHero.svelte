@@ -4,7 +4,6 @@
 
 <section>
     <div class="inner">
-        <p class="eyebrow">Summer courses</p>
         <h1>Our courses</h1>
         <p class="lede">
             <strong class="hl">Discover your passion</strong> with courses built by instructors from
@@ -33,9 +32,6 @@
     .inner {
         max-width: var(--content-max);
         margin: 0 auto;
-    }
-    .eyebrow {
-        @include eyebrow;
     }
     h1 {
         margin: 0 0 20px;

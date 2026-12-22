@@ -5,7 +5,6 @@
 <section>
     <div class="inner">
         <div class="copy">
-            <p class="eyebrow">Recruiting</p>
             <h1>Join our team and <span class="g">make a difference</span></h1>
             <p class="lead">
                 <strong>Instructors</strong>, <strong>TAs</strong>, <strong>social media managers</strong> and <strong>BioBrawl moderators</strong>. Find your role.
@@ -30,9 +29,6 @@
     }
     .copy {
         max-width: 760px;
-    }
-    .eyebrow {
-        @include eyebrow;
     }
     h1 {
         margin: 0 0 20px;

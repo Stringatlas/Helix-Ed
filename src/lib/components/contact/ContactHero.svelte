@@ -1,6 +1,5 @@
 <section>
     <div class="inner">
-        <p class="eyebrow">Contact</p>
         <h1>Get in touch</h1>
         <p class="lead">Questions about a course, BioBrawl or working with us? Email us and a member of the team will get back to you.</p>
     </div>
@@ -15,9 +14,6 @@
     .inner {
         max-width: var(--content-max);
         margin: 0 auto;
-    }
-    .eyebrow {
-        @include eyebrow;
     }
     h1 {
         margin: 0 0 20px;
