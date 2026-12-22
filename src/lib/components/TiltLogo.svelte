@@ -28,17 +28,56 @@
         if (typeof cancelAnimationFrame !== "undefined") cancelAnimationFrame(raf);
     });
 
+    // One fixed light, up and to the left, in front of the logo (CSS axes:
+    // x right, y down, z toward the viewer). Tilting changes how the face meets
+    // that light; the light itself never moves.
+    const L = (() => {
+        const v = [-0.45, -0.6, 0.66];
+        const n = Math.hypot(...v);
+        return v.map((c) => c / n);
+    })();
+    // Half-vector between the light and a viewer straight ahead: where it lands
+    // on the face is where the reflection of the light shows up.
+    const H = (() => {
+        const v = [L[0], L[1], L[2] + 1];
+        const n = Math.hypot(...v);
+        return v.map((c) => c / n);
+    })();
+    // Shading falls away from the light and the glow is cast away from it:
+    // both point the same way whatever the cursor does.
+    const shadeAngle = `${((Math.atan2(-L[0], L[1]) * 180) / Math.PI).toFixed(0)}deg`;
+    const glowX = `${(-L[0] * 18).toFixed(1)}px`;
+    const glowY = `${(-L[1] * 18).toFixed(1)}px`;
+    // How far (in % of the logo) the reflection slides per unit of the half-vector.
+    const SPREAD = 95;
+
     function apply() {
         raf = 0;
         if (!outer) return;
         // Cursor on the right edge -> right side dips away (rotateY positive), top -> top dips away.
-        outer.style.setProperty("--ry", `${((px - 0.5) * 2 * maxTilt).toFixed(2)}deg`);
-        outer.style.setProperty("--rx", `${((0.5 - py) * 2 * maxTilt).toFixed(2)}deg`);
-        outer.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
-        outer.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
-        // Shadow falls opposite the cursor, as if lit from where it points.
-        outer.style.setProperty("--sx", `${((0.5 - px) * 24).toFixed(1)}px`);
-        outer.style.setProperty("--sy", `${((0.5 - py) * 24).toFixed(1)}px`);
+        const ry = (px - 0.5) * 2 * maxTilt;
+        const rx = (0.5 - py) * 2 * maxTilt;
+        outer.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+        outer.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+
+        const a = (rx * Math.PI) / 180;
+        const b = (ry * Math.PI) / 180;
+        const [ca, sa, cb, sb] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)];
+
+        // The face's normal after rotateX(rx) rotateY(ry); how squarely it
+        // faces the light, compared with lying flat, sets the shading.
+        const n = [sb, -cb * sa, cb * ca];
+        const facing = n[0] * L[0] + n[1] * L[1] + n[2] * L[2] - L[2];
+        outer.style.setProperty("--shade", Math.min(1, Math.max(0, 0.35 - facing * 2.6)).toFixed(3));
+        outer.style.setProperty("--lit", Math.min(1, Math.max(0.25, 0.7 + facing * 2)).toFixed(3));
+
+        // The half-vector seen from the face's own frame (the inverse rotation):
+        // tilt the face one way and the reflection slides the other way across it.
+        const y1 = H[1] * ca + H[2] * sa;
+        const z1 = -H[1] * sa + H[2] * ca;
+        const hx = H[0] * cb - z1 * sb;
+        outer.style.setProperty("--gx", `${(50 + hx * SPREAD).toFixed(1)}%`);
+        outer.style.setProperty("--gy", `${(50 + y1 * SPREAD).toFixed(1)}%`);
     }
 
     function schedule() {
@@ -68,7 +107,7 @@
     bind:this={outer}
     on:pointermove={onMove}
     on:pointerleave={onLeave}
-    style="--mask: url('{src}')"
+    style="--mask: url('{src}'); --shade-angle: {shadeAngle}; --glow-x: {glowX}; --glow-y: {glowY}"
 >
     <div class="tilt">
         <img {src} {alt} {width} {height} draggable="false" />
@@ -83,10 +122,10 @@
         pointer-events: auto;
         --rx: 0deg;
         --ry: 0deg;
-        --mx: 50%;
-        --my: 50%;
-        --sx: 0px;
-        --sy: 0px;
+        --gx: 50%;
+        --gy: 50%;
+        --shade: 0;
+        --lit: 1;
     }
 
     .tilt {
@@ -122,28 +161,29 @@
     }
 
     // The stag is mostly white, which a highlight can't brighten, so the 3D
-    // read comes from darkening the side facing away from the cursor.
+    // read comes from darkening the side away from the light, more strongly
+    // as the face turns away from it.
     .shade {
         mix-blend-mode: multiply;
-        background: radial-gradient(
-            circle at var(--mx) var(--my),
-            rgba(0, 0, 0, 0) 25%,
-            rgba(20, 40, 20, 0.22) 75%,
-            rgba(20, 40, 20, 0.35) 110%
+        background: linear-gradient(
+            var(--shade-angle),
+            rgba(20, 40, 20, 0) 15%,
+            rgba(20, 40, 20, 0.3) 70%,
+            rgba(20, 40, 20, 0.45) 100%
         );
     }
 
-    // Highlight under the cursor plus a diagonal sheen; shows on the antlers
-    // and outlines.
+    // The light's reflection plus a diagonal sheen through it; shows on the
+    // antlers and outlines, and slides as the face tilts.
     .gleam {
         mix-blend-mode: screen;
         background:
-            radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.14) 25%, rgba(255, 255, 255, 0) 50%),
+            radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.14) 25%, rgba(255, 255, 255, 0) 50%),
             linear-gradient(
                 115deg,
-                rgba(255, 255, 255, 0) calc(var(--mx) - 25%),
-                rgba(255, 255, 255, 0.22) var(--mx),
-                rgba(255, 255, 255, 0) calc(var(--mx) + 25%)
+                rgba(255, 255, 255, 0) calc(var(--gx) - 25%),
+                rgba(255, 255, 255, 0.22) var(--gx),
+                rgba(255, 255, 255, 0) calc(var(--gx) + 25%)
             );
     }
 
@@ -151,11 +191,17 @@
         .active .tilt {
             transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.04);
             transition: transform 0.08s linear, filter 0.5s ease;
-            filter: drop-shadow(var(--sx) var(--sy) 14px rgba(0, 224, 0, 0.35));
+            filter: drop-shadow(var(--glow-x) var(--glow-y) 14px rgba(0, 224, 0, 0.35));
         }
         .active .shade,
         .active .gleam {
-            opacity: 1;
+            transition: opacity 0.12s linear;
+        }
+        .active .shade {
+            opacity: var(--shade);
+        }
+        .active .gleam {
+            opacity: var(--lit);
         }
     }
 </style>

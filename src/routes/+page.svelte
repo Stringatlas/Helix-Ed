@@ -240,7 +240,7 @@
     .hero {
         position: relative;
         overflow: hidden;
-        padding: 64px 6% 72px;
+        padding: 100px 6% 108px;
         background: $dk-hero-bg;
 
         @media (max-width: $mobile-width) {
@@ -274,7 +274,7 @@
 
     .art :global(.stag) {
         position: relative;
-        width: 240px;
+        width: 300px;
         height: auto;
         opacity: 0.9;
         filter: drop-shadow(0 0 24px rgba(0, 224, 0, 0.35));
