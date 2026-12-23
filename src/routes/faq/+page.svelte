@@ -20,7 +20,7 @@
             id: "g1",
             title: "Teams & registration",
             icon: "team" as const,
-            match: /people|per team|have a team|teams can|too late|sign up|registration fee|science olympiad|grades 6|captain|mentor|consent|release form/i,
+            match: /people|per team|have a team|teams can|too late|sign up|registration fee|grades 6|captain|mentor|consent|release form/i,
         },
         { id: "g2", title: "Prizes & divisions", icon: "medal" as const, match: /prize|mixed|division/i },
         { id: "g3", title: "Workshops", icon: "calendar" as const, match: /workshop/i },

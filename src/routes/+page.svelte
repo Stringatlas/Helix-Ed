@@ -8,6 +8,11 @@
     import { newTabAttrs } from "$lib/util";
     import Icon from "$lib/components/faq/Icon.svelte";
     import { registrationOpen, parseDeadline } from "$lib/registration";
+    import HowItWorks from "$lib/components/home/HowItWorks.svelte";
+    import WhatIsBioBrawl from "$lib/components/home/WhatIsBioBrawl.svelte";
+    import type { PageData } from "./$types";
+
+    export let data: PageData;
 
     // Fallback used when the event has no guestSpeakers field.
     const FALLBACK_GUEST_SPEAKERS = {
@@ -96,8 +101,8 @@
 </script>
 
 <Seo
-    title="BioBrawl 2027: Register for the Online Biology Competition | HelixEd"
-    description="Register your team by Jan 9, 2027, 11:59 PM PT. $10 per team, refunded when you finish both rounds. No team yet? We'll match you with teammates."
+    title="BioBrawl: Online Biology Competition for Middle & High School Teams"
+    description="Online biology competition for grades 6–12. Teams of 3–5 play a buzzer round and pitch a biotech investment case. Over $2,500 in prizes. Register by Jan 9, 2027."
     path="/"
 />
 
@@ -111,7 +116,10 @@
         </div>
         <div class="hero-inner">
             <div class="hero-copy">
-                <h1>{ev ? `Register for ${eventName}` : "Registration"}</h1>
+                <h1>Know the biology. <span class="hl">Make the call.</span></h1>
+                <p class="lede">
+                    A buzzer round, plus a <strong>biotech investment case</strong>.
+                </p>
 
                 {#if link && open}
                     <div class="cta-row">
@@ -132,6 +140,11 @@
 
     <svelte:fragment slot="over">
     {#if ev}
+        <HowItWorks
+            title="Buzzer round meets biotech investment case"
+            intro="No other competition for middle and high schoolers has both."
+        />
+
         <section class="cards">
             <div class="two">
                 <div class="stack">
@@ -201,6 +214,8 @@
                 {/if}
             </div>
         </section>
+
+        <WhatIsBioBrawl resultYears={data.resultYears} />
 
         <section class="before">
             <div class="before-inner">
@@ -330,6 +345,27 @@
 
         @media (max-width: $mobile-width) {
             font-size: 32px;
+        }
+    }
+
+    .hl {
+        display: block;
+        color: $dk-accent;
+    }
+
+    .lede {
+        margin: 0;
+        max-width: 620px;
+        font-size: 19px;
+        line-height: 1.55;
+        color: $dk-body;
+
+        strong {
+            color: $dk-accent;
+        }
+
+        @media (max-width: $mobile-width) {
+            font-size: 17px;
         }
     }
 
