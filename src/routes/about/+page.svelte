@@ -59,8 +59,8 @@
 </script>
 
 <Seo
-    title="What is BioBrawl? Online Biology Competition for Grades 6-12 | HelixEd"
-    description="Team biology competition on Zoom for grades 6-12. Buzzer round Jan 16, live presentation round Jan 22-24, 2027. Over $2,500 in prizes. Register by Jan 9."
+    title="About BioBrawl: Our Story, Workshops and Team | HelixEd"
+    description="Why university students built BioBrawl, the skills it teaches, the optional prep workshops, the schools that take part and the team behind it."
     path="/about"
     jsonLd={eventJsonLd}
 />

@@ -4,6 +4,10 @@
     import BuzzerRound from "$lib/components/icons/BuzzerRound.svelte";
     import BusinessSide from "$lib/components/icons/BusinessSide.svelte";
 
+    export let title = "How it works";
+    /** Optional line under the title. */
+    export let intro = "";
+
     const noYear = (s: string) =>
         s.replace(/,?\s*20\d\d/g, "").replace(/\./g, "").replace(/\s+to\s+/g, "–").trim();
 
@@ -31,7 +35,8 @@
 </script>
 
 <section id="how" class="how">
-    <h2>How it works</h2>
+    <h2>{title}</h2>
+    {#if intro}<p class="intro">{intro}</p>{/if}
     <div class="grid">
         <article class="card" use:reveal>
             <div class="head">
@@ -72,6 +77,20 @@
     h2 {
         @include dk-section-title(center);
         margin-bottom: 16px;
+    }
+
+    .intro {
+        max-width: 640px;
+        margin: 0 auto 36px;
+        font-size: 19px;
+        line-height: 1.55;
+        text-align: center;
+        color: $dk-body;
+
+        @media (max-width: $mobile-width) {
+            font-size: 17px;
+            margin-bottom: 28px;
+        }
     }
 
     .grid {
