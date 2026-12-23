@@ -6,6 +6,9 @@
 
     const origin = 'https://biobrawl.helix-ed.org';
     const siteName = 'BioBrawl by HelixEd';
+    // 1200x630 preview shown when a link is shared.
+    const image = origin + '/images/biobrawl-share.jpg';
+    const imageAlt = 'BioBrawl, an online biology competition for grades 6–12: Know the biology. Make the call.';
 
     $: url = origin + path;
     $: jsonLdTag = jsonLd
@@ -24,9 +27,14 @@
     <meta property="og:url" content={url} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
     {#if jsonLdTag}
         {@html jsonLdTag}
     {/if}
