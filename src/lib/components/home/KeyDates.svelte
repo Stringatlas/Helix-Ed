@@ -1,6 +1,5 @@
 <script lang="ts">
     import { currentEvent } from "$lib/stores/stores";
-    import { reveal } from "$lib/actions/reveal";
 
     type Row = { date: string; title: string; sub: string };
 
@@ -46,16 +45,16 @@
 
 <section id="dates" class="dates">
     <div class="wrap">
-        <div class="intro" use:reveal>
+        <div class="intro">
             <p class="eyebrow">Key dates</p>
             <h2>{ev?.name ?? "BioBrawl"} schedule</h2>
             <p class="text">The ${fee} team deposit is refunded once your team finishes both rounds.</p>
             {#if rules}
-                <a class="more" href={rules} rel="noopener noreferrer" target="_blank">Read the full rules →</a>
+                <a class="more" href={rules} rel="noopener noreferrer" target="_blank">Read the full rules</a>
             {/if}
         </div>
         {#if rows.length}
-            <ol class="list" use:reveal={{ delay: 80 }}>
+            <ol class="list">
                 {#each rows as row}
                     <li>
                         <span class="when">{row.date}</span>

@@ -1,7 +1,7 @@
 <script lang="ts">
     import TiltLogo from "$lib/components/TiltLogo.svelte";
+    import DitherLight from "$lib/components/DitherLight.svelte";
     import { currentEvent } from "$lib/stores/stores";
-    import { reveal } from "$lib/actions/reveal";
     import { registrationOpen, registerHref } from "$lib/registration";
     import { newTabAttrs } from "$lib/util";
 
@@ -15,23 +15,21 @@
         event?.teamSize ? `teams of ${event.teamSize}` : "",
         "fully online",
         event?.registrationFee != null ? `$${event.registrationFee} deposit, refunded` : "",
-    ]
-        .filter(Boolean)
-        .join(" · ");
+    ].filter(Boolean);
 </script>
 
 <section class="final">
-    <div class="band" use:reveal>
-        <div class="glow" aria-hidden="true"></div>
+    <div class="band">
+        <DitherLight behind=".stag" />
         <TiltLogo class="stag" src="/images/biobrawl-stag.webp" width={96} height={98} />
         {#if isOpen}
             <h2>Registration closes {deadline}</h2>
-            <p>{facts}</p>
-            <a class="cta" href={$registerHref} {...newTabAttrs($registerHref)}>Register your team <span class="arrow">→</span></a>
+            <p class="facts">{#each facts as fact}<span>{fact}</span>{/each}</p>
+            <a class="cta" href={$registerHref} {...newTabAttrs($registerHref)}>Register your team</a>
         {:else}
             <h2>Registration for {event?.name ?? "BioBrawl"} is closed</h2>
-            <p>{facts}</p>
-            <a class="cta" href="/">Learn more <span class="arrow">→</span></a>
+            <p class="facts">{#each facts as fact}<span>{fact}</span>{/each}</p>
+            <a class="cta" href="/">Learn more</a>
         {/if}
     </div>
 </section>
@@ -54,26 +52,10 @@
         margin: 0 auto;
         padding: 56px 32px;
         text-align: center;
-        background: radial-gradient(circle at 50% 0%, $dk-forest 0%, $dk-forest-deep 70%);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        background: $dk-forest-deep; // flat: the light is DitherLight's
 
         @media (max-width: $mobile-width) {
             padding: 40px 20px;
-        }
-    }
-
-    .glow {
-        position: absolute;
-        top: -40%;
-        left: 50%;
-        width: 70%;
-        height: 80%;
-        transform: translateX(-50%);
-        background: radial-gradient(circle, rgba(0, 224, 0, 0.25) 0%, transparent 70%);
-        pointer-events: none;
-
-        @media (prefers-reduced-motion: no-preference) {
-            animation: glow 7s ease-in-out infinite;
         }
     }
 
@@ -82,10 +64,6 @@
         width: 96px;
         height: auto;
         margin-bottom: 12px;
-
-        @media (prefers-reduced-motion: no-preference) {
-            animation: stagFloat 6s ease-in-out infinite;
-        }
     }
 
     h2,
@@ -105,6 +83,13 @@
         color: $dk-muted;
     }
 
+    .facts {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 20px;
+    }
+
     .cta {
         @include dk-cta(large);
 
@@ -116,28 +101,6 @@
         &:focus-visible {
             outline: 3px solid $dk-text;
             outline-offset: 3px;
-        }
-    }
-
-    @keyframes glow {
-        0%,
-        100% {
-            opacity: 0.75;
-            transform: translateX(-50%) scale(1);
-        }
-        50% {
-            opacity: 1;
-            transform: translateX(-50%) scale(1.08);
-        }
-    }
-
-    @keyframes stagFloat {
-        0%,
-        100% {
-            transform: translateY(0);
-        }
-        50% {
-            transform: translateY(-10px);
         }
     }
 </style>

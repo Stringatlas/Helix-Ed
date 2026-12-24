@@ -1,12 +1,13 @@
 <script lang="ts">
     import { currentEvent } from "$lib/stores/stores";
-    import { reveal } from "$lib/actions/reveal";
-    import BuzzerRound from "$lib/components/icons/BuzzerRound.svelte";
-    import BusinessSide from "$lib/components/icons/BusinessSide.svelte";
+    import DitherMotif from "$lib/components/DitherMotif.svelte";
 
     export let title = "How it works";
     /** Optional line under the title. */
     export let intro = "";
+
+    // The card under the cursor or a finger moves faster.
+    let lively = "";
 
     const noYear = (s: string) =>
         s.replace(/,?\s*20\d\d/g, "").replace(/\./g, "").replace(/\s+to\s+/g, "–").trim();
@@ -29,8 +30,10 @@
     }
     $: buzzerChip = dayChip($currentEvent?.date) ?? (buzzer?.when ? noYear(buzzer.when) : "Saturday, Jan 16");
     $: caseChip = pitch?.when
-        ? `${caseOut?.when ? `Case out ${noYear(caseOut.when)} · ` : ""}Pitch ${noYear(pitch.when)}`
-        : "Case out Jan 9 · Pitch Jan 22–24";
+        ? caseOut?.when
+            ? `Case out ${noYear(caseOut.when)}, pitch ${noYear(pitch.when)}`
+            : `Pitch ${noYear(pitch.when)}`
+        : "Case out Jan 9, pitch Jan 22–24";
 
 </script>
 
@@ -38,25 +41,17 @@
     <h2>{title}</h2>
     {#if intro}<p class="intro">{intro}</p>{/if}
     <div class="grid">
-        <article class="card" use:reveal>
-            <div class="head">
-                <div class="tile"><BuzzerRound size={38} /></div>
-                <div>
-                    <p class="chip">{buzzerChip}</p>
-                    <h3>Buzzer round</h3>
-                </div>
-            </div>
+        <article class="card" on:pointerenter={() => (lively = "buzzer")} on:pointerleave={() => (lively = "")}>
+            <div class="picture"><DitherMotif picture="buzzer" color="#26d446" lively={lively === "buzzer"} /></div>
+            <p class="chip">{buzzerChip}</p>
+            <h3>Buzzer round</h3>
             <p class="body"><strong class="hi">Science Bowl-style</strong> toss-ups and bonuses across the <strong>life sciences</strong>.</p>
             <p class="note">Try a practice match at the optional <strong>Science Day</strong> workshop.</p>
         </article>
-        <article class="card" use:reveal={{ delay: 80 }}>
-            <div class="head">
-                <div class="tile"><BusinessSide size={38} /></div>
-                <div>
-                    <p class="chip">{caseChip}</p>
-                    <h3>Biotech investment case</h3>
-                </div>
-            </div>
+        <article class="card" on:pointerenter={() => (lively = "price")} on:pointerleave={() => (lively = "")}>
+            <div class="picture"><DitherMotif picture="price" color="#26d446" lively={lively === "price"} /></div>
+            <p class="chip">{caseChip}</p>
+            <h3>Biotech investment case</h3>
             <ul class="steps">
                 <li><span class="ck"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><polyline points="40 144 96 200 224 72" /></svg></span><span>Get a <strong>real biotech case</strong> and data</span></li>
                 <li><span class="ck"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><polyline points="40 144 96 200 224 72" /></svg></span><span>Build an <strong class="hi">investment recommendation</strong></span></li>
@@ -108,32 +103,26 @@
 
     .card {
         @include dk-card;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-        padding: 40px;
+        box-shadow: 0 8px 24px rgba(1, 14, 5, 0.35);
+        overflow: hidden;
+        padding: 0 40px 40px;
 
         @media (max-width: $mobile-width) {
-            padding: 24px;
+            padding: 0 24px 24px;
         }
     }
 
-    .head {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        margin-bottom: 20px;
-    }
+    .picture {
+        position: relative;
+        height: 170px;
+        margin: 0 -40px 28px;
+        overflow: hidden;
+        background: $dk-forest-deep;
 
-    .tile {
-        width: 72px;
-        height: 72px;
-        flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 20px;
-        background: rgba(0, 224, 0, 0.1);
-        border: 1px solid rgba(0, 224, 0, 0.35);
-        color: $dk-accent;
+        @media (max-width: $mobile-width) {
+            height: 140px;
+            margin: 0 -24px 22px;
+        }
     }
 
     .chip {
@@ -144,7 +133,7 @@
     }
 
     h3 {
-        margin: 0;
+        margin: 0 0 18px;
         font-size: 26px;
         font-weight: 700;
         color: $dk-text;

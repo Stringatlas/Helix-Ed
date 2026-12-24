@@ -9,13 +9,13 @@
             <blockquote>
                 “A promising cancer therapy out of Berkeley had to halt its most promising trial. The science held up; the funding did not. Brilliant science is only half the story. Someone has to make the case for it.”
             </blockquote>
-            <figcaption><strong>Ivan Zhang</strong> · Founder, HelixEd &amp; BioBrawl</figcaption>
+            <figcaption><strong>Ivan Zhang</strong><br />Founder, HelixEd &amp; BioBrawl</figcaption>
         </figure>
         <figure use:reveal={{ delay: 80 }}>
             <blockquote>
                 “In high school, I thought biology was all a future doctor needed. College taught me otherwise. This is the experience I wish I had been given years earlier.”
             </blockquote>
-            <figcaption><strong>Angela Ling</strong> · BioBrawl organizer · Clinical research coordinator, UCSF</figcaption>
+            <figcaption><strong>Angela Ling</strong><br />BioBrawl organizer<br />Clinical research coordinator, UCSF</figcaption>
         </figure>
     </div>
 </section>
@@ -47,7 +47,7 @@
         & {
             margin: 0;
             border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 8px 24px rgba(1, 14, 5, 0.35);
             padding: 40px;
         }
 

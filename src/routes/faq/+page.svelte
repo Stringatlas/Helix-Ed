@@ -1,5 +1,6 @@
 <script lang="ts">
     import TiltLogo from "$lib/components/TiltLogo.svelte";
+    import DitherLight from "$lib/components/DitherLight.svelte";
     import FaqCard from "$lib/components/FaqCard.svelte";
     import Icon from "$lib/components/faq/Icon.svelte";
     import ResourceCard from "$lib/components/register/ResourceCard.svelte";
@@ -75,8 +76,8 @@
 
 <div class="page">
     <section class="hero">
+        <DitherLight behind=".stag" />
         <div class="art" aria-hidden="true">
-            <div class="glow"></div>
             <TiltLogo class="stag" src="/images/biobrawl-stag.webp" width={480} height={488} />
         </div>
         <div class="hero-inner">
@@ -112,10 +113,10 @@
 
             <aside class="side">
                 {#if rules}
-                    <ResourceCard icon="doc" title="Full rules" text="Read about schedule, fees, prizes and rules" href={rules} cta="Information Document" wide />
+                    <ResourceCard title="Full rules" text="Read about schedule, fees, prizes and rules" href={rules} cta="Information Document" />
                 {/if}
                 {#if interest}
-                    <ResourceCard icon="adduser" title="No team yet?" text="We'll match you with teammates." href={interest} cta="Interest form" />
+                    <ResourceCard title="No team yet?" text="We'll match you with teammates." href={interest} cta="Interest form" />
                 {/if}
             </aside>
         </div>
@@ -124,7 +125,7 @@
 
 <style lang="scss">
     .page {
-        min-height: 100vh;
+        min-height: 100svh;
         font-family: Montserrat, sans-serif;
         color: $dk-body;
         background: $dk-page-bg;
@@ -134,7 +135,7 @@
         position: relative;
         overflow: hidden;
         padding: 96px 6%;
-        background: $dk-hero-bg;
+        background: $dk-forest-deep; // flat: the light is DitherLight's
 
         @media (max-width: $mobile-width) {
             padding: 56px 20px;
@@ -157,20 +158,11 @@
         }
     }
 
-    .glow {
-        position: absolute;
-        width: 110%;
-        height: 120%;
-        background: radial-gradient(circle at 50% 50%, rgba(0, 224, 0, 0.26) 0%, rgba(0, 255, 65, 0.1) 32%, transparent 70%);
-        filter: blur(45px);
-    }
-
     .art :global(.stag) {
         position: relative;
         width: 170px;
         height: auto;
         opacity: 0.9;
-        filter: drop-shadow(0 0 24px rgba(0, 224, 0, 0.35));
     }
 
     .hero-inner {

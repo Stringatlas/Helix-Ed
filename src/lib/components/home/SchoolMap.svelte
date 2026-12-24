@@ -480,7 +480,7 @@
                 }
                 // hub
                 cx.save(); cx.translate(H.x, H.y); cx.rotate(Math.PI / 4); cx.fillStyle = "#ffffff"; cx.fillRect(-5, -5, 10, 10); cx.restore();
-                cx.font = "600 12px " + FONT; cx.fillStyle = "#ffffff"; cx.textAlign = "right"; T("Berkeley, CA · HelixEd", H.x - 12, H.y + 4);
+                cx.font = "600 12px " + FONT; cx.fillStyle = "#ffffff"; cx.textAlign = "right"; T("HelixEd, Berkeley, CA", H.x - 12, H.y + 4);
             }
             // pins
             if (explore) drawExplore(c, cw, ch, now);
@@ -764,7 +764,7 @@
         border-radius: 12px;
         background: rgba(2, 16, 7, 0.92);
         border: 1px solid rgba(60, 255, 90, 0.45);
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+        box-shadow: 0 12px 28px rgba(1, 14, 5, 0.35);
         z-index: 4;
         animation: cardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 

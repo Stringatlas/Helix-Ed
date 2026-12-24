@@ -53,7 +53,7 @@
         // break any sticky element nested inside it.
         overflow: clip;
         border-top: 1px solid rgba(124, 252, 138, 0.22);
-        box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.55);
+        box-shadow: 0 -24px 60px rgba(1, 14, 5, 0.55);
     }
 
     .over:empty {
