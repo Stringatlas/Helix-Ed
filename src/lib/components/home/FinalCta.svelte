@@ -21,7 +21,7 @@
 <section class="final">
     <div class="band">
         <DitherLight behind=".stag" />
-        <TiltLogo class="stag" src="/images/biobrawl-stag.webp" width={96} height={98} />
+        <TiltLogo class="stag" src="/images/biobrawl-stag.webp" width={480} height={488} />
         {#if isOpen}
             <h2>Registration closes {deadline}</h2>
             <p class="facts">{#each facts as fact}<span>{fact}</span>{/each}</p>
@@ -61,9 +61,9 @@
 
     .band :global(.stag) {
         position: relative;
-        width: 96px;
+        width: 150px;
         height: auto;
-        margin-bottom: 12px;
+        margin: 0 auto 20px;
     }
 
     h2,

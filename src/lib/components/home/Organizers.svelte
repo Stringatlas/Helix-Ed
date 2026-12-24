@@ -123,6 +123,9 @@
     .chip {
         @include dk-card;
         @include dk-lift;
+        display: flex;
+        align-items: center;
+        gap: 14px;
         padding: 22px;
         color: $dk-text;
 
@@ -138,7 +141,7 @@
 
     .tile {
         display: inline-flex;
-        margin-bottom: 10px;
+        flex-shrink: 0;
         color: $dk-accent;
     }
 </style>
