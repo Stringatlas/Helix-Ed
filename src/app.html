@@ -6,9 +6,8 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
         
-        <!-- Preload critical fonts -->
-        <link rel="preload" href="%sveltekit.assets%/Inter.ttf" as="font" type="font/ttf" crossorigin>
-        <link rel="preload" href="%sveltekit.assets%/Montserrat.ttf" as="font" type="font/ttf" crossorigin>
+        <!-- Montserrat is the only font every page draws with; the others are fallbacks. -->
+        <link rel="preload" href="%sveltekit.assets%/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
         
 		%sveltekit.head%
         <style>

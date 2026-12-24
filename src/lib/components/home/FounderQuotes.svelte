@@ -4,10 +4,14 @@
 
 <section>
     <h2>Why we built BioBrawl</h2>
+    <p class="intro">
+        We wanted a biology competition that goes past the textbook. BioBrawl pairs a fast biology buzzer round with a
+        biotech case competition, so middle and high school students practice the science, the business and the pitch.
+    </p>
     <div class="grid">
         <figure use:reveal>
             <blockquote>
-                “A promising cancer therapy out of Berkeley had to halt its most promising trial. The science held up; the funding did not. Brilliant science is only half the story. Someone has to make the case for it.”
+                “A cancer therapy out of Berkeley had to halt its most promising clinical trial. The science held up; the funding did not. That is why we built BioBrawl: a biology competition where students learn the science, then learn to make the case for it.”
             </blockquote>
             <figcaption><strong>Ivan Zhang</strong><br />Founder, HelixEd &amp; BioBrawl</figcaption>
         </figure>
@@ -29,8 +33,17 @@
         @include dk-section-title(center);
 
         & {
-            margin-bottom: 40px;
+            margin-bottom: 16px;
         }
+    }
+
+    .intro {
+        max-width: 720px;
+        margin: 0 auto 40px;
+        font-size: 18px;
+        line-height: 1.65;
+        text-align: center;
+        color: $dk-body;
     }
 
     .grid {

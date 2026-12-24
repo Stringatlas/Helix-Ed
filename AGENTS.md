@@ -84,6 +84,15 @@ repos, so a field the site reads must exist there (and be deployed) first.
 HelixEd About page: one grid with single-select filter chips (no tabs, no
 "All" chip), in `src/lib/components/about/TeamSection.svelte`.
 
+## SEO is ongoing work
+
+`docs/seo-plan.md` (on the `biobrawl` branch) is the plan and log for both
+sites. Google Search Console was set up on 2026-12-23. Before changing a title,
+description, heading or public page, read its working rules and the table of
+which page targets which search. Afterwards add a dated line to its log: what
+changed, what the numbers showed, what we learned. New public pages also go in
+`static/sitemap.xml`.
+
 ## Commands
 
 ```

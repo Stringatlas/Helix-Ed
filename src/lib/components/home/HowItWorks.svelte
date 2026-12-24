@@ -57,6 +57,7 @@
             </div>
             <p class="body"><strong class="hi">Science Bowl-style</strong> toss-ups and bonuses across the <strong>life sciences</strong>.</p>
             <p class="note">Try a practice match at the optional <strong>Science Day</strong> workshop.</p>
+            <a class="more" href="/practice">Try practice questions</a>
         </article>
         <article class="card" on:pointerenter={() => (lively = true)} on:pointerleave={() => (lively = false)}>
             <div class="picture"><CandleChart {lively} /></div>
@@ -75,6 +76,7 @@
             <p class="note">
                 Practice answering judges’ questions and checking AI summaries at the optional <strong>Business Day</strong> workshop.
             </p>
+            <a class="more" href="/biology-case-competition">See how the case works</a>
         </article>
     </div>
 </section>
@@ -232,6 +234,22 @@
             border-radius: 8px;
             background: rgba(60, 255, 90, 0.12);
             color: $dk-accent;
+        }
+    }
+
+    .more {
+        display: inline-block;
+        margin-top: 14px;
+        padding: 8px 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: $dk-accent;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+
+        &:focus-visible {
+            outline: 3px solid $dk-text;
+            outline-offset: 3px;
         }
     }
 
