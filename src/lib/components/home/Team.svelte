@@ -1,13 +1,7 @@
 <script lang="ts">
-    import { onMount } from "svelte";
-    import { loadTeam, type TeamGroup } from "$lib/team";
+    import type { TeamGroup } from "$lib/server/team";
 
     export let groups: TeamGroup[] = [];
-
-    // Client refetch so the section fills in even if the server load came back empty.
-    onMount(async () => {
-        if (!groups.length) groups = await loadTeam();
-    });
 </script>
 
 {#if groups.length}

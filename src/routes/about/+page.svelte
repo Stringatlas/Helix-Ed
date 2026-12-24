@@ -13,7 +13,7 @@
     import Team from "$lib/components/home/Team.svelte";
     import FinalCta from "$lib/components/home/FinalCta.svelte";
 
-    export let data: { team: import("$lib/team").TeamGroup[] };
+    export let data: { team: import("$lib/server/team").TeamGroup[] };
 
     const origin = "https://biobrawl.helix-ed.org";
     const online = {
