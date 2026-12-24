@@ -12,8 +12,8 @@
 </script>
 
 <Seo
-    title="Subject Not Found | Helix-Ed"
-    description="Helix-Ed does not currently offer classes in this subject."
+    title="Subject Not Found | HelixEd"
+    description="HelixEd does not currently offer classes in this subject."
     noindex
 />
 

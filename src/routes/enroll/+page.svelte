@@ -35,7 +35,7 @@
     $: shownClosed = sortedClosed.filter((c) => subject === null || subjectKey(c.subject) === subject);
 </script>
 
-<Seo title="Our Courses | Helix-Ed" description="Explore Helix-Ed's expertly crafted curriculum — interactive courses taught by instructors from top universities." />
+<Seo title="Our Courses | HelixEd" description="Explore HelixEd's expertly crafted curriculum — interactive courses taught by instructors from top universities." />
 
 <JsonLd data={{
     "@context": "https://schema.org",
@@ -48,7 +48,7 @@
             "@type": "Course",
             name: course.title,
             description: course.description,
-            provider: { "@type": "Organization", name: "Helix-Ed", url: "https://helix-ed.org/" },
+            provider: { "@type": "Organization", name: "HelixEd", url: "https://helix-ed.org/" },
         },
     })),
 }} />

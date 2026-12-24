@@ -17,8 +17,8 @@
 </script>
 
 <Seo
-    title={`${course.title}${course.season ? ` ${course.season}` : ""} | Helix-Ed`}
-    description={`${course.title} at Helix-Ed — ${course.description}`}
+    title={`${course.title}${course.season ? ` ${course.season}` : ""} | HelixEd`}
+    description={`${course.title} at HelixEd — ${course.description}`}
     image={course.posterUrl || "https://helix-ed.org/logo.png"}
 />
 
@@ -27,7 +27,7 @@
     "@type": "Course",
     name: course.title,
     description: course.description,
-    provider: { "@type": "Organization", name: "Helix-Ed", url: "https://helix-ed.org/" },
+    provider: { "@type": "Organization", name: "HelixEd", url: "https://helix-ed.org/" },
 }} />
 
 <CourseHero {course} />
