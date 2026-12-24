@@ -144,7 +144,7 @@ Rough token split: Opus ~35% (foundations, hero, assembly, review), Sonnet ~50% 
 
 Phases 0–2 are implemented in both trees and not committed. `npm run check` reports 0 errors in both, and both build.
 
-- **HelixEd** (`ui/frontend-refresh`): new homepage (`src/lib/components/home/*`, karyotype hero in `KaryotypeHero.svelte` + `src/lib/karyotype.js`), restyled Navbar/Footer, tokens in `global.scss`, `reveal` action, a reduced-motion guard in `+layout.svelte`, and 19 icon components plus `SubjectIcon`. 21 orphaned images/components deleted; attributions updated. The footer contact email was fixed (`helix-ed.org` → `helixed.org`, matching /contact).
+- **HelixEd** (`ui/frontend-refresh`): new homepage (`src/lib/components/home/*`, hero in `BlastocystHero.svelte` + `src/lib/blastocyst/`, which replaced the karyotype hero in Dec 2026), restyled Navbar/Footer, tokens in `global.scss`, `reveal` action, a reduced-motion guard in `+layout.svelte`, and 19 icon components plus `SubjectIcon`. 21 orphaned images/components deleted; attributions updated. The footer contact email was fixed (`helix-ed.org` → `helixed.org`, matching /contact).
 - **BioBrawl** (worktree `.claude/worktrees/biobrawl-2027-redesign`, branch `biobrawl-2027-redesign` off `biobrawl-2027-site-copy`): v2 Classic-Dark homepage (13 section components). The dark Navbar/Footer apply site-wide. Added `registration.closesAt` to `events.json`/types. The old page's "The details" block (prizes, eligibility, interest form, info doc) and the live-bracket section are kept as `Details.svelte` and `LiveBracket.svelte`.
 
 ### Known follow-ups

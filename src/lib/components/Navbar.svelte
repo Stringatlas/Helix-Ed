@@ -67,7 +67,7 @@
 
 <nav class:hidden={navHidden} bind:this={navEl} on:focusin={() => (navHidden = false)}>
     <div class="bar">
-        <a class="logo" href="/"><img src="/logo.png" alt="HelixEd logo" /></a>
+        <a class="logo" href="/"><img src="/logo.webp" alt="HelixEd logo" width="480" height="150" /></a>
 
         <button
             class="hamburger"
@@ -152,6 +152,7 @@
 
         img {
             height: 38px;
+            width: auto;
             display: block;
         }
     }

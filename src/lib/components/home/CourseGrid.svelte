@@ -40,7 +40,7 @@
                         <SubjectIcon subject={label} size={30} />
                     </span>
                     <h3>{label} <span class="arrow" aria-hidden="true">→</span></h3>
-                    <p>Intro course</p>
+                    <p>Online intro course</p>
                 </a>
             {/each}
         </div>

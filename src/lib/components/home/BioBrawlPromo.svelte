@@ -14,7 +14,7 @@
             <h2>{registrationOpen ? BIOBRAWL_PROMO.headline : `BioBrawl ${BIOBRAWL_PROMO.year}`}</h2>
             <p>{#each BIOBRAWL_PROMO.body as seg}{#if seg.em}<strong>{seg.t}</strong>{:else}{seg.t}{/if}{/each}</p>
             <div class="row">
-                <a class="bb-cta" href={BIOBRAWL_PROMO.url}>{registrationOpen ? "Details & registration" : "Learn about BioBrawl"} <span class="arrow">→</span></a>
+                <a class="bb-cta" href={BIOBRAWL_PROMO.url}>{registrationOpen ? "BioBrawl details & registration" : "Learn about BioBrawl"} <span class="arrow">→</span></a>
                 {#if registrationOpen}
                     <span class="note">{BIOBRAWL_PROMO.deadlineNote}</span>
                 {/if}
