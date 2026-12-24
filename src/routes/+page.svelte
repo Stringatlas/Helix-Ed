@@ -1,6 +1,6 @@
 <script lang="ts">
     // HelixEd home, 2026 redesign (UI-REDESIGN-PLAN.md Phase 2A).
-    import KaryotypeHero from "$lib/components/home/KaryotypeHero.svelte";
+    import BlastocystHero from "$lib/components/home/BlastocystHero.svelte";
     import BioBrawlPromo from "$lib/components/home/BioBrawlPromo.svelte";
     import ProgramCards from "$lib/components/home/ProgramCards.svelte";
     import CourseGrid from "$lib/components/home/CourseGrid.svelte";
@@ -16,7 +16,7 @@
 />
 
 <div class="home">
-    <KaryotypeHero />
+    <BlastocystHero />
     <BioBrawlPromo />
     <ProgramCards />
     <CourseGrid featuredSubjects={$page.data.uiCopy?.featuredSubjects ?? []} />
