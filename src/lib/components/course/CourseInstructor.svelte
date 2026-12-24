@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { Instructor } from "$lib/types";
-    import { capitalizeFirstLetter } from "$lib/util";
+    import { capitalizeFirstLetter, sanityImage } from "$lib/util";
 
     /** Name as listed on the course; `person` is the matching Sanity record, if any. */
     export let name: string;
@@ -22,7 +22,7 @@
 <div class="person">
     <div class="top">
         {#if person?.imageUrl}
-            <img src={person.imageUrl} alt={person.image?.alt ?? `${name} instructor portrait`} width="64" height="64" loading="lazy" />
+            <img src={sanityImage(person.imageUrl, 256)} alt={person.image?.alt ?? `${name} instructor portrait`} width="64" height="64" loading="lazy" />
         {:else}
             <div class="avatar" aria-hidden="true">{initials}</div>
         {/if}

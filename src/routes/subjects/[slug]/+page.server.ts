@@ -12,5 +12,5 @@ export const load: PageServerLoad = async ({ params }) => {
         throw error(404, `We do not currently offer classes in ${params.slug}`);
     }
 
-    throw redirect(302, `/classes/${course.slug}`);
+    throw redirect(302, `/classes/${encodeURIComponent(course.slug)}`);
 };

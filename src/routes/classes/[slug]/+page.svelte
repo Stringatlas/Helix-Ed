@@ -6,6 +6,8 @@
     import CourseHero from "$lib/components/course/CourseHero.svelte";
     import CourseDetails from "$lib/components/course/CourseDetails.svelte";
     import CourseSidebar from "$lib/components/course/CourseSidebar.svelte";
+    import { seoTitle, seoDescription } from "$lib/components/enroll/courseText";
+    import { sanityImage } from "$lib/util";
     import type { PageData } from "./$types";
 
     // The load function 404s an unknown slug (see +error.svelte), so course is always set.
@@ -17,9 +19,9 @@
 </script>
 
 <Seo
-    title={`${course.title}${course.season ? ` ${course.season}` : ""} | HelixEd`}
-    description={`${course.title} at HelixEd — ${course.description}`}
-    image={course.posterUrl || "https://helix-ed.org/logo.png"}
+    title={seoTitle(course)}
+    description={seoDescription(course)}
+    image={sanityImage(course.posterUrl, 1200) || "https://helix-ed.org/logo.png"}
 />
 
 <JsonLd data={{

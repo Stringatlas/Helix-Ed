@@ -13,7 +13,7 @@
     onMount(() => seedInstructors(data.instructors));
 </script>
 
-<Seo title="About Us | HelixEd" description="Learn about HelixEd's mission to bring academic excellence to every student through university-led education." />
+<Seo title="About Us: Mission, Story and Team | HelixEd" description="Learn about HelixEd's mission to bring academic excellence to every student through university-led education." />
 
 <main>
     <h1 class="sr-only">About HelixEd</h1>

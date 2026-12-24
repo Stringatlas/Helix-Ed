@@ -88,7 +88,7 @@
         program.group === "BioBrawl"
             ? { href: BIOBRAWL_PROMO.url, text: "About the BioBrawl competition" }
             : featuredSubjects.some((s) => s.toLowerCase() === subject)
-              ? { href: `/subjects/${subject}`, text: `See the ${subject} course` }
+              ? { href: `/subjects/${encodeURIComponent(subject)}`, text: `See the ${subject} course` }
               : { href: "/enroll", text: "See all summer courses" };
 
     // The control that was pressed disappears as the view changes. For keyboard

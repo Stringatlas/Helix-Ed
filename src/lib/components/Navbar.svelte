@@ -103,7 +103,7 @@
                     </button>
                     <ul id="subject-menu" class="dropdown-menu" class:active={isDropdownOpen}>
                         {#each featuredSubjects as subject}
-                            <li><a href={`/subjects/${subject.toLowerCase()}`} on:click={closeAll}>{capitalizeFirstLetter(subject)}</a></li>
+                            <li><a href={`/subjects/${encodeURIComponent(subject.toLowerCase())}`} on:click={closeAll}>{capitalizeFirstLetter(subject)}</a></li>
                         {/each}
                     </ul>
                 {/if}

@@ -31,7 +31,7 @@
             <div class="grid">
                 {#each featuredSubjects as s (s)}
                     {@const t = tintFor(s)}
-                    <a class="tile" href={`/subjects/${s.toLowerCase()}`}>
+                    <a class="tile" href={`/subjects/${encodeURIComponent(s.toLowerCase())}`}>
                         <span class="icon" style="background: {t.bg}; color: {t.fg}">
                             <SubjectIcon subject={s} size={32} />
                         </span>

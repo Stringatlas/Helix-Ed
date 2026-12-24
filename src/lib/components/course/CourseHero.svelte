@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { Course } from "$lib/types";
-    import { capitalizeFirstLetter } from "$lib/util";
+    import { capitalizeFirstLetter, sanityImage } from "$lib/util";
     import SubjectIcon from "$lib/components/icons/SubjectIcon.svelte";
     import CoursePageGlyph from "$lib/components/icons/CoursePageGlyph.svelte";
     import { tintFor } from "./subjectTints";
@@ -49,7 +49,7 @@
                 </div>
             </div>
             {#if course.posterUrl}
-                <img class="poster" src={course.posterUrl} alt={`${course.title} course poster`} />
+                <img class="poster" src={sanityImage(course.posterUrl, 640)} alt={`${course.title} course poster`} />
             {/if}
         </div>
     </div>

@@ -59,6 +59,24 @@ export function compactMeta(course: Course): string {
         .join(", ");
 }
 
+// Search result title, kept to about 60 characters.
+export function seoTitle(course: Course): string {
+    const season = course.season?.trim();
+    const rest = `${course.title} Class${season ? `, ${season}` : ""} | HelixEd`;
+    const full = `Online ${rest}`;
+    return full.length <= 60 ? full : rest;
+}
+
+// Meta description of at most 155 characters. Whole clauses are dropped, never cut.
+export function seoDescription(course: Course): string {
+    const grades = course.gradeLevel?.trim().match(/^grades?\s+(.+)$/i)?.[1];
+    const season = course.season?.trim();
+    const lead = [`Online ${course.title} course${grades ? ` for grades ${grades}` : ""}`, season].filter(Boolean).join(", ");
+    const status = `Registration is ${course.registrationOpen ? "open" : "closed"}.`;
+    const full = `${lead}, taught by university students. ${status}`;
+    return full.length <= 155 ? full : `${lead}. ${status}`;
+}
+
 const SUBJECT_ORDER = ["math", "physics", "chemistry", "biology", "economics", "computer science"];
 
 // Design order first, then any other subjects alphabetically.
