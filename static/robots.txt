@@ -1,4 +1,4 @@
-# robots.txt for Helix-Ed
+# robots.txt for HelixEd
 User-agent: *
 Allow: /
 

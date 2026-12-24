@@ -8,7 +8,7 @@
     import Seo from "$lib/components/Seo.svelte";
 </script>
 
-<Seo title="Recruiting | Helix-Ed" description="Join Helix-Ed's team — we're seeking passionate instructors, TAs, social media managers, and moderators." />
+<Seo title="Recruiting | HelixEd" description="Join HelixEd's team — we're seeking passionate instructors, TAs, social media managers, and moderators." />
 
 <RecruitingHero {applyUrl} />
 <OpenPositions />

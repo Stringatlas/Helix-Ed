@@ -5,8 +5,8 @@
 </script>
 
 <Seo
-    title="Course Not Found | Helix-Ed"
-    description="Sorry, we couldn't find that course at Helix-Ed."
+    title="Course Not Found | HelixEd"
+    description="Sorry, we couldn't find that course at HelixEd."
     noindex
 />
 

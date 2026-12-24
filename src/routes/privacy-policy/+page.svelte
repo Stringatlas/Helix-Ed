@@ -2,7 +2,7 @@
     import Seo from "$lib/components/Seo.svelte";
 </script>
 
-<Seo title="Privacy Policy | Helix-Ed" description="Helix-Ed's privacy policy — how we use Google Analytics and what data is collected." />
+<Seo title="Privacy Policy | HelixEd" description="HelixEd's privacy policy — how we use Google Analytics and what data is collected." />
 
 <div>
     <h1>Privacy Policy</h1>
@@ -10,7 +10,7 @@
     <p>Last updated: August 19, 2026</p>
 
     <p>
-        Helix-Ed ("we", "us", "our") uses Google Analytics to help us understand how
+        HelixEd ("we", "us", "our") uses Google Analytics to help us understand how
         visitors use our website. This page explains what data is collected and why.
     </p>
 
@@ -32,7 +32,7 @@
     <h2>How this data is used</h2>
     <p>
         This information helps us understand site traffic and usage patterns so we can
-        improve Helix-Ed. We do not sell this data.
+        improve HelixEd. We do not sell this data.
     </p>
 
     <h2>Third-party sharing</h2>
