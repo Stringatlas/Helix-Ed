@@ -2,14 +2,14 @@
     import type { Course } from "$lib/types";
     import SubjectIcon from "$lib/components/icons/SubjectIcon.svelte";
     import { tintFor, subjectLabel } from "./subjectTints";
-    import { summaryText, compactMeta } from "./courseText";
+    import { boldSegments, summaryText, compactMeta } from "./courseText";
 
     export let course: Course;
 
     $: tint = tintFor(course.subject);
     $: label = subjectLabel(course.subject);
     $: href = "/classes/" + encodeURIComponent(course.slug?.current ?? "");
-    $: summary = summaryText(course);
+    $: segments = boldSegments(summaryText(course));
     $: meta = compactMeta(course);
 </script>
 
@@ -23,7 +23,7 @@
             <h3><a {href}>{course.title}</a></h3>
         </div>
     </div>
-    {#if summary}<p class="desc">{summary}</p>{/if}
+    {#if segments.length}<p class="desc">{#each segments as seg}{#if seg.bold}<strong>{seg.text}</strong>{:else}{seg.text}{/if}{/each}</p>{/if}
     {#if meta}
         <p class="dates">
             <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="40" width="176" height="176" rx="8" /><path d="M176,24V56M80,24V56M40,88H216" /></svg>
