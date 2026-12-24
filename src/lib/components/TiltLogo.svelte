@@ -86,7 +86,8 @@
     }
 
     // A mouse tilts it by hovering; a finger by touching it and sliding around.
-    // A vertical swipe still scrolls the page, and the logo springs back.
+    // The finger moves only the logo, even once it has slid off the edge; the
+    // page scrolls from anywhere beside it.
     function onMove(e: PointerEvent) {
         if (!enabled) return;
         clearTimeout(settle);
@@ -95,6 +96,12 @@
         py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
         active = true;
         schedule();
+    }
+
+    // touch-action (below) stops the scroll in current browsers; this covers any
+    // that ignore it. Two fingers are left alone to zoom.
+    function holdPage(e: TouchEvent) {
+        if (enabled && e.touches.length === 1 && e.cancelable) e.preventDefault();
     }
 
     // A quick tap would be over before the tilt shows, so hold it for a moment.
@@ -117,6 +124,8 @@
     class="tl {className}"
     class:active
     bind:this={outer}
+    on:touchstart|nonpassive={holdPage}
+    on:touchmove|nonpassive={holdPage}
     on:pointerdown={onMove}
     on:pointermove={onMove}
     on:pointerleave={onLeave}
@@ -134,7 +143,6 @@
     .tl {
         display: block;
         pointer-events: auto;
-        touch-action: pan-y pinch-zoom;
         -webkit-touch-callout: none;
         -webkit-tap-highlight-color: transparent;
         --rx: 0deg;
@@ -206,6 +214,10 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
+        // Without this a finger scrolls the page and tilts the logo at once.
+        .tl {
+            touch-action: pinch-zoom;
+        }
         .active .tilt {
             transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.04);
             transition: transform 0.08s linear, filter 0.5s ease;
