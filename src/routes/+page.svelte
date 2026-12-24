@@ -1,5 +1,6 @@
 <script lang="ts">
     import TiltLogo from "$lib/components/TiltLogo.svelte";
+    import DitherLight from "$lib/components/DitherLight.svelte";
     import { currentEvent } from "$lib/stores/stores";
     import Seo from "$lib/components/Seo.svelte";
     import StickyStack from "$lib/components/StickyStack.svelte";
@@ -19,10 +20,10 @@
         status: "TBA",
         intro: "Speakers will be announced soon. Talks will cover:",
         topics: [
-            { icon: "flask", title: "Research", blurb: "What doing real science looks like" },
-            { icon: "college", title: "College", blurb: "Studying biology after high school" },
-            { icon: "briefcase", title: "Business & industry", blurb: "Careers in biotech, health and beyond" },
-        ] as { icon: "flask" | "college" | "briefcase"; title: string; blurb: string }[],
+            { title: "Research", blurb: "What doing real science looks like" },
+            { title: "College", blurb: "Studying biology after high school" },
+            { title: "Business & industry", blurb: "Careers in biotech, health and beyond" },
+        ],
     };
 
     const FALLBACK_PRIZE_TOTAL = "Over $2,500";
@@ -35,7 +36,6 @@
         intro: gs?.intro ?? FALLBACK_GUEST_SPEAKERS.intro,
         topics: (gs?.topics?.length
             ? gs.topics.map((t) => ({
-                  icon: (t.icon ?? "flask") as "flask" | "college" | "briefcase",
                   title: t.title ?? "",
                   blurb: t.blurb ?? "",
               }))
@@ -75,8 +75,8 @@
         .filter((i) => i?.label?.trim() && i?.when?.trim())
         .reduce<DateGroup[]>((acc, i) => {
             const { date, rest } = splitWhen(i.when!);
-            const note = i.note?.trim() ?? "";
-            const sub = [note ? note[0].toUpperCase() + note.slice(1) : "", rest].filter(Boolean).join(" · ");
+            const note = (i.note?.trim() ?? "").replace(/\s*·\s*/g, ", ");
+            const sub = [note ? note[0].toUpperCase() + note.slice(1) : "", rest].filter(Boolean).join(", ");
             const key = !/optional|sign-up/i.test(note);
             const last = acc[acc.length - 1];
             if (last && last.date === date) {
@@ -88,15 +88,15 @@
             return acc;
         }, []);
 
-    type Detail = { icon: "calendar" | "receipt" | "team" | "grad" | "video" | "trophy"; label: string; value: string };
+    type Detail = { label: string; value: string };
     let details: Detail[] = [];
     $: details = [
-        reg?.closes ? { icon: "calendar", label: "Deadline", value: short(reg.closes) } : null,
-        { icon: "receipt", label: "Cost", value: `$${fee} per team` },
-        ev?.teamSize ? { icon: "team", label: "Team size", value: `${ev.teamSize.replace("-", "–")} students` } : null,
-        ev?.grades ? { icon: "grad", label: "Grades", value: ev.grades.replace("-", "–") } : null,
-        ev?.location ? { icon: "video", label: "Location", value: ev.location } : null,
-        { icon: "trophy", label: "Prizes", value: prizeTotal },
+        reg?.closes ? { label: "Deadline", value: short(reg.closes) } : null,
+        { label: "Cost", value: `$${fee} per team` },
+        ev?.teamSize ? { label: "Team size", value: `${ev.teamSize.replace("-", "–")} students` } : null,
+        ev?.grades ? { label: "Grades", value: ev.grades.replace("-", "–") } : null,
+        ev?.location ? { label: "Location", value: ev.location } : null,
+        { label: "Prizes", value: prizeTotal },
     ].filter((d): d is Detail => d !== null);
 </script>
 
@@ -110,8 +110,8 @@
     <!-- The hero holds still while the registration details slide over it. -->
     <StickyStack>
     <section class="hero" slot="under">
+        <DitherLight behind=".stag" />
         <div class="art" aria-hidden="true">
-            <div class="glow"></div>
             <TiltLogo class="stag" src="/images/biobrawl-stag.webp" width={480} height={488} />
         </div>
         <div class="hero-inner">
@@ -123,9 +123,9 @@
 
                 {#if link && open}
                     <div class="cta-row">
-                        <a class="cta pulse" href={link} {...newTabAttrs(link)} aria-label="Register your team for {eventName}">
+                        <a class="cta" href={link} {...newTabAttrs(link)} aria-label="Register your team for {eventName}">
                             <Icon name="adduser" size={26} stroke={18} />
-                            Register your team <span class="arrow">→</span>
+                            Register your team
                         </a>
                     </div>
                 {/if}
@@ -153,11 +153,8 @@
                         <ul class="grid">
                             {#each details as d}
                                 <li>
-                                    <div class="tile"><Icon name={d.icon} /></div>
-                                    <div>
-                                        <p class="k">{d.label}</p>
-                                        <p class="v">{d.value}</p>
-                                    </div>
+                                    <p class="k">{d.label}</p>
+                                    <p class="v">{d.value}</p>
                                 </li>
                             {/each}
                         </ul>
@@ -168,7 +165,6 @@
 
                     <div class="panel speakers">
                         <div class="sp-head">
-                            <div class="tile"><Icon name="mic" /></div>
                             <h2>Guest speakers</h2>
                             <span class="badge">{guests.status}</span>
                         </div>
@@ -176,11 +172,8 @@
                         <ul class="topics" aria-label="Speaker topics">
                             {#each guests.topics as t}
                                 <li>
-                                    <div class="tile sm"><Icon name={t.icon} size={18} /></div>
-                                    <div>
-                                        <p class="tt">{t.title}</p>
-                                        <p class="tb">{t.blurb}</p>
-                                    </div>
+                                    <p class="tt">{t.title}</p>
+                                    <p class="tb">{t.blurb}</p>
                                 </li>
                             {/each}
                         </ul>
@@ -208,7 +201,7 @@
                             {/each}
                         </ol>
                         {#if ev?.year === 2027}
-                            <a class="agenda" href="/about#workshops">View the workshop agenda →</a>
+                            <a class="agenda" href="/about#workshops">View the workshop agenda</a>
                         {/if}
                     </div>
                 {/if}
@@ -222,13 +215,12 @@
                 <h2>Before you compete</h2>
                 <div class="bx-grid">
                     {#if ev.rules}
-                        <ResourceCard icon="doc" title="Full rules" text="Read about schedule, fees, prizes and rules" href={ev.rules} cta="Information Document" />
+                        <ResourceCard title="Full rules" text="Read about schedule, fees, prizes and rules" href={ev.rules} cta="Information Document" />
                     {/if}
-                    <ResourceCard icon="book" title="Questions? Read FAQs" text="Team rules, AI rules, prizes, etc." href="/faq" cta="Competition FAQ" />
+                    <ResourceCard title="Questions? Read FAQs" text="Team rules, AI rules, prizes, etc." href="/faq" cta="Competition FAQ" />
                     {#if reg?.interestForm}
                         <div class="bx-team">
                             <ResourceCard
-                                icon="adduser"
                                 title="No team yet?"
                                 text="Fill out the interest form and we will match you with teammates. Open to all students!"
                                 href={reg.interestForm}
@@ -246,7 +238,7 @@
 
 <style lang="scss">
     .page {
-        min-height: 100vh;
+        min-height: 100svh;
         font-family: Montserrat, sans-serif;
         color: $dk-body;
         background: $dk-page-bg;
@@ -256,7 +248,7 @@
         position: relative;
         overflow: hidden;
         padding: 100px 6% 108px;
-        background: $dk-hero-bg;
+        background: $dk-forest-deep; // flat: the light is DitherLight's
 
         @media (max-width: $mobile-width) {
             display: flex;
@@ -285,20 +277,10 @@
         }
     }
 
-    .glow {
-        position: absolute;
-        width: 110%;
-        height: 120%;
-        background: radial-gradient(circle at 50% 50%, rgba(0, 224, 0, 0.26) 0%, rgba(0, 255, 65, 0.1) 32%, transparent 70%);
-        filter: blur(45px);
-    }
-
     .art :global(.stag) {
         position: relative;
         width: 300px;
         height: auto;
-        opacity: 0.9;
-        filter: drop-shadow(0 0 24px rgba(0, 224, 0, 0.35));
 
         @media (max-width: $mobile-width) {
             width: 220px;
@@ -306,30 +288,14 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-        .glow {
-            animation: glow 7s ease-in-out infinite;
-        }
         .art :global(.stag) {
             animation: stagFloat 6s ease-in-out infinite;
         }
-        .pulse {
-            animation: pulse 2.4s ease-in-out infinite;
-        }
-    }
-
-    @keyframes glow {
-        0%, 100% { opacity: 0.75; transform: scale(1); }
-        50% { opacity: 1; transform: scale(1.08); }
     }
 
     @keyframes stagFloat {
         0%, 100% { transform: translateY(0); }
         50% { transform: translateY(-10px); }
-    }
-
-    @keyframes pulse {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(60, 255, 90, 0.55), 0 6px 22px rgba(0, 224, 0, 0.45); }
-        50% { box-shadow: 0 0 0 14px rgba(60, 255, 90, 0), 0 6px 30px rgba(0, 224, 0, 0.65); }
     }
 
     .hero-inner {
@@ -467,12 +433,6 @@
             grid-template-columns: 1fr;
         }
 
-        li {
-            display: flex;
-            gap: 14px;
-            align-items: center;
-        }
-
         p {
             margin: 0;
         }
@@ -487,7 +447,7 @@
         }
 
         .v {
-            font-size: 17px;
+            font-size: 22px;
             font-weight: 700;
             color: $dk-text;
         }
@@ -666,16 +626,13 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 8px;
 
         li {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 8px 14px;
-            border-radius: 14px;
-            background: rgba(0, 224, 0, 0.05);
-            border: 1px solid rgba(0, 224, 0, 0.2);
+            padding: 10px 0;
+        }
+
+        li + li {
+            border-top: 1px solid rgba(0, 224, 0, 0.2);
         }
 
         p {
@@ -692,12 +649,6 @@
             font-size: 14px;
             line-height: 1.4;
             color: $dk-muted;
-        }
-
-        .tile.sm {
-            width: 36px;
-            height: 36px;
-            border-radius: 12px;
         }
     }
 

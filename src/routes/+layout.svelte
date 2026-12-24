@@ -20,7 +20,7 @@
 
 <style lang="scss">
     .app-layout {
-        min-height: 100vh;
+        min-height: 100svh;
         display: flex;
         flex-direction: column;
     }

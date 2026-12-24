@@ -91,7 +91,7 @@
     }
 
     .label {
-        font-size: 11px;
+        font-size: 12px;
         color: #8fb89a;
     }
 

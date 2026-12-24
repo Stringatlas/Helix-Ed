@@ -1,6 +1,5 @@
 <script lang="ts">
     import { currentEvent } from "$lib/stores/stores";
-    import Icon from "$lib/components/faq/Icon.svelte";
 
     /** Years with a published results page, newest first. */
     export let resultYears: string[] = [];
@@ -32,15 +31,12 @@
             <p>
                 No finance background needed. If you don't have a team, we can match you with teammates.
             </p>
-            <a class="more" href="/about">Meet the team and see past schools →</a>
+            <a class="more" href="/about">Meet the team and see past schools</a>
         </div>
 
         <div class="cols">
             <div class="panel">
-                <div class="head">
-                    <div class="tile"><Icon name="flask" /></div>
-                    <h3>Biology topics</h3>
-                </div>
+                <h3>Biology topics</h3>
                 <ul>
                     {#each topics as topic}
                         <li>{topic}</li>
@@ -49,10 +45,7 @@
             </div>
 
             <div class="panel">
-                <div class="head">
-                    <div class="tile"><Icon name="medal" /></div>
-                    <h3>Divisions and prizes</h3>
-                </div>
+                <h3>Divisions and prizes</h3>
                 <ul>
                     <li><strong>Middle school:</strong> grades 6–8</li>
                     <li><strong>High school:</strong> grades 9–12, and mixed teams</li>
@@ -67,10 +60,7 @@
 
             {#if resultYears.length}
                 <div class="panel">
-                    <div class="head">
-                        <div class="tile"><Icon name="trophy" /></div>
-                        <h3>Past competitions</h3>
-                    </div>
+                    <h3>Past competitions</h3>
                     <ul>
                         {#each resultYears as year}
                             <li><a href="/results/{year}">BioBrawl {year} results</a></li>
@@ -129,40 +119,16 @@
     .cols {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-        gap: 24px;
+        gap: 32px;
     }
 
     .panel {
-        @include dk-card;
-        padding: 28px;
-
-        @media (max-width: $mobile-width) {
-            padding: 24px 20px;
-        }
-    }
-
-    .head {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        margin-bottom: 18px;
-    }
-
-    .tile {
-        width: 48px;
-        height: 48px;
-        flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 16px;
-        background: rgba(0, 224, 0, 0.1);
-        border: 1px solid rgba(0, 224, 0, 0.35);
-        color: $dk-accent;
+        border-top: 2px solid $dk-accent;
+        padding-top: 20px;
     }
 
     h3 {
-        margin: 0;
+        margin: 0 0 14px;
         font-size: 22px;
         font-weight: 700;
         color: $dk-text;

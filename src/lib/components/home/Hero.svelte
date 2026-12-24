@@ -11,7 +11,6 @@
 <section class="hero">
     <div class="main">
         <div class="art" aria-hidden="true">
-            <div class="glow"></div>
             <TiltLogo class="stag" src="/images/biobrawl-stag.webp" width={480} height={488} />
         </div>
         <div class="copy">
@@ -20,9 +19,9 @@
                 <span class="nb">in the <span class="hl">real world</span></span>
             </h1>
             {#if closed}
-                <a href="/" class="cta secondary">Registration info <span class="arrow">→</span></a>
+                <a href="/" class="cta secondary">Registration info</a>
             {:else}
-                <a href={$registerHref} {...newTabAttrs($registerHref)} class="cta pulse">Register now! <span class="arrow">→</span></a>
+                <a href={$registerHref} {...newTabAttrs($registerHref)} class="cta">Register now!</a>
             {/if}
             {#if closed}
                 <p class="line">Registration for {eventName} is closed</p>
@@ -42,7 +41,7 @@
         position: relative;
         overflow: hidden;
         padding: 16px 0 36px;
-        background: $dk-hero-bg;
+        background: $dk-forest-deep;
     }
 
     .main {
@@ -90,25 +89,10 @@
         }
     }
 
-    .glow {
-        position: absolute;
-        width: 110%;
-        height: 110%;
-        background: radial-gradient(
-            circle at 50% 50%,
-            rgba(0, 224, 0, 0.3) 0%,
-            rgba(0, 255, 65, 0.12) 32%,
-            rgba(0, 170, 0, 0.03) 62%,
-            transparent 75%
-        );
-        filter: blur(45px);
-    }
-
     .art :global(.stag) {
         position: relative;
         width: 380px;
         height: auto;
-        filter: drop-shadow(0 0 24px rgba(0, 224, 0, 0.35));
 
         @media (max-width: $mobile-width) {
             width: 190px;
@@ -224,37 +208,9 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-        .chev {
-            animation: chev 1.8s ease-in-out infinite;
-        }
-        .pulse {
-            animation: pulse 2.4s ease-in-out infinite;
-        }
-        .glow {
-            animation: glow 7s ease-in-out infinite;
-        }
         .art :global(.stag) {
             animation: stagFloat 6s ease-in-out infinite;
         }
-    }
-
-    @keyframes pulse {
-        0%, 100% {
-            box-shadow: 0 0 0 0 rgba(60, 255, 90, 0.55), 0 6px 22px rgba(0, 224, 0, 0.45);
-        }
-        50% {
-            box-shadow: 0 0 0 14px rgba(60, 255, 90, 0), 0 6px 30px rgba(0, 224, 0, 0.65);
-        }
-    }
-
-    @keyframes chev {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(8px); }
-    }
-
-    @keyframes glow {
-        0%, 100% { opacity: 0.75; transform: scale(1); }
-        50% { opacity: 1; transform: scale(1.08); }
     }
 
     @keyframes stagFloat {

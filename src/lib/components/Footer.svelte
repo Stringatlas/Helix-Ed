@@ -49,11 +49,11 @@
         </nav>
     </div>
     <p class="bottom">
-        Contact: <a href="mailto:{contactEmail}">{contactEmail}</a>
-        <span class="sep">·</span> &copy; {currentYear} HelixEd
-        <span class="sep">·</span> Website by <a href="https://github.com/Stringatlas" rel="noopener noreferrer" target="_blank">Kevin Zhang</a>
-        <span class="sep">·</span> <a href="https://helix-ed.org/privacy-policy" rel="noopener noreferrer" target="_blank">Privacy Policy</a>
-        <span class="sep">·</span> <a href="https://helix-ed.org/attributions" rel="noopener noreferrer" target="_blank">Attributions</a>
+        <span>Contact: <a href="mailto:{contactEmail}">{contactEmail}</a></span>
+        <span>&copy; {currentYear} HelixEd</span>
+        <span>Website by <a href="https://github.com/Stringatlas" rel="noopener noreferrer" target="_blank">Kevin Zhang</a></span>
+        <a href="https://helix-ed.org/privacy-policy" rel="noopener noreferrer" target="_blank">Privacy Policy</a>
+        <a href="https://helix-ed.org/attributions" rel="noopener noreferrer" target="_blank">Attributions</a>
     </p>
 </footer>
 
@@ -144,6 +144,9 @@
     }
 
     .bottom {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 20px;
         margin-top: 32px;
         margin-bottom: 0;
         padding-top: 20px;
@@ -151,9 +154,5 @@
         font-size: 13px;
         line-height: 1.8;
         color: $dk-muted;
-    }
-
-    .sep {
-        margin: 0 2px;
     }
 </style>

@@ -193,7 +193,7 @@
 
             <a class="nav-cta" href={registerHref} {...newTabAttrs(registerHref)} role="menuitem">
                 {#if registerOpen}
-                    Register for BioBrawl {$currentEvent?.year ?? ""} <span class="arrow" aria-hidden="true">→</span>
+                    Register for BioBrawl {$currentEvent?.year ?? ""}
                 {:else}
                     Registration info
                 {/if}
@@ -329,7 +329,7 @@
         backdrop-filter: blur(14px);
         border: 1px solid $dk-card-border;
         border-radius: $dk-radius-tile;
-        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        box-shadow: 0 18px 40px rgba(1, 14, 5, 0.45);
         padding: 8px 0;
         opacity: 0;
         visibility: hidden;
@@ -394,7 +394,7 @@
             border-bottom: 1px solid $dk-card-border;
             padding: 16px 20px 24px;
             gap: 0;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 18px 40px rgba(1, 14, 5, 0.45);
 
             &.active {
                 display: flex;

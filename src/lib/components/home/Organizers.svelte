@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { reveal } from "$lib/actions/reveal";
     import BuzzerRound from "$lib/components/icons/BuzzerRound.svelte";
     import PastResults from "$lib/components/icons/PastResults.svelte";
     import WhoRunsIt from "$lib/components/icons/WhoRunsIt.svelte";
@@ -15,17 +14,17 @@
 
 <section class="organizers">
     <div class="inner">
-        <div class="copy" use:reveal>
+        <div class="copy">
             <h2>Organized by university students</h2>
             <ul class="bullets">
-                <li><span class="ck"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><polyline points="40 144 96 200 224 72" /></svg></span><span>Mostly <strong>pre-med UC Berkeley</strong> students, including a <strong>UCSF clinical research coordinator</strong></span></li>
+                <li><span class="ck"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><polyline points="40 144 96 200 224 72" /></svg></span><span>Our team includes a <strong>UCSF clinical research coordinator</strong></span></li>
                 <li><span class="ck"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><polyline points="40 144 96 200 224 72" /></svg></span><span>The competition <strong class="hi">we wish we had</strong> in high school</span></li>
             </ul>
-            <a class="about" href="https://helix-ed.org/about-us">About HelixEd →</a>
+            <a class="about" href="https://helix-ed.org/about-us">About HelixEd</a>
         </div>
         <ul class="chips">
-            {#each chips as chip, i}
-                <li class="chip" use:reveal={{ delay: i * 80 }}>
+            {#each chips as chip}
+                <li class="chip">
                     <span class="tile"><svelte:component this={chip.icon} size={30} /></span>
                     <strong>{chip.label}</strong>
                 </li>
@@ -124,6 +123,9 @@
     .chip {
         @include dk-card;
         @include dk-lift;
+        display: flex;
+        align-items: center;
+        gap: 14px;
         padding: 22px;
         color: $dk-text;
 
@@ -134,7 +136,7 @@
 
     .tile {
         display: inline-flex;
-        margin-bottom: 10px;
+        flex-shrink: 0;
         color: $dk-accent;
     }
 </style>

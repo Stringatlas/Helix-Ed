@@ -1,13 +1,19 @@
 <script lang="ts">
     import { currentEvent } from "$lib/stores/stores";
-    import { reveal } from "$lib/actions/reveal";
     import BuzzerRound from "$lib/components/icons/BuzzerRound.svelte";
     import BusinessSide from "$lib/components/icons/BusinessSide.svelte";
+    import BuzzerButton from "$lib/components/BuzzerButton.svelte";
+    import CandleChart from "$lib/components/CandleChart.svelte";
 
     export let title = "How it works";
     /** Optional line under the title. */
     export let intro = "";
 
+    // The chart moves faster while its card is under the cursor.
+    let lively = false;
+
+    /** Keeps "Jan 22–24" on one line. */
+    const together = (s: string) => s.replace(/ /g, "\u00a0");
     const noYear = (s: string) =>
         s.replace(/,?\s*20\d\d/g, "").replace(/\./g, "").replace(/\s+to\s+/g, "–").trim();
 
@@ -29,8 +35,10 @@
     }
     $: buzzerChip = dayChip($currentEvent?.date) ?? (buzzer?.when ? noYear(buzzer.when) : "Saturday, Jan 16");
     $: caseChip = pitch?.when
-        ? `${caseOut?.when ? `Case out ${noYear(caseOut.when)} · ` : ""}Pitch ${noYear(pitch.when)}`
-        : "Case out Jan 9 · Pitch Jan 22–24";
+        ? caseOut?.when
+            ? `Case out ${together(noYear(caseOut.when))}, pitch ${together(noYear(pitch.when))}`
+            : `Pitch ${together(noYear(pitch.when))}`
+        : "Case out Jan\u00a09, pitch Jan\u00a022–24";
 
 </script>
 
@@ -38,7 +46,8 @@
     <h2>{title}</h2>
     {#if intro}<p class="intro">{intro}</p>{/if}
     <div class="grid">
-        <article class="card" use:reveal>
+        <article class="card">
+            <div class="picture"><BuzzerButton /></div>
             <div class="head">
                 <div class="tile"><BuzzerRound size={38} /></div>
                 <div>
@@ -49,7 +58,8 @@
             <p class="body"><strong class="hi">Science Bowl-style</strong> toss-ups and bonuses across the <strong>life sciences</strong>.</p>
             <p class="note">Try a practice match at the optional <strong>Science Day</strong> workshop.</p>
         </article>
-        <article class="card" use:reveal={{ delay: 80 }}>
+        <article class="card" on:pointerenter={() => (lively = true)} on:pointerleave={() => (lively = false)}>
+            <div class="picture"><CandleChart {lively} /></div>
             <div class="head">
                 <div class="tile"><BusinessSide size={38} /></div>
                 <div>
@@ -76,7 +86,15 @@
 
     h2 {
         @include dk-section-title(center);
-        margin-bottom: 16px;
+
+        & {
+            margin-bottom: 16px;
+        }
+
+        // The About page has no intro line under the heading.
+        &:has(+ .grid) {
+            margin-bottom: 36px;
+        }
     }
 
     .intro {
@@ -108,11 +126,25 @@
 
     .card {
         @include dk-card;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-        padding: 40px;
+        box-shadow: 0 8px 24px rgba(1, 14, 5, 0.35);
+        overflow: hidden;
+        padding: 0 40px 40px;
 
         @media (max-width: $mobile-width) {
-            padding: 24px;
+            padding: 0 24px 24px;
+        }
+    }
+
+    .picture {
+        position: relative;
+        height: 210px;
+        margin: 0 -40px 28px;
+        overflow: hidden;
+        background: $dk-forest-deep;
+
+        @media (max-width: $mobile-width) {
+            height: 200px;
+            margin: 0 -24px 22px;
         }
     }
 

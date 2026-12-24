@@ -43,7 +43,6 @@
 <div class="results-page">
     <section class="hero">
         <div class="art" aria-hidden="true">
-            <div class="glow"></div>
             <svg class="trophy" width="180" height="180" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M56,56V112a72,72,0,0,0,144,0V56Z"></path><line x1="96" y1="224" x2="160" y2="224"></line><line x1="128" y1="184" x2="128" y2="224"></line><path d="M200,128h8a32,32,0,0,0,32-32V80a8,8,0,0,0-8-8H200"></path><path d="M56,128H48A32,32,0,0,1,16,96V80a8,8,0,0,1,8-8H56"></path></svg>
         </div>
         <div class="hero-inner">
@@ -138,12 +137,12 @@
             {/if}
             <section aria-label="Participation" class="card participation">
                 <h2>Participation</h2>
-                <p>{snapshot.participation.teamsPlayed} teams played · {snapshot.participation.studentsPlayed} students played · {snapshot.participation.schools.length} schools · {snapshot.participation.statesRepresented} states</p>
-                <p>{snapshot.participation.teamsRegistered} teams registered · {snapshot.participation.studentsRostered} students rostered</p>
+                <p>{snapshot.participation.teamsPlayed} teams played, {snapshot.participation.studentsPlayed} students played, {snapshot.participation.schools.length} schools, {snapshot.participation.statesRepresented} states</p>
+                <p>{snapshot.participation.teamsRegistered} teams registered, {snapshot.participation.studentsRostered} students rostered</p>
                 <p>Schools: {snapshot.participation.schools.join(', ')}</p>
                 <p>States: {snapshot.participation.states.join(', ')}</p>
                 {#each snapshot.participation.divisionBreakdown as group}
-                    <p>{group.division}: {group.teams} teams · {group.students} students</p>
+                    <p>{group.division}: {group.teams} teams, {group.students} students</p>
                 {/each}
             </section>
             {#each snapshot.results.bracketData as division (division.division)}
@@ -153,7 +152,7 @@
                 <section aria-label="Individual awards" class="card">
                     <h2>Individual awards</h2>
                     <ul>{#each snapshot.individualAwards as award}
-                        <li>{award.recipient} · {award.team} · {award.division} · {award.scope}{award.category ? ` · ${award.category}` : ''}{award.coAward ? ' · Shared award' : ''}</li>
+                        <li>{award.recipient}, {award.team}, {award.division}, {award.scope}{award.category ? `, ${award.category}` : ''}{award.coAward ? ', Shared award' : ''}</li>
                     {/each}</ul>
                 </section>
             {/if}
@@ -186,7 +185,7 @@
         position: relative;
         overflow: hidden;
         padding: 56px 6%;
-        background: $dk-hero-bg;
+        background: $dk-forest-deep;
 
         @media (max-width: $mobile-width) {
             padding: 40px 20px;
@@ -210,30 +209,10 @@
         }
     }
 
-    .glow {
-        position: absolute;
-        width: 110%;
-        height: 120%;
-        background: radial-gradient(circle, rgba(0, 224, 0, 0.24) 0%, transparent 65%);
-        filter: blur(45px);
-    }
-
     .trophy {
         position: relative;
         color: $dk-accent;
         opacity: 0.85;
-        filter: drop-shadow(0 0 24px rgba(0, 224, 0, 0.4));
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-        .glow {
-            animation: glow 7s ease-in-out infinite;
-        }
-    }
-
-    @keyframes glow {
-        0%, 100% { opacity: 0.75; transform: scale(1); }
-        50% { opacity: 1; transform: scale(1.08); }
     }
 
     .hero-inner {

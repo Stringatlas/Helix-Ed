@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { reveal } from "$lib/actions/reveal";
 	import type { PublicPlace } from "$lib/public/types";
 
 	/** Merged legacy + snapshot archives from +page.server.ts, newest first. */
@@ -17,9 +16,9 @@
 	 * Replace with data as soon as it is available.
 	 */
 	const SUMMARY: Record<string, string> = {
-		"2026": "12 teams · 42 students · including a middle school team from Minnesota",
-		"2025": "14 teams · 57 students · separate middle and high school divisions · teams from California and Maryland",
-		"2024": "8 teams · about 35 students · 3 schools",
+		"2026": "12 teams, 42 students, including a middle school team from Minnesota",
+		"2025": "14 teams, 57 students, separate middle and high school divisions, teams from California and Maryland",
+		"2024": "8 teams, about 35 students, 3 schools",
 	};
 	/** School/state per `${year}:${team}`, from the design copy (not in the archives). */
 	const SCHOOL: Record<string, string> = {
@@ -43,7 +42,7 @@
 			d.places.map((p) => ({
 				label:
 					a.divisions.length > 1 || d.name !== "Overall"
-						? `${ordinal(p.rank)} · ${d.name}`
+						? `${ordinal(p.rank)}, ${d.name}`
 						: ordinal(p.rank),
 				team: p.team,
 				school: SCHOOL[`${a.eventID}:${p.team}`] ?? "",
@@ -103,8 +102,8 @@
 			>
 				{#if y.summary}<p class="summary">{y.summary}</p>{/if}
 				<ol class="places">
-					{#each y.places.slice(0, 5) as p, i}
-						<li class="place" use:reveal={{ delay: i * 60 }}>
+					{#each y.places.slice(0, 5) as p}
+						<li class="place">
 							<span class="label">{p.label}</span>
 							<strong class="team">{p.team}</strong>
 							{#if p.school}<span class="school">{p.school}</span>{/if}
@@ -116,7 +115,7 @@
 
 		{#if selected}
 			<p class="more">
-				<a href="/results/{selected}">Full results and brackets →</a>
+				<a href="/results/{selected}">Full results and brackets</a>
 			</p>
 		{/if}
 	</div>

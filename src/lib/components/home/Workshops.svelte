@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { reveal } from "$lib/actions/reveal";
 
     const days = [
         {
@@ -25,15 +24,15 @@
 
 <section id="workshops" class="workshops">
     <div class="intro">
-        <p class="eyebrow">Optional workshops · January 2–3, 2027</p>
+        <p class="eyebrow">Optional workshops, January 2–3, 2027</p>
         <h2>Learn the skills behind the competition</h2>
         <p class="sub">Join either day or both. All session times below are Pacific.</p>
-        <p class="time-note">Tentative schedule · Both days · 10:00 AM–12:00 PM PT <span aria-hidden="true">·</span> 1:00–3:00 PM ET</p>
+        <p class="time-note">Tentative schedule, both days<br />10:00 AM–12:00 PM PT (1:00–3:00 PM ET)</p>
     </div>
 
     <div class="days">
         {#each days as day, index}
-            <article class="day-card" use:reveal={{ delay: index * 100 }}>
+            <article class="day-card">
                 <header class="day-head">
                     <div><p class="day-label">Day {index + 1}</p><h3>{day.name}</h3></div>
                     <p class="date">{day.date}</p>
@@ -59,7 +58,6 @@
     h2 { @include dk-section-title(center); margin: 0 0 14px; }
     .sub { margin: 0 auto 18px; color: $dk-muted; font-size: 18px; line-height: 1.65; }
     .time-note { margin: 0; color: $dk-text; font-weight: 600; }
-    .time-note span { color: $dk-accent; padding: 0 5px; }
     .days { max-width: var(--content-max); margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
     .day-card { @include dk-card; padding: 30px; }
     .day-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,.1); }

@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { reveal } from "$lib/actions/reveal";
     import KnowIt from "$lib/components/icons/KnowIt.svelte";
     import Lightbulb from "$lib/components/icons/Lightbulb.svelte";
     import InvestmentCase from "$lib/components/icons/InvestmentCase.svelte";
@@ -28,12 +27,11 @@
 
 <section id="why">
     <div class="inner">
-        <p class="eyebrow">Why BioBrawl</p>
         <h2>Preparing the next generation of scientists</h2>
         <p class="intro">Three skills <strong>every scientist</strong> needs.</p>
         <div class="grid">
-            {#each steps as step, i}
-                <div class="card" use:reveal={{ delay: i * 80 }}>
+            {#each steps as step}
+                <div class="card">
                     <div class="head">
                         <div class="tile">
                             <svelte:component this={step.icon} size={30} />
@@ -56,10 +54,6 @@
     .inner {
         max-width: var(--content-max);
         margin: 0 auto;
-    }
-
-    .eyebrow {
-        @include dk-eyebrow;
     }
 
     h2 {
