@@ -1,6 +1,5 @@
 <script lang="ts">
     import TiltLogo from "$lib/components/TiltLogo.svelte";
-    import DitherLight from "$lib/components/DitherLight.svelte";
     import { currentEvent } from "$lib/stores/stores";
     import Seo from "$lib/components/Seo.svelte";
     import StickyStack from "$lib/components/StickyStack.svelte";
@@ -110,7 +109,6 @@
     <!-- The hero holds still while the registration details slide over it. -->
     <StickyStack>
     <section class="hero" slot="under">
-        <DitherLight behind=".stag" />
         <div class="art" aria-hidden="true">
             <TiltLogo class="stag" src="/images/biobrawl-stag.webp" width={480} height={488} />
         </div>
@@ -248,7 +246,7 @@
         position: relative;
         overflow: hidden;
         padding: 100px 6% 108px;
-        background: $dk-forest-deep; // flat: the light is DitherLight's
+        background: $dk-forest-deep;
 
         @media (max-width: $mobile-width) {
             display: flex;
