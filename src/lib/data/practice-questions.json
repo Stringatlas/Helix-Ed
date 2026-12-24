@@ -1,0 +1,491 @@
+[
+  {
+    "category": "Cell & Molecular Biology",
+    "year": 2024,
+    "tossup": {
+      "q": "During cytokinesis, what is the small groove that appears on the cell surface and contains the contractile ring?",
+      "a": "Cleavage furrow",
+      "why": "In animal cells, a ring of protein fibers tightens around the middle of the cell like a drawstring. The groove it makes is the cleavage furrow."
+    },
+    "bonus": {
+      "q": "Instead of a cleavage furrow, what do dividing plant cells have?",
+      "a": "Cell plate",
+      "why": "A plant cell has a stiff wall and cannot pinch in two. It builds a new partition, the cell plate, down the middle."
+    }
+  },
+  {
+    "category": "Cell & Molecular Biology",
+    "year": 2025,
+    "tossup": {
+      "q": "Which term refers to an enzyme without its necessary cofactor?",
+      "choices": [
+        {
+          "letter": "W",
+          "text": "Holoenzyme"
+        },
+        {
+          "letter": "X",
+          "text": "Apoenzyme"
+        },
+        {
+          "letter": "Y",
+          "text": "Isozyme"
+        },
+        {
+          "letter": "Z",
+          "text": "Prosthetic group"
+        }
+      ],
+      "a": "X",
+      "why": "An apoenzyme is the protein part alone, which cannot work yet. Once its cofactor joins, the complete and active enzyme is called a holoenzyme."
+    }
+  },
+  {
+    "category": "Cell & Molecular Biology",
+    "year": 2025,
+    "tossup": {
+      "q": "The fluid mosaic model of membrane structure was proposed by:",
+      "choices": [
+        {
+          "letter": "W",
+          "text": "Singer and Nicolson"
+        },
+        {
+          "letter": "X",
+          "text": "Watson and Crick"
+        },
+        {
+          "letter": "Y",
+          "text": "Davson and Danielli"
+        },
+        {
+          "letter": "Z",
+          "text": "Gorter and Grendel"
+        }
+      ],
+      "a": "W",
+      "why": "In 1972, Singer and Nicolson described the membrane as a fluid layer of lipids with proteins scattered in it that can move around."
+    }
+  },
+  {
+    "category": "Genetics & Evolution",
+    "year": 2025,
+    "tossup": {
+      "q": "Which of the following syndromes is caused by having one X chromosome and no second sex chromosome?",
+      "choices": [
+        {
+          "letter": "W",
+          "text": "Turner syndrome"
+        },
+        {
+          "letter": "X",
+          "text": "Coffin-Lowry syndrome"
+        },
+        {
+          "letter": "Y",
+          "text": "Klinefelter syndrome"
+        },
+        {
+          "letter": "Z",
+          "text": "Patau syndrome"
+        }
+      ],
+      "a": "W",
+      "why": "Most people have two sex chromosomes. People with Turner syndrome are female and have a single complete X chromosome in some or all of their cells."
+    }
+  },
+  {
+    "category": "Genetics & Evolution",
+    "year": 2025,
+    "tossup": {
+      "q": "Which of the following nitrogenous bases is NOT a pyrimidine?",
+      "choices": [
+        {
+          "letter": "W",
+          "text": "Adenine"
+        },
+        {
+          "letter": "X",
+          "text": "Cytosine"
+        },
+        {
+          "letter": "Y",
+          "text": "Uracil"
+        },
+        {
+          "letter": "Z",
+          "text": "Thymine"
+        }
+      ],
+      "a": "W",
+      "why": "Adenine is a purine, which has a two-ring structure. Cytosine, uracil and thymine are pyrimidines, which have one ring."
+    },
+    "bonus": {
+      "q": "In human cells, which of the following proteins reads DNA during transcription and adds the matching bases to form the complementary mRNA?",
+      "choices": [
+        {
+          "letter": "W",
+          "text": "DNA polymerase I"
+        },
+        {
+          "letter": "X",
+          "text": "RNA polymerase II"
+        },
+        {
+          "letter": "Y",
+          "text": "DNA helicase"
+        },
+        {
+          "letter": "Z",
+          "text": "RNA cleavage factor I"
+        }
+      ],
+      "a": "X",
+      "why": "RNA polymerase II is the enzyme that copies protein-coding genes into messenger RNA in cells with a nucleus."
+    }
+  },
+  {
+    "category": "Genetics & Evolution",
+    "year": 2025,
+    "tossup": {
+      "q": "Which of the following best describes the concept of punctuated equilibrium in the fossil record?",
+      "choices": [
+        {
+          "letter": "W",
+          "text": "Gradual, continuous change over time"
+        },
+        {
+          "letter": "X",
+          "text": "Rapid bursts of change followed by long periods of stasis"
+        },
+        {
+          "letter": "Y",
+          "text": "Constant rates of speciation and extinction"
+        },
+        {
+          "letter": "Z",
+          "text": "Directional selection towards a specific goal"
+        }
+      ],
+      "a": "X",
+      "why": "This idea says species often stay much the same for long stretches, then change quickly (in geological terms) over short periods."
+    }
+  },
+  {
+    "category": "Genetics & Evolution",
+    "year": 2025,
+    "tossup": {
+      "q": "The distribution of human babies' birth weight is likely a result of which of the following?",
+      "choices": [
+        {
+          "letter": "W",
+          "text": "Disruptive selection"
+        },
+        {
+          "letter": "X",
+          "text": "Stabilizing selection"
+        },
+        {
+          "letter": "Y",
+          "text": "R selection"
+        },
+        {
+          "letter": "Z",
+          "text": "Directional selection"
+        }
+      ],
+      "a": "X",
+      "why": "Very small and very large babies have historically been less likely to survive, so selection favors weights near the middle. That is stabilizing selection."
+    }
+  },
+  {
+    "category": "Ecology",
+    "year": 2024,
+    "tossup": {
+      "q": "What is the transition area between a river and a sea called?",
+      "a": "Estuary",
+      "why": "In an estuary, fresh water from a river mixes with salt water from the sea. These areas are rich nurseries for many animals."
+    }
+  },
+  {
+    "category": "Ecology",
+    "year": 2025,
+    "tossup": {
+      "q": "The IUCN Red List categorizes species based on their conservation status. Which of the following is NOT a category in the IUCN Red List?",
+      "choices": [
+        {
+          "letter": "W",
+          "text": "Critically Endangered"
+        },
+        {
+          "letter": "X",
+          "text": "Vulnerable"
+        },
+        {
+          "letter": "Y",
+          "text": "Near Threatened"
+        },
+        {
+          "letter": "Z",
+          "text": "Recovering"
+        }
+      ],
+      "a": "Z",
+      "why": "The Red List ranks extinction risk with categories such as Near Threatened, Vulnerable and Critically Endangered. \"Recovering\" is not one of them."
+    }
+  },
+  {
+    "category": "Ecology",
+    "year": 2025,
+    "tossup": {
+      "q": "What is the phenomenon where the crowns of trees avoid touching each other, forming a canopy with gaps?",
+      "a": "Crown shyness",
+      "why": "In some forests, neighboring treetops leave narrow channels between them. Scientists think branch damage from rubbing in the wind and sensing of shade both play a part."
+    }
+  },
+  {
+    "category": "Ecology",
+    "year": 2025,
+    "tossup": {
+      "q": "Which hypothesis best explains why invasive species often experience unchecked growth in new environments, particularly when they face fewer challenges from predators and parasites compared to native species?",
+      "a": "Enemy release hypothesis",
+      "why": "A species moved to a new place often leaves its usual predators, parasites and diseases behind, so its numbers can grow faster."
+    }
+  },
+  {
+    "category": "Human Biology",
+    "year": 2024,
+    "tossup": {
+      "q": "What is the passage that connects the middle ear and the pharynx to equalize the pressure between the middle ear and the atmosphere?",
+      "a": "Eustachian tube",
+      "accept": [
+        "Auditory tube",
+        "Pharyngotympanic tube"
+      ],
+      "why": "This tube runs from the middle ear to the throat. It opens when you swallow or yawn, which is why your ears \"pop\"."
+    },
+    "bonus": {
+      "q": "What is the opening from the middle ear to the inner ear that is sealed by a secondary tympanic membrane, allowing the fluid in the cochlea to move?",
+      "a": "Round window",
+      "why": "Fluid cannot be squeezed, so the round window bulges outward to give it room when sound pushes in at the oval window."
+    }
+  },
+  {
+    "category": "Human Biology",
+    "year": 2024,
+    "tossup": {
+      "q": "What are the patches of endocrine tissue located in the pancreas that contain alpha, beta, and delta cells?",
+      "a": "Islets of Langerhans",
+      "accept": [
+        "Pancreatic islets"
+      ],
+      "why": "These small clusters of cells release hormones into the blood. Alpha cells make glucagon and beta cells make insulin."
+    },
+    "bonus": {
+      "q": "What hormone inhibits both insulin and glucagon secretion and is secreted by delta cells?",
+      "a": "Somatostatin",
+      "why": "Somatostatin acts as a local brake, turning down the release of the other islet hormones."
+    }
+  },
+  {
+    "category": "Human Biology",
+    "year": 2024,
+    "tossup": {
+      "q": "Which tool is often found in a doctor's office to measure a patient's systolic and diastolic blood pressures?",
+      "a": "Sphygmomanometer",
+      "why": "A sphygmomanometer is the inflatable cuff and pressure gauge used to take blood pressure."
+    },
+    "bonus": {
+      "q": "What are the vibrations caused by high-velocity blood flow that can be heard through a stethoscope called?",
+      "a": "Korotkoff sounds",
+      "why": "As the cuff loosens, blood spurts through the squeezed artery and makes tapping sounds. When they start and stop marks the two pressure readings."
+    }
+  },
+  {
+    "category": "Human Biology",
+    "year": 2025,
+    "tossup": {
+      "q": "What disease is caused by the buildup of fatty deposits in the arteries, leading to reduced blood flow?",
+      "choices": [
+        {
+          "letter": "W",
+          "text": "Hemophilia"
+        },
+        {
+          "letter": "X",
+          "text": "Atherosclerosis"
+        },
+        {
+          "letter": "Y",
+          "text": "Anemia"
+        },
+        {
+          "letter": "Z",
+          "text": "Asthma"
+        }
+      ],
+      "a": "X",
+      "why": "In atherosclerosis, fatty plaques build up inside artery walls and narrow the space for blood."
+    },
+    "bonus": {
+      "q": "Which blood test would physicians look at to determine a patient's risk of atherosclerosis?",
+      "choices": [
+        {
+          "letter": "W",
+          "text": "Complete blood count"
+        },
+        {
+          "letter": "X",
+          "text": "Lipid panel"
+        },
+        {
+          "letter": "Y",
+          "text": "Blood glucose test"
+        },
+        {
+          "letter": "Z",
+          "text": "Hemoglobin A1c"
+        }
+      ],
+      "a": "X",
+      "why": "A lipid panel measures cholesterol and triglycerides. High LDL cholesterol raises the risk of plaque."
+    }
+  },
+  {
+    "category": "Animals",
+    "year": 2024,
+    "tossup": {
+      "q": "What is the specific form of communication between bees that indicates the direction and distance of a food source?",
+      "a": "Waggle dance",
+      "why": "A returning honeybee runs a figure-eight pattern. The angle of the waggle shows direction relative to the sun, and its length shows distance."
+    }
+  },
+  {
+    "category": "Animals",
+    "year": 2025,
+    "tossup": {
+      "q": "What type of nervous system is found in cnidarians like jellyfish?",
+      "choices": [
+        {
+          "letter": "W",
+          "text": "Central nervous system"
+        },
+        {
+          "letter": "X",
+          "text": "Nerve net"
+        },
+        {
+          "letter": "Y",
+          "text": "Ventral nerve cord"
+        },
+        {
+          "letter": "Z",
+          "text": "Dorsal nerve cord"
+        }
+      ],
+      "a": "X",
+      "why": "Jellyfish have no brain. Their nerve cells form a web spread through the body, called a nerve net."
+    }
+  },
+  {
+    "category": "Animals",
+    "year": 2025,
+    "tossup": {
+      "q": "Which feeding strategy involves consuming small particles of organic matter suspended in water?",
+      "choices": [
+        {
+          "letter": "W",
+          "text": "Filter feeding"
+        },
+        {
+          "letter": "X",
+          "text": "Substrate feeding"
+        },
+        {
+          "letter": "Y",
+          "text": "Fluid feeding"
+        },
+        {
+          "letter": "Z",
+          "text": "Bulk feeding"
+        }
+      ],
+      "a": "W",
+      "why": "Filter feeders, such as clams and baleen whales, strain tiny bits of food out of the water."
+    }
+  },
+  {
+    "category": "Plants",
+    "year": 2025,
+    "tossup": {
+      "q": "The process by which fruits disperse their seeds using wind is called:",
+      "choices": [
+        {
+          "letter": "W",
+          "text": "Zoochory"
+        },
+        {
+          "letter": "X",
+          "text": "Hydrochory"
+        },
+        {
+          "letter": "Y",
+          "text": "Anemochory"
+        },
+        {
+          "letter": "Z",
+          "text": "Autochory"
+        }
+      ],
+      "a": "Y",
+      "why": "Anemochory means spreading by wind, as with dandelion fluff or maple \"helicopters\"."
+    }
+  },
+  {
+    "category": "Plants",
+    "year": 2025,
+    "tossup": {
+      "q": "Which of the following is NOT a type of leaf venation pattern?",
+      "choices": [
+        {
+          "letter": "W",
+          "text": "Parallel"
+        },
+        {
+          "letter": "X",
+          "text": "Reticulate"
+        },
+        {
+          "letter": "Y",
+          "text": "Palmate"
+        },
+        {
+          "letter": "Z",
+          "text": "Bipinnate"
+        }
+      ],
+      "a": "Z",
+      "why": "Parallel, reticulate (net-like) and palmate describe how veins are arranged. Bipinnate describes a compound leaf whose leaflets are divided twice."
+    }
+  },
+  {
+    "category": "Plants",
+    "year": 2024,
+    "tossup": {
+      "q": "Epidermal cells undergo a special type of cell division to give rise to a guard cell. What is this division called?",
+      "a": "Asymmetric cell division",
+      "accept": [
+        "Asymmetrical cell division"
+      ],
+      "why": "The cell splits into two unequal daughters with different fates. One of them goes on to form the guard cells around a stoma."
+    },
+    "bonus": {
+      "q": "What is the term for the solution stored within the central vacuole of many plants?",
+      "a": "Cell sap",
+      "accept": [
+        "Vacuolar sap"
+      ],
+      "why": "The central vacuole holds a watery mix of salts, sugars and pigments. Its pressure helps keep the plant firm."
+    }
+  }
+]

@@ -36,7 +36,7 @@
 
 <Seo
     title="{(eventData?.name ?? 'BioBrawl').replace(/Bio Brawl/g, 'BioBrawl')} Results | BioBrawl by HelixEd"
-    description={`Results and participation record for ${eventData?.name ?? 'BioBrawl'}.`}
+    description={`Results and participation record for ${(eventData?.name ?? 'BioBrawl').replace(/Bio Brawl/g, 'BioBrawl')}.`}
     path={`/results/${snapshot?.eventID ?? legacy?.year}`}
 />
 

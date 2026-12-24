@@ -14,6 +14,32 @@
 
     export let data: PageData;
 
+    // Tells Google the site's name and who runs it.
+    const siteJsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://biobrawl.helix-ed.org/#website",
+                name: "BioBrawl",
+                alternateName: ["BioBrawl by HelixEd", "Bio Brawl"],
+                url: "https://biobrawl.helix-ed.org/",
+                publisher: { "@id": "https://helix-ed.org/#organization" },
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://helix-ed.org/#organization",
+                name: "HelixEd",
+                url: "https://helix-ed.org/",
+                sameAs: [
+                    "https://www.instagram.com/realhelixed",
+                    "https://www.linkedin.com/company/102697298/",
+                    "https://www.facebook.com/profile.php?id=61563365050376",
+                ],
+            },
+        ],
+    };
+
     // Fallback used when the event has no guestSpeakers field.
     const FALLBACK_GUEST_SPEAKERS = {
         status: "TBA",
@@ -100,9 +126,10 @@
 </script>
 
 <Seo
-    title="BioBrawl: Online Biology Competition for Middle & High School Teams"
-    description="Online biology competition for grades 6–12. Teams of 3–5 play a buzzer round and pitch a biotech investment case. Over $2,500 in prizes. Register by Jan 9, 2027."
+    title="BioBrawl: Online Biology Competition for Middle & High School"
+    description="An online biology competition for middle and high school teams: a biology bowl buzzer round and a biotech case competition. Register by Jan 9, 2027."
     path="/"
+    jsonLd={siteJsonLd}
 />
 
 <div class="page">
@@ -116,7 +143,7 @@
             <div class="hero-copy">
                 <h1>Know the biology. <span class="hl">Make the call.</span></h1>
                 <p class="lede">
-                    A buzzer round, plus a <strong>biotech investment case</strong>.
+                    An online biology competition for middle and high school teams: a buzzer round, plus a <strong>biotech case competition</strong>.
                 </p>
 
                 {#if link && open}
@@ -139,7 +166,7 @@
     <svelte:fragment slot="over">
     {#if ev}
         <HowItWorks
-            title="Buzzer round meets biotech investment case"
+            title="Buzzer round meets biotech case competition"
             intro="No other competition for middle and high schoolers has both."
         />
 

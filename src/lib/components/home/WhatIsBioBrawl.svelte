@@ -25,8 +25,9 @@
             <p>
                 BioBrawl is an online biology competition for middle and high school students, organized by
                 university students at the nonprofit <a href="https://helix-ed.org">HelixEd</a>. Teams of {teamSize}
-                compete over Zoom in two rounds: a biology bowl played with buzzers, and a biotech
-                investment case, where you weigh the science and the business, then defend your recommendation live.
+                compete over Zoom in two rounds: a biology bowl played with buzzers, and a biotech case
+                competition, where you study a real biotech case, weigh the science and the business, then
+                pitch an investment recommendation and defend it live.
             </p>
             <p>
                 No finance background needed. If you don't have a team, we can match you with teammates.

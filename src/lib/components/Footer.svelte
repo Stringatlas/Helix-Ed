@@ -27,6 +27,8 @@
                 {#if $currentEvent?.rules}
                     <a href={$currentEvent.rules} rel="noopener noreferrer" target="_blank">Information document</a>
                 {/if}
+                <a href="/biology-case-competition">Biology case competition</a>
+                <a href="/practice">Practice questions</a>
                 <a href="/faq">FAQ</a>
                 <a href="/live">Live results</a>
                 {#if latestResultsYear}

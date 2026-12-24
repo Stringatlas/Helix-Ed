@@ -2,23 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://biobrawl.helix-ed.org/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://biobrawl.helix-ed.org/about</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://biobrawl.helix-ed.org/biology-case-competition</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://biobrawl.helix-ed.org/practice</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://biobrawl.helix-ed.org/faq</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://biobrawl.helix-ed.org/about</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://biobrawl.helix-ed.org/live</loc>
   </url>
   <url>
-    <loc>https://biobrawl.helix-ed.org/results/2024</loc>
+    <loc>https://biobrawl.helix-ed.org/results/2026</loc>
   </url>
   <url>
     <loc>https://biobrawl.helix-ed.org/results/2025</loc>
   </url>
   <url>
-    <loc>https://biobrawl.helix-ed.org/results/2026</loc>
+    <loc>https://biobrawl.helix-ed.org/results/2024</loc>
   </url>
 </urlset>

@@ -22,7 +22,7 @@
     $: registerHref = registerOpen ? $openHref : "/";
     $: path = $page.url.pathname;
     $: latestEvent = events.find((e) => e.hasResults);
-    $: aboutActive = path === "/about" || path === "/faq";
+    $: aboutActive = ["/about", "/faq", "/practice", "/biology-case-competition"].includes(path);
     $: resultsActive = path === "/live" || path.startsWith("/results/");
 
     function onScroll() {
@@ -147,6 +147,12 @@
                 >
                     <li role="none">
                         <a href="/about" role="menuitem" aria-current={path === "/about" ? "page" : undefined}>What is BioBrawl</a>
+                    </li>
+                    <li role="none">
+                        <a href="/biology-case-competition" role="menuitem" aria-current={path === "/biology-case-competition" ? "page" : undefined}>Case competition</a>
+                    </li>
+                    <li role="none">
+                        <a href="/practice" role="menuitem" aria-current={path === "/practice" ? "page" : undefined}>Practice questions</a>
                     </li>
                     <li role="none">
                         <a href="/faq" role="menuitem" aria-current={path === "/faq" ? "page" : undefined}>FAQ</a>

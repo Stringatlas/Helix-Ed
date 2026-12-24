@@ -3,21 +3,21 @@
 // Font Loading - optimized with font-display: swap for better FCP/LCP
 @font-face {
     font-family: "Inter";
-    src: url("/Inter.ttf") format("truetype");
+    src: url("/Inter.woff2") format("woff2");
     font-display: swap;
     font-weight: 400;
 }
 
 @font-face {
     font-family: "Montserrat";
-    src: url("/Montserrat.ttf") format("truetype");
+    src: url("/Montserrat.woff2") format("woff2");
     font-display: swap;
     font-weight: 400 700;
 }
 
 @font-face {
     font-family: "Istok Web";
-    src: url("/IstokWeb.ttf") format("truetype");
+    src: url("/IstokWeb.woff2") format("woff2");
     font-display: swap;
     font-weight: 400;
 }
