@@ -8,16 +8,13 @@ export interface HeroState {
     busy: boolean;
     program: number;
     unit: number;
+    /** What is on screen, once inside a cell. */
     scale: [title: string, note: string];
 }
 
 export interface Blastocyst {
-    openProgram(i: number): void;
-    openUnit(i: number): void;
     /** To the blastocyst (0) or the nucleus (1). */
     backTo(level: 0 | 1): void;
-    /** Light up a chromosome from outside the canvas; -1 for none. */
-    hoverUnit(i: number): void;
     /** Stop drawing while off screen. */
     setActive(on: boolean): void;
     destroy(): void;

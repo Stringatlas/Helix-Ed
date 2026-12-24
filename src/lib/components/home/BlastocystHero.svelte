@@ -60,13 +60,11 @@
     let canvas: HTMLCanvasElement;
     let labels: HTMLElement;
     let tip: HTMLElement;
-    let heading: HTMLElement;
+    let here: HTMLElement | undefined;
 
     let scene: Blastocyst | null = null;
     let ready = false;
-    let failed = false;
     let gone = false;
-    let queued = -1; // "Look inside" pressed before the scene finished loading
     let visible = false;
     let canHover = true;
     let io: IntersectionObserver | undefined;
@@ -76,7 +74,7 @@
         busy: false,
         program: 3, // Biology, until something is hovered
         unit: 0,
-        scale: ["Blastocyst", "one cell per program"],
+        scale: ["", ""],
     };
     $: program = PROGRAMS[view.program];
     $: unit = program.units[view.unit];
@@ -88,23 +86,24 @@
               ? { href: `/subjects/${subject}`, text: `See the ${subject} course` }
               : { href: "/enroll", text: "See all summer courses" };
 
-    function lookInside() {
-        if (scene) scene.openProgram(view.program);
-        else {
-            queued = view.program;
-            load();
-        }
-    }
-
     // The control that was pressed disappears as the view changes. For keyboard
-    // users, put focus on the new card's heading instead of losing it.
+    // users, move focus to where they are now, or to the cell they came out of.
     let refocus = false;
     function onState(s: HeroState) {
         const arrived = view.busy && !s.busy;
         view = s;
         if (arrived && refocus) {
             refocus = false;
-            tick().then(() => heading?.focus({ preventScroll: true }));
+            const name = PROGRAMS[s.program].name;
+            // The cell's own label is back one frame after the camera stops.
+            tick().then(() =>
+                requestAnimationFrame(() =>
+                    requestAnimationFrame(() => {
+                        const cell = [...labels.children].find((l) => l.textContent === name) as HTMLElement | undefined;
+                        (s.level === 0 ? cell : here)?.focus({ preventScroll: true });
+                    }),
+                ),
+            );
         }
     }
     // A click with detail 0 came from the keyboard or a screen reader.
@@ -136,7 +135,6 @@
                 onLost: () => {
                     scene = null;
                     ready = false;
-                    failed = true;
                     view = { ...view, level: 0, busy: false };
                 },
                 cancelled: () => gone,
@@ -144,10 +142,8 @@
             if (!scene) return;
             ready = true;
             scene.setActive(visible);
-            if (queued >= 0) scene.openProgram(queued);
         } catch (e) {
             // No WebGL, or the chunk didn't load: the still image stays.
-            failed = true;
             console.warn("Hero 3D unavailable", e);
         }
     }
@@ -203,7 +199,7 @@
 
         <div class="cells">
             <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
-            <div class="stage" class:ready bind:this={stage} style="--g: {program.col}" on:click={noteKeyboard} on:pointerenter={load}>
+            <div class="stage" class:ready bind:this={stage} on:click={noteKeyboard} on:pointerenter={load}>
                 <picture>
                     <source media="(max-width: 700px)" srcset="/images/blastocyst-small.webp" />
                     <img
@@ -227,56 +223,14 @@
                             {#if view.level === 2}
                                 <button type="button" on:click={() => scene?.backTo(1)}>{program.name}</button>
                             {/if}
-                            <b>{view.level === 2 ? unit.name : program.name}</b>
+                            <b bind:this={here} tabindex="-1">{view.level === 2 ? unit.name : program.name}</b>
+                            <a href={more.href}>{more.text}</a>
                         </nav>
                     {/if}
                 {/if}
 
-                <div class="card" class:away={view.busy && view.level !== 0}>
-                    {#if view.level === 0}
-                        <p class="kind">{program.group}</p>
-                        <h2 bind:this={heading} tabindex="-1">{program.name}</h2>
-                        <p>{program.desc}</p>
-                        <p>
-                            Inside are <b>{program.units.length} chromosomes</b>, one per
-                            {program.group === "BioBrawl" ? "part" : "unit"}.
-                        </p>
-                        {#if !failed}
-                            <button type="button" class="go" on:click={lookInside}>
-                                Look inside <span aria-hidden="true">→</span>
-                            </button>
-                        {/if}
-                    {:else if view.level === 1}
-                        <p class="kind">{program.group}</p>
-                        <h2 bind:this={heading} tabindex="-1">{program.name}</h2>
-                        <p>Pick a chromosome to zoom down to its DNA.</p>
-                        <div class="units">
-                            {#each program.units as u, i}
-                                <button
-                                    type="button"
-                                    on:click={() => scene?.openUnit(i)}
-                                    on:mouseenter={() => scene?.hoverUnit(i)}
-                                    on:mouseleave={() => scene?.hoverUnit(-1)}
-                                    on:focus={() => scene?.hoverUnit(i)}
-                                    on:blur={() => scene?.hoverUnit(-1)}>{u.name}</button
-                                >
-                            {/each}
-                        </div>
-                    {:else}
-                        <p class="kind">{program.name}, {view.unit + 1} of {program.units.length}</p>
-                        <h2 bind:this={heading} tabindex="-1">{unit.name}</h2>
-                        <ol>
-                            {#each unit.topics as t}<li>{t}</li>{/each}
-                        </ol>
-                    {/if}
-                    {#if view.level > 0 && program.group === "Summer course"}
-                        <p class="note">From a recent syllabus. Topics may change.</p>
-                    {/if}
-                    <a class="more" href={more.href}>{more.text}</a>
-                </div>
-
                 {#if ready}
-                    <p class="hint" aria-hidden="true">
+                    <p class="hint" class:inside={view.level > 0} aria-hidden="true">
                         {#if view.busy}&nbsp;{:else if view.level === 0}{canHover ? "Click" : "Tap"} a cell to look inside{:else if view.level === 1}{canHover
                                 ? "Click"
                                 : "Tap"} a chromosome to zoom in{:else if canHover}Hover the DNA to unzip it{/if}
@@ -307,9 +261,8 @@
     }
 
     .hero-text {
-        flex: 1 1 420px;
+        flex: 0 1 504px;
         min-width: 0;
-        max-width: 504px;
     }
 
     h1 {
@@ -428,7 +381,7 @@
 
     // ---- Blastocyst ----
     .cells {
-        flex: 1 1 788px;
+        flex: 1 1 480px;
         min-width: 0;
         container-type: inline-size;
     }
@@ -439,13 +392,12 @@
     }
 
     // The still is placed by the scene's own camera numbers (fieldPose in
-    // scene.js), so the 3D view fades in exactly on top of it: 300px on the
-    // right is kept clear for the card.
+    // scene.js), so the 3D view fades in exactly on top of it.
     .still {
         position: absolute;
-        left: calc(50% - 150px);
+        left: 50%;
         top: 50%;
-        width: min(640px, 100% - 300px);
+        width: min(640px, 100%);
         height: auto;
         transform: translate(-50%, -50%);
         transition: opacity 0.4s ease;
@@ -564,104 +516,19 @@
 
         b {
             padding: 0 6px;
-        }
-    }
-
-    .card {
-        position: absolute;
-        right: 0;
-        top: 0;
-        z-index: 4;
-        width: 284px;
-        box-sizing: border-box;
-        padding: 16px 18px;
-        background: #fff;
-        border: 1.5px solid color-mix(in srgb, var(--g) 50%, transparent);
-        border-radius: $radius-card;
-        box-shadow: 0 20px 50px rgba(4, 33, 12, 0.12), 0 0 0 6px color-mix(in srgb, var(--g) 9%, transparent);
-        transition: opacity 0.3s ease, visibility 0.3s;
-
-        &.away {
-            opacity: 0;
-            visibility: hidden;
+            outline: none; // only focused by script, to say where you are
         }
 
-        p {
-            margin: 0 0 8px;
-            font-size: 14px;
-            line-height: 1.5;
-            color: $ink-soft;
-        }
-
-        .kind,
-        .note {
-            margin: 0;
-            font-size: 13px;
-            color: $ink-faint;
-        }
-
-        .kind {
-            font-weight: 600;
-        }
-
-        h2 {
-            margin: 2px 0 8px;
-            font-size: 24px;
-            line-height: 1.15;
-            font-weight: 800;
-            color: color-mix(in srgb, var(--g) 50%, $ink);
-
-            &:focus {
-                outline: none;
-            }
-        }
-
-        ol {
-            margin: 6px 0 8px;
-            padding-left: 20px;
-            font-size: 14px;
-            line-height: 1.7;
-            font-weight: 600;
-        }
-    }
-
-    .go {
-        @include cta(small);
-    }
-
-    .more {
-        display: block;
-        width: fit-content;
-        margin-top: 12px;
-        font-size: 14px;
-        font-weight: 700;
-        color: $green-text;
-        text-underline-offset: 3px;
-    }
-
-    .units {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin: 10px 0;
-
-        button {
-            min-height: 34px;
-            padding: 0 12px;
-            font: inherit;
-            font-size: 13px;
+        a {
+            padding: 0 6px;
             font-weight: 700;
-            color: $ink;
-            background: color-mix(in srgb, var(--g) 8%, transparent);
-            border: 1px solid color-mix(in srgb, var(--g) 45%, transparent);
-            border-radius: $radius-pill;
-            cursor: pointer;
+            color: $green-text;
+            text-underline-offset: 3px;
         }
     }
 
     .crumbs button:focus-visible,
-    .units button:focus-visible,
-    .go:focus-visible {
+    .crumbs a:focus-visible {
         outline: 2px solid $ink;
         outline-offset: 2px;
     }
@@ -693,40 +560,37 @@
         transition: opacity 0.15s ease;
     }
 
-    // Same 700px as narrow() in scene.js: the card moves under the picture,
-    // which shifts up to make room.
+    // Same 700px as narrow() in scene.js: as wide as it can be, with room above
+    // and below for the labels.
     @container (max-width: 699.98px) {
         .stage {
-            height: 780px;
-        }
-
-        .still {
-            left: 50%;
-            top: 36.5%;
-            width: min(499px, 100%);
-        }
-
-        .card {
-            left: 0;
-            top: auto;
-            bottom: 56px;
-            width: auto;
-            padding: 12px 16px;
-        }
-
-        .hint {
-            display: none;
+            max-height: calc(#{"100cqw"} + 96px); // quoted: svelte-check doesn't know cqw yet
         }
 
         .labels :global(.lb) {
+            font-size: 13px;
+        }
+    }
+
+    @container (max-width: 479.98px) {
+        .labels :global(.lb) {
             font-size: 11px;
+        }
+
+        .hint {
+            right: 0;
+            left: 0;
+            text-align: center;
+
+            &.inside {
+                display: none;
+            }
         }
     }
 
     // ---- Responsive ----
-    @media (max-width: 1343px) {
+    @media (max-width: 1099px) {
         .hero-text {
-            max-width: none;
             flex-basis: 100%;
             display: grid;
             grid-template-columns: minmax(0, 620px) auto;

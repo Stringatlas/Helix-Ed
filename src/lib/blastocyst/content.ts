@@ -20,7 +20,6 @@ export interface Program {
     name: string;
     group: "Summer course" | "BioBrawl";
     col: string;
-    desc: string;
     /** At most 8 (the shader's per-chromosome arrays are that long). */
     units: Unit[];
 }
@@ -30,7 +29,6 @@ const u = (name: string, a: string, b: string, c: string): Unit => ({ name, topi
 export const PROGRAMS: Program[] = [
     {
         key: "math", name: "Math", group: "Summer course", col: "#ff4d6d",
-        desc: "Intro math, one of our summer courses taught by university student volunteers.",
         units: [
             u("Functions", "Transformations", "Quadratic functions", "Inverse functions"),
             u("Polynomials", "Dividing polynomials", "Real zeros", "Rational functions"),
@@ -42,7 +40,6 @@ export const PROGRAMS: Program[] = [
     },
     {
         key: "physics", name: "Physics", group: "Summer course", col: "#f77f00",
-        desc: "Intro physics, taught every summer by university student volunteers.",
         units: [
             u("Kinematics", "Reference frames", "Projectile motion", "Circular motion"),
             u("Dynamics", "Newton's laws", "Free-body diagrams", "Inclined planes"),
@@ -54,7 +51,6 @@ export const PROGRAMS: Program[] = [
     },
     {
         key: "chem", name: "Chemistry", group: "Summer course", col: "#e0a100",
-        desc: "Intro chemistry, taught every summer by university student volunteers.",
         units: [
             u("Atoms", "Atomic structure", "The periodic table", "Periodic trends"),
             u("Chemical bonding", "Lewis structures", "Ionic and covalent", "VSEPR"),
@@ -66,7 +62,6 @@ export const PROGRAMS: Program[] = [
     },
     {
         key: "bio", name: "Biology", group: "Summer course", col: "#3b82f6",
-        desc: "Intro biology, taught every summer by university student volunteers.",
         units: [
             u("Chemistry of life", "Water", "Carbon", "Large molecules"),
             u("Cells", "Membranes", "Cellular respiration", "Photosynthesis"),
@@ -77,7 +72,6 @@ export const PROGRAMS: Program[] = [
     },
     {
         key: "econ", name: "Economics", group: "Summer course", col: "#a855f7",
-        desc: "Intro economics, taught by university student volunteers.",
         units: [
             u("Supply and demand", "Equilibrium", "Elasticity", "Surplus"),
             u("Market structures", "Perfect competition", "Monopoly", "Oligopoly"),
@@ -88,7 +82,6 @@ export const PROGRAMS: Program[] = [
     },
     {
         key: "buzz", name: "Buzzer round", group: "BioBrawl", col: "#22c55e",
-        desc: "BioBrawl's Science Bowl-style round: apply what you know, not just recall it.",
         units: [
             u("Cell and molecular", "Organelles", "Metabolism", "Gene expression"),
             u("Genetics and evolution", "Inheritance", "Population genetics", "Phylogeny"),
@@ -100,7 +93,6 @@ export const PROGRAMS: Program[] = [
     },
     {
         key: "case", name: "Biotech case", group: "BioBrawl", col: "#14b8a6",
-        desc: "Teams pitch a real biotech investment and defend it in a live judge Q&A.",
         units: [
             u("The case", "A real biotech", "Same case for every team", "About two weeks"),
             u("The science", "Research papers", "Figures", "Experimental controls"),
@@ -111,7 +103,6 @@ export const PROGRAMS: Program[] = [
     },
     {
         key: "div", name: "Divisions", group: "BioBrawl", col: "#0ea5e9",
-        desc: "BioBrawl has two divisions: one for middle school teams and one for high school teams.",
         units: [
             u("Middle school", "Grades 6–8", "Separate prizes", "All-middle-school teams"),
             u("High school", "Grades 9–12", "Separate prizes", "Mixed teams"),
@@ -120,7 +111,6 @@ export const PROGRAMS: Program[] = [
     },
     {
         key: "work", name: "Workshops", group: "BioBrawl", col: "#6366f1",
-        desc: "Optional workshops for every registered BioBrawl team.",
         units: [
             u("Business Day", "Would you invest?", "Make your case", "Use AI responsibly"),
             u("Science Day", "Read the evidence", "Getting into research", "Buzzer round prep"),

@@ -1266,34 +1266,24 @@ export async function createBlastocyst({
     let sw = 1,
         sh = 1;
     const narrow = () => sw < 700; /* matches the container query in BlastocystHero.svelte */
-    function fitDist(hw, hh, side = 0) {
+    function fitDist(hw, hh) {
         const t = Math.tan((cam.fov * Math.PI) / 360),
-            asp = (sw - side) / sh;
+            asp = sw / sh;
         return Math.max(hh / t, hw / (t * asp));
     }
-    const sideShift = (r) =>
-        narrow()
-            ? 0
-            : (300 / sw) *
-              r *
-              Math.tan((cam.fov * Math.PI) / 360) *
-              cam.aspect; /* keep the subject clear of the card */
-    /* on a phone the card sits over the bottom of the stage: lift the subject above it */
-    const lift = (r) => (narrow() ? -0.27 * r * Math.tan((cam.fov * Math.PI) / 360) : 0);
     function fieldPose() {
-        const r = fitDist(RZ, narrow() ? RZ / 0.64 : RZ, narrow() ? 0 : 300) * 1.07;
-        /* the still image in BlastocystHero.svelte is placed by the same numbers */ return {
-            l: V(sideShift(r), 0, lift(r)),
+        /* the still image in BlastocystHero.svelte is placed by the same numbers */
+        const r = fitDist(RZ, RZ) * 1.07;
+        return {
+            l: V(),
             d: V(0, -1, 0.06).normalize(),
             u: V(0, 0, 1),
             r,
         };
     }
     function nucleusPose(c) {
-        const r = fitDist(RN * 1.05, RN * 1.05, narrow() ? 0 : 300) * (narrow() ? 1.3 : 1.05),
+        const r = fitDist(RN * 1.05, RN * 1.05) * (narrow() ? 1.15 : 1.05),
             l = c.g.position.clone();
-        l.x += sideShift(r);
-        l.z += lift(r);
         return { l, d: V(0.08, -1, 0.1).normalize(), u: V(0, 0, 1), r };
     }
 
@@ -1303,7 +1293,7 @@ export async function createBlastocyst({
         unit = 0,
         hov = null,
         hovUnit = -1,
-        outUnit = -1 /* asked for from a label or the card */,
+        outUnit = -1 /* asked for from a label */,
         hovTopic = -1,
         trans = null,
         dive = null,
@@ -1363,13 +1353,8 @@ export async function createBlastocyst({
             L(0.42, V(0, 0, 0), V(0.3, -1, 0.3), 300 * FS),
             L(0.64, V(0, 0, 0), V(0.1, -1, 0.26), 125 * FS),
             L(0.84, V(0, -1, 1.5).multiplyScalar(FS), V(-0.1, -1, 0.22), 66 * FS),
-            L(1, V(0, -2.5, 1.8).multiplyScalar(FS), V(-0.12, -1, 0.28), (narrow() ? 160 : 74) * FS),
+            L(1, V(0, -2.5, 1.8).multiplyScalar(FS), V(-0.12, -1, 0.28), 74 * Math.max(1, 1 / cam.aspect) * FS),
         ];
-        if (!narrow()) {
-            const kk = keys[keys.length - 1],
-                right = V().crossVectors(kk.u, kk.d).normalize();
-            kk.l.addScaledVector(right, sideShift(kk.r));
-        }
         zoom = { cell: c, unit: i, grp, keys };
         return zoom;
     }
@@ -1514,7 +1499,8 @@ export async function createBlastocyst({
                     text: t,
                     at: fiber
                         .topicAt(i)
-                        .add(V(0, 0, 4.2))
+                        /* side by side they would collide on a phone, so the middle one goes under the strand */
+                        .add(V(0, 0, narrow() && i % 2 ? -5.4 : 4.2))
                         .applyMatrix4(fiber.root.matrixWorld),
                     col: focus.p.col,
                     on: i === hovTopic,
@@ -1539,12 +1525,15 @@ export async function createBlastocyst({
                     };
                 }
                 lab.append(el);
+                el.half = el.offsetWidth / 2;
             }
             el.style.setProperty("--g", it.col);
             el.classList.toggle("on", !!it.on);
             const [x, y, vis] = scr(it.at);
             el.style.visibility = vis ? "" : "hidden";
-            el.style.transform = `translate(${x}px,${y}px) translateX(-50%)`;
+            /* a long name near the edge stays whole */
+            const x1 = Math.min(Math.max(x, el.half), sw - el.half);
+            el.style.transform = `translate(${x1}px,${y}px) translateX(-50%)`;
         }
         for (const el of have.values()) el.remove();
     }
@@ -1553,7 +1542,7 @@ export async function createBlastocyst({
             n = c.p.units.length;
         const scale =
             level === 0
-                ? ["Blastocyst", "one cell per program"]
+                ? ["", ""]
                 : level === 1 || dive?.dir < 0
                   ? ["Nucleus", `${n} chromosomes, one per unit`]
                   : ["DNA", "the double helix"];
@@ -2224,21 +2213,12 @@ export async function createBlastocyst({
     cancelAnimationFrame(raf);
     raf = 0; /* one frame now, so there is something to show before setActive */
     return {
-        openProgram: (i) => {
-            if (level === 0) goNucleus(cells[i]);
-        },
-        openUnit: (i) => {
-            if (level === 1) goDive(i);
-        },
         backTo: (l) => {
             if (trans) return;
             if (level === 2) {
                 goUndive();
                 if (l === 0) dive.then = "field";
             } else if (level === 1 && l === 0) goField();
-        },
-        hoverUnit: (i) => {
-            outUnit = i;
         },
         setActive: (on) => {
             if (on && !raf) {
