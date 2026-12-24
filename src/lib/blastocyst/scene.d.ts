@@ -17,6 +17,8 @@ export interface Blastocyst {
     backTo(level: 0 | 1): void;
     /** Stop drawing while off screen. */
     setActive(on: boolean): void;
+    /** The canvas was given a new size: redraw at once, before the browser paints. */
+    fit(): void;
     destroy(): void;
 }
 
@@ -29,6 +31,8 @@ export function createBlastocyst(o: {
     onState(s: HeroState): void;
     /** The GPU gave up (context lost): show the still image instead. */
     onLost(): void;
+    /** A cell was chosen. Make room for it before the camera sets off. */
+    beforeOpen?(): Promise<void>;
     /** True once the component is gone, so a half-finished build stops. */
     cancelled(): boolean;
 }): Promise<Blastocyst | null>;

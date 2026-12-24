@@ -8,6 +8,8 @@
     - three.js and the scene load after the rest of the page. Until then, and for
       good where WebGL is missing, a still image of the same view holds the
       place, so nothing shifts.
+    - On touch screens a tapped cell opens full screen. In the page, a finger has
+      to share the hero with scrolling, which kept cutting the animations short.
     - It draws only while on screen. Under prefers-reduced-motion the cells
       don't drift and the camera cuts instead of flying.
 -->
@@ -16,6 +18,8 @@
     import { PROGRAMS, WORDS, inBiobrawlSeason } from "$lib/blastocyst/content";
     import type { Blastocyst, HeroState } from "$lib/blastocyst/scene";
     import { BIOBRAWL_PROMO } from "$lib/util";
+    import { pushState } from "$app/navigation";
+    import { page } from "$app/stores";
 
     /** Subjects with a page this season (Sanity); the others link to the course list. */
     export let featuredSubjects: string[] = [];
@@ -56,6 +60,7 @@
     }
 
     // ---- 3D scene --------------------------------------------------------------
+    let cellsBox: HTMLElement;
     let stage: HTMLElement;
     let canvas: HTMLCanvasElement;
     let labels: HTMLElement;
@@ -92,6 +97,11 @@
     function onState(s: HeroState) {
         const arrived = view.busy && !s.busy;
         view = s;
+        // Closed from inside a cell: fly back out to all the cells.
+        if (!full && leaving && !s.busy) {
+            if (s.level === 0) leaving = false;
+            else queueMicrotask(() => scene?.backTo(0));
+        }
         if (arrived && refocus) {
             refocus = false;
             const name = PROGRAMS[s.program].name;
@@ -109,6 +119,71 @@
     // A click with detail 0 came from the keyboard or a screen reader.
     function noteKeyboard(e: MouseEvent) {
         if (e.detail === 0 && (e.target as HTMLElement).closest("button")) refocus = true;
+    }
+
+    // ---- Full screen, on touch screens -----------------------------------------
+    let full = false;
+    let leaving = false;
+
+    /** Glide the picture from where it was to its new place. */
+    function glide(from: DOMRect) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const to = canvas.getBoundingClientRect();
+        const k = Math.min(from.width, from.height) / Math.min(to.width, to.height);
+        const dx = from.left + from.width / 2 - to.left - to.width / 2;
+        const dy = from.top + from.height / 2 - to.top - to.height / 2;
+        canvas.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${k})` }, { transform: "none" }], {
+            duration: 380,
+            easing: "cubic-bezier(0.2, 0.7, 0.2, 1)",
+        });
+    }
+
+    async function beforeOpen() {
+        if (full || !window.matchMedia("(pointer: coarse)").matches) return;
+        const from = canvas.getBoundingClientRect();
+        cellsBox.style.height = `${from.height}px`; // the page keeps its shape behind
+        full = true;
+        pushState("", { cells: true });
+        leaving = false;
+        document.documentElement.style.overflow = "hidden";
+        await tick();
+        scene?.fit();
+        glide(from);
+    }
+
+    async function close() {
+        const from = canvas.getBoundingClientRect();
+        full = false;
+        document.documentElement.style.overflow = "";
+        cellsBox.style.height = "";
+        await tick();
+        scene?.fit();
+        glide(from);
+        if (view.level > 0 || view.busy) {
+            leaving = true;
+            scene?.backTo(0);
+        }
+    }
+    // Opening adds a step to the browser's history. The ✕ and the phone's back
+    // gesture both step back over it, and that is what closes the view. The step
+    // shows up in $page a moment after it is added, so wait to see it first.
+    let stepped = false;
+    $: watchHistory(!!$page.state.cells);
+    function watchHistory(there: boolean) {
+        if (there) stepped = full;
+        else if (stepped) {
+            stepped = false;
+            if (full) close();
+        }
+    }
+    function dismiss() {
+        if (stepped) history.back();
+        else if (full) close();
+    }
+
+    // Safari can still pan a fixed layer; two fingers are left alone to zoom.
+    function holdPage(e: TouchEvent) {
+        if (full && e.touches.length === 1 && e.cancelable) e.preventDefault();
     }
 
     // The scene is the heaviest download on the page, so it waits until
@@ -132,7 +207,9 @@
                 programs: PROGRAMS,
                 reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
                 onState,
+                beforeOpen,
                 onLost: () => {
+                    if (full) dismiss();
                     scene = null;
                     ready = false;
                     view = { ...view, level: 0, busy: false };
@@ -164,6 +241,7 @@
 
     onDestroy(() => {
         gone = true;
+        if (full) document.documentElement.style.overflow = "";
         clearTimeout(typeTimer);
         clearTimeout(loadTimer);
         if (typeof window !== "undefined") window.removeEventListener("load", loadSoon);
@@ -172,6 +250,8 @@
         scene = null;
     });
 </script>
+
+<svelte:window on:keydown={(e) => full && e.key === "Escape" && dismiss()} />
 
 <section class="hero">
     <div class="inner">
@@ -197,9 +277,19 @@
             </div>
         </div>
 
-        <div class="cells">
+        <div class="cells" class:full bind:this={cellsBox}>
             <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
-            <div class="stage" class:ready bind:this={stage} on:click={noteKeyboard} on:pointerenter={load}>
+            <div
+                class="stage"
+                class:ready
+                bind:this={stage}
+                role={full ? "dialog" : undefined}
+                aria-modal={full || undefined}
+                aria-label={full ? "HelixEd programs" : undefined}
+                on:click={noteKeyboard}
+                on:pointerenter={load}
+                on:touchmove|nonpassive={holdPage}
+            >
                 <picture>
                     <source media="(max-width: 700px)" srcset="/images/blastocyst-small.webp" />
                     <img
@@ -224,16 +314,22 @@
                                 <button type="button" on:click={() => scene?.backTo(1)}>{program.name}</button>
                             {/if}
                             <b bind:this={here} tabindex="-1">{view.level === 2 ? unit.name : program.name}</b>
-                            <a href={more.href}>{more.text}</a>
+                            <a href={more.href} data-sveltekit-replacestate={full ? "" : "off"}>{more.text}</a>
                         </nav>
                     {/if}
                 {/if}
 
+                {#if full}
+                    <button type="button" class="close" aria-label="Close" on:click={dismiss}>
+                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>
+                    </button>
+                {/if}
+
                 {#if ready}
-                    <p class="hint" class:inside={view.level > 0} aria-hidden="true">
+                    <p class="hint" class:inside={view.level > 0} class:dna={view.level === 2} aria-hidden="true">
                         {#if view.busy}&nbsp;{:else if view.level === 0}{canHover ? "Click" : "Tap"} a cell to look inside{:else if view.level === 1}{canHover
                                 ? "Click"
-                                : "Tap"} a chromosome to zoom in{:else if canHover}Hover the DNA to unzip it{/if}
+                                : "Tap"} a chromosome to zoom in{:else}{canHover ? "Hover" : "Slide along"} the DNA to unzip it{/if}
                     </p>
                 {/if}
                 <div class="tip" bind:this={tip} aria-hidden="true" />
@@ -598,6 +694,100 @@
             &.inside {
                 display: none;
             }
+        }
+    }
+
+    // ---- Full screen, on touch screens ----
+    .full {
+        container-type: normal; // a container would hold the fixed stage inside it
+
+        .stage {
+            position: fixed;
+            inset: 0;
+            z-index: 1100; // over the navbar (1000)
+            height: auto;
+            max-height: none;
+            background: $surface;
+            touch-action: pinch-zoom;
+        }
+
+        canvas {
+            border-radius: 0;
+            touch-action: pinch-zoom;
+        }
+
+        .scale {
+            left: 16px;
+            top: 16px;
+        }
+
+        // A solid strip, so the DNA doesn't run through the words.
+        .crumbs {
+            left: 0;
+            right: 0;
+            padding: 12px 16px 20px;
+            background: $surface;
+            border-top: 1px solid $border-soft;
+        }
+
+        .hint {
+            left: 0;
+            right: 0;
+            bottom: 112px;
+            text-align: center;
+
+            // Upright DNA has the middle; the space beside it is free.
+            @media (orientation: portrait) {
+                &.dna {
+                    left: calc(50% + 48px);
+                    right: 12px;
+                    bottom: 26%;
+                    text-align: left;
+                }
+            }
+        }
+
+        // A sideways phone has no height to spare: keep to the corners.
+        @media (orientation: landscape) {
+            .crumbs {
+                right: auto;
+                padding: 0 0 16px 16px;
+                background: none;
+                border: 0;
+            }
+
+            .hint {
+                left: auto;
+                right: 16px;
+                bottom: 26px;
+            }
+        }
+
+        .labels :global(.lb) {
+            font-size: 13px;
+        }
+    }
+
+    .close {
+        position: absolute;
+        right: 16px;
+        top: 16px;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        color: $ink;
+        background: #fff;
+        border: 1px solid $border-soft;
+        border-radius: 50%;
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 2px solid $ink;
+            outline-offset: 2px;
         }
     }
 

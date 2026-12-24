@@ -17,6 +17,7 @@ export async function createBlastocyst({
     reducedMotion: reduce,
     onState,
     onLost,
+    beforeOpen,
     cancelled,
 }) {
     const sm = (a, b, x) => {
@@ -1337,12 +1338,16 @@ export async function createBlastocyst({
             Mr = new THREE.Matrix3().setFromMatrix4(M),
             U = Z1.clone().applyMatrix3(Mr).normalize(),
             WZ = V(0, 0, 1);
+        /* on a tall screen the view turns as it goes in, so the DNA runs down the length of it */
+        const tall = sh > sw * 1.2,
+            X = V(-1, 0, 0).applyMatrix3(Mr).normalize();
         const L = (t, l, d, r) => ({
             t,
             l: l.clone().applyMatrix4(M),
             d: d.clone().normalize().applyMatrix3(Mr).normalize(),
             u: WZ.clone()
                 .lerp(U, sm(0.08, 0.4, t))
+                .lerp(X, tall ? sm(0.4, 0.95, t) : 0)
                 .normalize(),
             r,
         });
@@ -1353,9 +1358,14 @@ export async function createBlastocyst({
             L(0.42, V(0, 0, 0), V(0.3, -1, 0.3), 300 * FS),
             L(0.64, V(0, 0, 0), V(0.1, -1, 0.26), 125 * FS),
             L(0.84, V(0, -1, 1.5).multiplyScalar(FS), V(-0.1, -1, 0.22), 66 * FS),
-            L(1, V(0, -2.5, 1.8).multiplyScalar(FS), V(-0.12, -1, 0.28), 74 * Math.max(1, 1 / cam.aspect) * FS),
+            L(
+                1,
+                V(0, -2.5, 1.8).multiplyScalar(FS),
+                V(-0.12, -1, 0.28),
+                (tall ? 104 : 74 * Math.max(1, 1 / cam.aspect)) * FS,
+            ),
         ];
-        zoom = { cell: c, unit: i, grp, keys };
+        zoom = { cell: c, unit: i, grp, keys, tall };
         return zoom;
     }
     function applyDive(T) {
@@ -1395,6 +1405,7 @@ export async function createBlastocyst({
         cells.forEach((o) => (o.condT = o === c ? 1 : 0));
         tween(nucleusPose(c), 2.6, () => {
             level = 1;
+            settle();
             ui();
         });
         trans.step = (e) => {
@@ -1404,6 +1415,15 @@ export async function createBlastocyst({
         };
         ui(); // after the tween is set, so it reports busy
     }
+    /* the page may give the scene more room first (full screen on touch screens), and the flight has to be planned for that size */
+    let opening = false;
+    async function openCell(c) {
+        if (trans || opening) return;
+        opening = true;
+        await beforeOpen?.();
+        opening = false;
+        if (level === 0) goNucleus(c);
+    }
     function goField() {
         if (trans) return;
         cells.forEach((o) => (o.condT = 0));
@@ -1411,6 +1431,7 @@ export async function createBlastocyst({
         tween(fieldPose(), 2.4, () => {
             level = 0;
             focus = null;
+            settle();
             ui();
         });
         level = 0;
@@ -1463,7 +1484,7 @@ export async function createBlastocyst({
                         .add(V(0, 0, -RC * 0.45)),
                     col: c.p.col,
                     on: c === hov,
-                    click: () => goNucleus(c),
+                    click: () => openCell(c),
                     enter: () => {
                         hov = c;
                         lastProg = c;
@@ -1500,10 +1521,11 @@ export async function createBlastocyst({
                     at: fiber
                         .topicAt(i)
                         /* side by side they would collide on a phone, so the middle one goes under the strand */
-                        .add(V(0, 0, narrow() && i % 2 ? -5.4 : 4.2))
+                        .add(V(0, 0, zoom.tall ? -4 : narrow() && i % 2 ? -5.4 : 4.2))
                         .applyMatrix4(fiber.root.matrixWorld),
                     col: focus.p.col,
                     on: i === hovTopic,
+                    beside: zoom.tall /* ends at the strand instead of being centred on it */,
                 }),
             );
         const have = new Map([...lab.children].map((e) => [e.dataset.key, e]));
@@ -1532,7 +1554,7 @@ export async function createBlastocyst({
             const [x, y, vis] = scr(it.at);
             el.style.visibility = vis ? "" : "hidden";
             /* a long name near the edge stays whole */
-            const x1 = Math.min(Math.max(x, el.half), sw - el.half);
+            const x1 = Math.min(Math.max(it.beside ? x - el.half : x, el.half), sw - el.half);
             el.style.transform = `translate(${x1}px,${y}px) translateX(-50%)`;
         }
         for (const el of have.values()) el.remove();
@@ -1666,7 +1688,7 @@ export async function createBlastocyst({
         setPtr(e);
         const i = pick();
         if (!i) return;
-        if (i.cell) goNucleus(i.cell);
+        if (i.cell) openCell(i.cell);
         else if (i.unit != null) goDive(i.unit);
     });
 
@@ -2055,29 +2077,45 @@ export async function createBlastocyst({
         c.writeNodes();
     }
     /* ================= resize, loop ================= */
+    /* where the camera rests at this level, for the size the canvas has now */
+    function settle() {
+        const p = level === 0 ? fieldPose() : level === 1 ? nucleusPose(focus) : null;
+        if (p) {
+            pose.l.copy(p.l);
+            pose.d.copy(p.d);
+            pose.u.copy(p.u);
+            pose.r = p.r;
+        }
+    }
     function resize() {
-        sw = canvas.clientWidth;
-        sh = canvas.clientHeight;
-        if (!sw || !sh) return;
+        const w = canvas.clientWidth,
+            h = canvas.clientHeight;
+        if (!w || !h || (w === sw && h === sh)) return; /* setting a size, even the same one, blanks the canvas */
+        sw = w;
+        sh = h;
         R.setPixelRatio(Math.min(devicePixelRatio, narrow() ? 1.5 : 2));
         R.setSize(sw, sh, false);
         cam.aspect = sw / sh;
         cam.updateProjectionMatrix();
-        if (!trans) {
-            const p = level === 0 ? fieldPose() : level === 1 ? nucleusPose(focus) : null;
-            if (p) {
-                pose.l.copy(p.l);
-                pose.d.copy(p.d);
-                pose.u.copy(p.u);
-                pose.r = p.r;
-            }
-        }
+        if (!trans) settle();
     }
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
     const clock = new THREE.Clock();
     let raf = 0,
         shownScale = "";
+    function draw() {
+        /* apply camera */
+        const p = V().copy(pose.l).addScaledVector(pose.d, pose.r);
+        cam.position.copy(p);
+        cam.up.copy(pose.u);
+        cam.near = pose.r * 0.003;
+        cam.far = pose.r * 600;
+        cam.updateProjectionMatrix();
+        cam.lookAt(pose.l);
+        R.render(scene, cam);
+        labels();
+    }
     function loop() {
         const dt = Math.min(clock.getDelta(), 0.05),
             t = clock.elapsedTime;
@@ -2197,16 +2235,7 @@ export async function createBlastocyst({
 
         if (zoom && (level === 2 || trans?.type === "dive"))
             fiber.placeSleeves(focus.p.col, hovTopic, level === 2 && !trans);
-        /* apply camera */
-        const p = V().copy(pose.l).addScaledVector(pose.d, pose.r);
-        cam.position.copy(p);
-        cam.up.copy(pose.u);
-        cam.near = pose.r * 0.003;
-        cam.far = pose.r * 600;
-        cam.updateProjectionMatrix();
-        cam.lookAt(pose.l);
-        R.render(scene, cam);
-        labels();
+        draw();
         raf = requestAnimationFrame(loop);
     }
 
@@ -2257,6 +2286,10 @@ export async function createBlastocyst({
                 goUndive();
                 if (l === 0) dive.then = "field";
             } else if (level === 1 && l === 0) goField();
+        },
+        fit: () => {
+            resize();
+            draw();
         },
         setActive: (on) => {
             if (on && !raf) {
