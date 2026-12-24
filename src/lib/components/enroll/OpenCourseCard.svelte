@@ -8,7 +8,7 @@
 
     $: tint = tintFor(course.subject);
     $: label = subjectLabel(course.subject);
-    $: href = "/classes/" + course.slug?.current;
+    $: href = "/classes/" + encodeURIComponent(course.slug?.current ?? "");
     $: summary = summaryText(course);
     $: segments = boldSegments(summary);
     $: when = daysAndTime(course);

@@ -6,7 +6,7 @@
 <script lang="ts">
     import { createEventDispatcher } from "svelte";
     import type { Instructor } from "$lib/types";
-    import { capitalizeFirstLetter } from "$lib/util";
+    import { capitalizeFirstLetter, sanityImage } from "$lib/util";
     import SubjectBackArt from "./SubjectBackArt.svelte";
 
     export let person: Instructor;
@@ -35,7 +35,7 @@
     $: teaches = person.role === "Teacher" || person.role === "TA";
     $: tag = person.additionalRole?.trim();
     // Sanity's CDN resizes on the fly; cards never show more than ~600px wide.
-    $: photo = person.imageUrl ? `${person.imageUrl}?w=640&auto=format&fit=max` : undefined;
+    $: photo = sanityImage(person.imageUrl, 640);
     $: initials = person.name
         .split(/\s+/)
         .map((p) => p[0])

@@ -5,6 +5,7 @@
 <Seo title="Attributions | HelixEd" description="Attributions for icons, images and sounds used on the HelixEd and BioBrawl websites." />
 
 <div>
+    <h1>Attributions</h1>
     <a href="https://phosphoricons.com">Icons adapted from Phosphor Icons (MIT License) — https://phosphoricons.com</a>
     <p>
         BioBrawl buzzer: <a href="https://commons.wikimedia.org/wiki/File:Sad_Trombone-Joe_Lamb-665429450.ogg">“Sad Trombone”</a> by Joe Lamb,

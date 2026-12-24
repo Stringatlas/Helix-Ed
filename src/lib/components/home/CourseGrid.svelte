@@ -34,7 +34,7 @@
                 {@const key = s.toLowerCase()}
                 {@const label = capitalizeFirstLetter(s)}
                 {@const t = tints[key] ?? neutral}
-                <a class="tile" href={hasData ? `/subjects/${key}` : "/enroll"}>
+                <a class="tile" href={hasData ? `/subjects/${encodeURIComponent(key)}` : "/enroll"}>
                     <span class="icon" style="background: {t.bg}; color: {t.fg}">
                         <SubjectIcon subject={label} size={30} />
                     </span>

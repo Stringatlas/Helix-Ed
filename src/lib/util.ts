@@ -1,6 +1,15 @@
 export function capitalizeFirstLetter(str: string) {
         return str.charAt(0).toUpperCase() + str.slice(1);
 }
+// Ask Sanity's CDN for a resized image in the browser's best format, so pages
+// don't ship full-size originals. fit=max never upscales. SVG and GIF are left
+// alone, as is anything not served by Sanity.
+export function sanityImage(url: string | undefined | null, width: number): string | undefined {
+    if (!url) return undefined;
+    if (!url.startsWith("https://cdn.sanity.io/") || url.includes("?") || /\.(svg|gif)$/i.test(url)) return url;
+    return `${url}?w=${width}&auto=format&fit=max`;
+}
+
 // TODO: move these promo facts into the Sanity `uiCopy` document.
 export const BIOBRAWL_PROMO = {
     year: 2027,
