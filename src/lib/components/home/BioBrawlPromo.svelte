@@ -1,5 +1,4 @@
 <script lang="ts">
-    import DitherLight from "$lib/components/DitherLight.svelte";
     import TiltLogo from "$lib/components/TiltLogo.svelte";
     import { BIOBRAWL_PROMO, isBioBrawlRegistrationOpen } from "$lib/util";
 
@@ -8,7 +7,6 @@
 
 <section id="biobrawl" class="promo">
     <div class="panel">
-        <DitherLight behind=".stag" />
         <div class="mascot">
             <TiltLogo class="stag" src="/images/biobrawl-stag.webp" alt="BioBrawl's stag mascot" width={480} height={488} />
         </div>
@@ -31,8 +29,6 @@
     }
 
     .panel {
-        position: relative;
-        overflow: hidden;
         @include forest-surface;
         max-width: var(--content-max);
         margin: 0 auto;
