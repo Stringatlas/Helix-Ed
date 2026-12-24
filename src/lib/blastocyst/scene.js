@@ -1558,25 +1558,48 @@ export async function createBlastocyst({
     /* ================= pointer ================= */
     const ray = new THREE.Raycaster(),
         ptr = new THREE.Vector2(),
-        st = { in: false, x: 0, y: 0, down: null };
+        st = { in: false, x: 0, y: 0, down: null, touch: false };
     const setPtr = (e) => {
         const r = canvas.getBoundingClientRect();
         st.x = e.clientX - r.left;
         st.y = e.clientY - r.top;
         ptr.set((st.x / sw) * 2 - 1, -(st.y / sh) * 2 + 1);
     };
+    /* a fingertip is about this many pixels across its middle, whatever the zoom */
+    const FINGER = 22;
+    const worldPx = () => (2 * pose.r * Math.tan((cam.fov * Math.PI) / 360)) / sh;
+    /* on a touch screen the names let touches through to the canvas (see BlastocystHero.svelte), so find the one under the finger */
+    function pickLabel() {
+        if (!st.touch) return null;
+        const r = canvas.getBoundingClientRect();
+        for (const el of lab.children) {
+            const b = el.getBoundingClientRect();
+            if (
+                el.style.visibility !== "hidden" &&
+                Math.abs(st.x + r.left - (b.left + b.right) / 2) < b.width / 2 &&
+                Math.abs(st.y + r.top - (b.top + b.bottom) / 2) < b.height / 2
+            )
+                return el.dataset.key;
+        }
+        return null;
+    }
     function pick() {
         ray.setFromCamera(ptr, cam);
+        const named = pickLabel();
         if (level === 0) {
-            const h = ray.intersectObjects(cells.map((c) => c.memb))[0];
-            return h ? { cell: h.object.userData.cell, tip: h.object.userData.cell.p.name } : null;
+            const c =
+                cells.find((c) => "c" + c.p.key === named) ||
+                ray.intersectObjects(cells.map((c) => c.memb))[0]?.object.userData.cell;
+            return c ? { cell: c, tip: c.p.name } : null;
         }
         if (level === 1) {
             const M = focus.g.matrixWorld;
             let best = -1,
-                bd = (CH_R * 2.4) ** 2,
+                bd = Math.max(CH_R * 2.4, st.touch ? FINGER * worldPx() : 0) ** 2,
                 bk = 0;
+            if (named) bd = Infinity;
             focus.units.forEach((u0, i) => {
+                if (named && named !== "u" + i) return;
                 const X = focus.nx[i];
                 for (let k = 0; k < NODES - 1; k++) {
                     const a = X[k].clone().applyMatrix4(M),
@@ -1607,7 +1630,7 @@ export async function createBlastocyst({
                 sc = (bb * w.dot(ax) - w.dot(d)) / den,
                 p = o.clone().addScaledVector(d, sc),
                 q = a.clone().addScaledVector(ax, tc);
-            if (p.distanceTo(q) > 3.5) return null;
+            if (p.distanceTo(q) > Math.max(3.5, st.touch ? (FINGER * worldPx()) / FS : 0)) return null;
             const span = a.distanceTo(b) + WL / 3,
                 u = (tc + WL / 6) / span;
             if (u < 0 || u > 1) return null;
@@ -1619,6 +1642,7 @@ export async function createBlastocyst({
     }
     canvas.addEventListener("pointermove", (e) => {
         setPtr(e);
+        st.touch = e.pointerType === "touch";
         st.in = true;
         if (drag) dragMove();
     });
@@ -1627,7 +1651,9 @@ export async function createBlastocyst({
     });
     canvas.addEventListener("pointerdown", (e) => {
         setPtr(e);
-        st.down = { x: e.clientX, y: e.clientY, px: st.x, py: st.y };
+        st.touch = e.pointerType === "touch";
+        st.in = true;
+        st.down = { x: e.clientX, y: e.clientY, px: st.x, py: st.y, slop: st.touch ? 12 : 6 }; /* fingers wobble */
         if (!trans) dragStart(e);
     });
     canvas.addEventListener("pointerup", (e) => {
@@ -1636,7 +1662,7 @@ export async function createBlastocyst({
         const was = drag;
         drag = null;
         if (was) canvas.releasePointerCapture?.(e.pointerId);
-        if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || trans) return;
+        if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > d.slop || trans) return;
         setPtr(e);
         const i = pick();
         if (!i) return;
@@ -1644,7 +1670,19 @@ export async function createBlastocyst({
         else if (i.unit != null) goDive(i.unit);
     });
 
-    /* a vertical swipe scrolls the page (touch-action: pan-y); the browser takes the gesture over, so let go */
+    /* a finger that lands on a cell, a chromosome or the DNA moves that, not the page; one that lands anywhere else scrolls the page
+       (touch-action: pan-y), and two fingers still zoom it */
+    canvas.addEventListener(
+        "touchstart",
+        (e) => {
+            if (e.touches.length > 1 || trans) return;
+            st.touch = true;
+            setPtr(e.touches[0]);
+            if (pick() && e.cancelable) e.preventDefault();
+        },
+        { passive: false },
+    );
+    /* the browser took the gesture over to scroll, so let go */
     canvas.addEventListener("pointercancel", () => {
         st.down = null;
         drag = null;
@@ -1898,7 +1936,7 @@ export async function createBlastocyst({
     function dragMove() {
         if (!planeHit()) return;
         drag.target.copy(hitP).sub(drag.grab);
-        if (st.down && Math.hypot(st.x - st.down.px, st.y - st.down.py) > 6) drag.moved = true;
+        if (st.down && Math.hypot(st.x - st.down.px, st.y - st.down.py) > st.down.slop) drag.moved = true;
     }
     /* chromosomes: floppy chains (position-based dynamics). Arms keep their length, bend easily, slowly remember their shape,
    and collide node-to-node with every other chromosome (and with their own arms) inside the nucleus. */
@@ -2142,7 +2180,7 @@ export async function createBlastocyst({
                 fiber.build(1);
             }
         }
-        tip.style.opacity = info?.tip ? 1 : 0;
+        tip.style.opacity = info?.tip && !st.touch ? 1 : 0; /* a finger would cover it */
         if (info?.tip) {
             tip.textContent = info.tip;
             tip.style.transform = `translate(${Math.min(st.x + 14, sw - tip.offsetWidth - 4)}px,${st.y + 16}px)`;

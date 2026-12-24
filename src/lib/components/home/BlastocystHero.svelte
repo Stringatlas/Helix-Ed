@@ -411,7 +411,12 @@
         display: block;
         opacity: 0;
         border-radius: $radius-panel;
-        touch-action: pan-y; // sideways drags move cells, vertical swipes scroll the page
+        // Swipes scroll the page unless they start on something: scene.js holds
+        // the page still for those.
+        touch-action: pan-y pinch-zoom;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
         transition: opacity 0.4s ease;
     }
 
@@ -456,6 +461,14 @@
             min-height: 32px;
             pointer-events: auto;
             cursor: pointer;
+        }
+
+        // The names cover much of the cells on a phone. Let touches through, so a
+        // swipe that starts on a name moves its cell; scene.js finds the name.
+        @media (pointer: coarse) {
+            :global(button.lb) {
+                pointer-events: none;
+            }
         }
 
         :global(.lb.on) {
