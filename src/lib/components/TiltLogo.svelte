@@ -17,7 +17,7 @@
     import { onMount, onDestroy } from "svelte";
 
     onMount(() => {
-        const mq = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+        const mq = window.matchMedia("(prefers-reduced-motion: no-preference)");
         const update = () => (enabled = mq.matches);
         update();
         mq.addEventListener("change", update);
@@ -26,6 +26,7 @@
 
     onDestroy(() => {
         if (typeof cancelAnimationFrame !== "undefined") cancelAnimationFrame(raf);
+        clearTimeout(settle);
     });
 
     // One fixed light, up and to the left, in front of the logo (CSS axes:
@@ -84,8 +85,11 @@
         if (!raf) raf = requestAnimationFrame(apply);
     }
 
+    // A mouse tilts it by hovering; a finger by touching it and sliding around.
+    // A vertical swipe still scrolls the page, and the logo springs back.
     function onMove(e: PointerEvent) {
-        if (!enabled || e.pointerType !== "mouse") return;
+        if (!enabled) return;
+        clearTimeout(settle);
         const r = outer.getBoundingClientRect();
         px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
         py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
@@ -93,7 +97,15 @@
         schedule();
     }
 
-    function onLeave() {
+    // A quick tap would be over before the tilt shows, so hold it for a moment.
+    let settle: ReturnType<typeof setTimeout> | undefined;
+    function onLeave(e: PointerEvent) {
+        clearTimeout(settle);
+        if (e.pointerType === "mouse") reset();
+        else settle = setTimeout(reset, 260);
+    }
+
+    function reset() {
         active = false;
         px = 0.5;
         py = 0.5;
@@ -105,8 +117,10 @@
     class="tl {className}"
     class:active
     bind:this={outer}
+    on:pointerdown={onMove}
     on:pointermove={onMove}
     on:pointerleave={onLeave}
+    on:pointercancel={onLeave}
     style="--mask: url('{src}'); --shade-angle: {shadeAngle}; --glow-x: {glowX}; --glow-y: {glowY}"
 >
     <div class="tilt">
@@ -120,6 +134,9 @@
     .tl {
         display: block;
         pointer-events: auto;
+        touch-action: pan-y pinch-zoom;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
         --rx: 0deg;
         --ry: 0deg;
         --gx: 50%;
@@ -141,6 +158,7 @@
         width: 100%;
         height: auto;
         user-select: none;
+        -webkit-user-select: none;
     }
 
     // Both layers are clipped to the stag's silhouette so nothing shows over
@@ -187,11 +205,17 @@
             );
     }
 
-    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    @media (prefers-reduced-motion: no-preference) {
         .active .tilt {
             transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.04);
             transition: transform 0.08s linear, filter 0.5s ease;
             filter: drop-shadow(var(--glow-x) var(--glow-y) 14px rgba(0, 224, 0, 0.35));
+        }
+        // Slower to a finger, which lands all at once instead of gliding in.
+        @media (hover: none) {
+            .active .tilt {
+                transition: transform 0.18s ease-out, filter 0.5s ease;
+            }
         }
         .active .shade,
         .active .gleam {

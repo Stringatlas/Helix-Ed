@@ -259,10 +259,13 @@
         background: $dk-hero-bg;
 
         @media (max-width: $mobile-width) {
+            display: flex;
+            flex-direction: column;
             padding: 40px 20px 48px;
         }
     }
 
+    // Beside the text on wide screens, under the countdown on phones.
     .art {
         position: absolute;
         top: 0;
@@ -275,7 +278,10 @@
         pointer-events: none;
 
         @media (max-width: $mobile-width) {
-            display: none;
+            position: relative;
+            order: 1;
+            width: 100%;
+            margin-top: 32px;
         }
     }
 
@@ -293,6 +299,10 @@
         height: auto;
         opacity: 0.9;
         filter: drop-shadow(0 0 24px rgba(0, 224, 0, 0.35));
+
+        @media (max-width: $mobile-width) {
+            width: 220px;
+        }
     }
 
     @media (prefers-reduced-motion: no-preference) {
