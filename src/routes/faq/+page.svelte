@@ -1,6 +1,5 @@
 <script lang="ts">
     import TiltLogo from "$lib/components/TiltLogo.svelte";
-    import DitherLight from "$lib/components/DitherLight.svelte";
     import FaqCard from "$lib/components/FaqCard.svelte";
     import Icon from "$lib/components/faq/Icon.svelte";
     import ResourceCard from "$lib/components/register/ResourceCard.svelte";
@@ -76,7 +75,6 @@
 
 <div class="page">
     <section class="hero">
-        <DitherLight behind=".stag" />
         <div class="art" aria-hidden="true">
             <TiltLogo class="stag" src="/images/biobrawl-stag.webp" width={480} height={488} />
         </div>
@@ -135,7 +133,7 @@
         position: relative;
         overflow: hidden;
         padding: 96px 6%;
-        background: $dk-forest-deep; // flat: the light is DitherLight's
+        background: $dk-forest-deep;
 
         @media (max-width: $mobile-width) {
             padding: 56px 20px;

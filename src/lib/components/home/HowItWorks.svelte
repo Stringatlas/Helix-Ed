@@ -1,6 +1,8 @@
 <script lang="ts">
     import { currentEvent } from "$lib/stores/stores";
-    import DitherMotif from "$lib/components/DitherMotif.svelte";
+    import BuzzerRound from "$lib/components/icons/BuzzerRound.svelte";
+    import BusinessSide from "$lib/components/icons/BusinessSide.svelte";
+    import RoundPicture from "$lib/components/RoundPicture.svelte";
 
     export let title = "How it works";
     /** Optional line under the title. */
@@ -42,16 +44,26 @@
     {#if intro}<p class="intro">{intro}</p>{/if}
     <div class="grid">
         <article class="card" on:pointerenter={() => (lively = "buzzer")} on:pointerleave={() => (lively = "")}>
-            <div class="picture"><DitherMotif picture="buzzer" color="#26d446" lively={lively === "buzzer"} /></div>
-            <p class="chip">{buzzerChip}</p>
-            <h3>Buzzer round</h3>
+            <div class="picture"><RoundPicture picture="buzzer" lively={lively === "buzzer"} /></div>
+            <div class="head">
+                <div class="tile"><BuzzerRound size={38} /></div>
+                <div>
+                    <p class="chip">{buzzerChip}</p>
+                    <h3>Buzzer round</h3>
+                </div>
+            </div>
             <p class="body"><strong class="hi">Science Bowl-style</strong> toss-ups and bonuses across the <strong>life sciences</strong>.</p>
             <p class="note">Try a practice match at the optional <strong>Science Day</strong> workshop.</p>
         </article>
         <article class="card" on:pointerenter={() => (lively = "price")} on:pointerleave={() => (lively = "")}>
-            <div class="picture"><DitherMotif picture="price" color="#26d446" lively={lively === "price"} /></div>
-            <p class="chip">{caseChip}</p>
-            <h3>Biotech investment case</h3>
+            <div class="picture"><RoundPicture picture="price" lively={lively === "price"} /></div>
+            <div class="head">
+                <div class="tile"><BusinessSide size={38} /></div>
+                <div>
+                    <p class="chip">{caseChip}</p>
+                    <h3>Biotech investment case</h3>
+                </div>
+            </div>
             <ul class="steps">
                 <li><span class="ck"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><polyline points="40 144 96 200 224 72" /></svg></span><span>Get a <strong>real biotech case</strong> and data</span></li>
                 <li><span class="ck"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><polyline points="40 144 96 200 224 72" /></svg></span><span>Build an <strong class="hi">investment recommendation</strong></span></li>
@@ -71,7 +83,15 @@
 
     h2 {
         @include dk-section-title(center);
-        margin-bottom: 16px;
+
+        & {
+            margin-bottom: 16px;
+        }
+
+        // The About page has no intro line under the heading.
+        &:has(+ .grid) {
+            margin-bottom: 36px;
+        }
     }
 
     .intro {
@@ -125,6 +145,26 @@
         }
     }
 
+    .head {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 20px;
+    }
+
+    .tile {
+        width: 72px;
+        height: 72px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+        background: rgba(0, 224, 0, 0.1);
+        border: 1px solid rgba(0, 224, 0, 0.35);
+        color: $dk-accent;
+    }
+
     .chip {
         margin: 0 0 6px;
         font-size: 15px;
@@ -133,7 +173,7 @@
     }
 
     h3 {
-        margin: 0 0 18px;
+        margin: 0;
         font-size: 26px;
         font-weight: 700;
         color: $dk-text;

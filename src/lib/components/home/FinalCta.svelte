@@ -1,6 +1,5 @@
 <script lang="ts">
     import TiltLogo from "$lib/components/TiltLogo.svelte";
-    import DitherLight from "$lib/components/DitherLight.svelte";
     import { currentEvent } from "$lib/stores/stores";
     import { registrationOpen, registerHref } from "$lib/registration";
     import { newTabAttrs } from "$lib/util";
@@ -20,7 +19,6 @@
 
 <section class="final">
     <div class="band">
-        <DitherLight behind=".stag" />
         <TiltLogo class="stag" src="/images/biobrawl-stag.webp" width={480} height={488} />
         {#if isOpen}
             <h2>Registration closes {deadline}</h2>
@@ -52,7 +50,7 @@
         margin: 0 auto;
         padding: 56px 32px;
         text-align: center;
-        background: $dk-forest-deep; // flat: the light is DitherLight's
+        background: $dk-forest-deep;
 
         @media (max-width: $mobile-width) {
             padding: 40px 20px;

@@ -17,7 +17,7 @@
         <div class="copy">
             <h2>Organized by university students</h2>
             <ul class="bullets">
-                <li><span class="ck"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><polyline points="40 144 96 200 224 72" /></svg></span><span>Mostly <strong>pre-med UC Berkeley</strong> students, including a <strong>UCSF clinical research coordinator</strong></span></li>
+                <li><span class="ck"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><polyline points="40 144 96 200 224 72" /></svg></span><span>Our team includes a <strong>UCSF clinical research coordinator</strong></span></li>
                 <li><span class="ck"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><polyline points="40 144 96 200 224 72" /></svg></span><span>The competition <strong class="hi">we wish we had</strong> in high school</span></li>
             </ul>
             <a class="about" href="https://helix-ed.org/about-us">About HelixEd</a>
@@ -132,11 +132,6 @@
         @media (max-width: $mobile-width) {
             padding: 16px;
         }
-    }
-
-    // The icons move only while their card is hovered or focused.
-    .chip:not(:hover):not(:focus-within) :global(.icon .g) {
-        animation: none;
     }
 
     .tile {

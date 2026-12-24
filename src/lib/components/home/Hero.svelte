@@ -1,6 +1,5 @@
 <script lang="ts">
     import TiltLogo from "$lib/components/TiltLogo.svelte";
-    import DitherLight from "$lib/components/DitherLight.svelte";
     import { currentEvent } from "$lib/stores/stores";
     import { registrationOpen, registerHref } from "$lib/registration";
     import { newTabAttrs } from "$lib/util";
@@ -10,7 +9,6 @@
 </script>
 
 <section class="hero">
-    <DitherLight behind=".stag" />
     <div class="main">
         <div class="art" aria-hidden="true">
             <TiltLogo class="stag" src="/images/biobrawl-stag.webp" width={480} height={488} />
@@ -43,7 +41,7 @@
         position: relative;
         overflow: hidden;
         padding: 16px 0 36px;
-        background: $dk-forest-deep; // flat: the light is DitherLight's
+        background: $dk-forest-deep;
     }
 
     .main {
