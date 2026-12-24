@@ -20,10 +20,13 @@
     let playing: GainNode | undefined;
     let timers: ReturnType<typeof setTimeout>[] = [];
 
+    const loaded = new Map<BuzzerSound, AudioBuffer>();
+    const version = (s: BuzzerSound) => (loaded.has(s) ? s.recording : s.made)!;
+
     let bag: BuzzerSound[] = [];
     function next(): BuzzerSound {
         if (!bag.length) {
-            bag = [...buzzerSounds];
+            bag = buzzerSounds.filter((s) => s.made || loaded.has(s));
             for (let i = bag.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [bag[i], bag[j]] = [bag[j], bag[i]];
@@ -35,15 +38,17 @@
     }
 
     /** Fetches the recordings, once someone has shown they want noise. */
-    const loaded = new Map<BuzzerSound, AudioBuffer>();
     async function load(ctx: AudioContext) {
         for (const sound of buzzerSounds) {
             if (!sound.recording) continue;
             try {
                 const file = await fetch(sound.recording.src);
-                if (file.ok) loaded.set(sound, await ctx.decodeAudioData(await file.arrayBuffer()));
+                if (!file.ok) continue;
+                loaded.set(sound, await ctx.decodeAudioData(await file.arrayBuffer()));
+                // One that couldn't play until now joins the round under way.
+                if (!sound.made) bag.splice(Math.floor(Math.random() * (bag.length + 1)), 0, sound);
             } catch {
-                // The imitation plays instead.
+                // Do without this one.
             }
         }
     }
@@ -60,9 +65,9 @@
             playing?.gain.setTargetAtTime(0, now, 0.01);
             playing = audio.createGain();
             playing.connect(audio.destination);
+            playing.gain.value = version(sound).level;
             const recorded = loaded.get(sound);
-            playing.gain.value = recorded ? sound.recording!.level : sound.level;
-            if (!recorded) return sound.play(audio, playing, now + 0.005);
+            if (!recorded) return sound.made?.play(audio, playing, now + 0.005);
             const source = audio.createBufferSource();
             source.buffer = recorded;
             source.connect(playing);
@@ -77,7 +82,7 @@
         name = sound.name;
         lit = pressed = true;
         timers.forEach(clearTimeout);
-        timers = [setTimeout(() => (pressed = false), 180), setTimeout(() => (lit = false), (loaded.has(sound) ? sound.recording!.length : sound.length) * 1000)];
+        timers = [setTimeout(() => (pressed = false), 180), setTimeout(() => (lit = false), version(sound).length * 1000)];
         play(sound);
         navigator.vibrate?.(120);
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

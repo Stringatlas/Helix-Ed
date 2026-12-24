@@ -1,19 +1,18 @@
 /**
  * The buzzer's sounds. Most are made in the browser: imitations of familiar
  * joke sounds, not copies of anyone's recording. One with a `recording` plays
- * that file from /static once it has loaded, and the imitation until then.
+ * that file from /static once it has loaded, and `made`, if any, until then.
  * Only add recordings we may publish, and credit them on
  * helix-ed.org/attributions if their licence asks for it.
  *
  * `level` evens out how loud they are; `length` is in seconds.
  */
 type Play = (ctx: BaseAudioContext, out: AudioNode, t: number) => void;
+type Version = { length: number; level: number };
 export type BuzzerSound = {
     name: string;
-    length: number;
-    level: number;
-    play: Play;
-    recording?: { src: string; length: number; level: number };
+    made?: Version & { play: Play };
+    recording?: Version & { src: string };
 };
 
 type Tone = {
@@ -200,20 +199,30 @@ const wrongAnswer: Play = (ctx, out, t) => {
 };
 
 export const buzzerSounds: BuzzerSound[] = [
-    { name: "Air horn", length: 1.3, level: 0.1, play: airHorn },
+    { name: "Air horn", made: { length: 1.3, level: 0.1, play: airHorn } },
+    { name: "Boom", made: { length: 1.2, level: 0.12, play: boom } },
+    { name: "Boing", made: { length: 0.8, level: 0.27, play: boing } },
+    { name: "Ba dum tss", made: { length: 1.2, level: 0.27, play: baDumTss } },
+    { name: "Quack", made: { length: 0.65, level: 0.6, play: quack } },
+    { name: "Slide whistle", made: { length: 1.25, level: 0.1, play: slideWhistle } },
+    { name: "Dun dun dunnn", made: { length: 2.1, level: 0.2, play: dunDunDun } },
+    { name: "Wrong answer", made: { length: 0.95, level: 0.18, play: wrongAnswer } },
     {
         name: "Sad trombone",
-        length: 2.25,
-        level: 0.2,
-        play: sadTrombone,
+        made: { length: 2.25, level: 0.2, play: sadTrombone },
         // "Sad Trombone" by Joe Lamb, CC BY 3.0, shortened. The credit is on the Attributions page.
         recording: { src: "/sounds/sad-trombone.mp3", length: 3.7, level: 0.1 },
     },
-    { name: "Boom", length: 1.5, level: 0.12, play: boom },
-    { name: "Boing", length: 1.1, level: 0.27, play: boing },
-    { name: "Ba dum tss", length: 1.6, level: 0.27, play: baDumTss },
-    { name: "Quack", length: 0.65, level: 0.6, play: quack },
-    { name: "Slide whistle", length: 1.25, level: 0.1, play: slideWhistle },
-    { name: "Dun dun dunnn", length: 2.1, level: 0.2, play: dunDunDun },
-    { name: "Wrong answer", length: 0.95, level: 0.18, play: wrongAnswer },
+    // These are trimmed from Wikimedia Commons files that are in the public
+    // domain or CC0, so they need no credit. The file's name there is given.
+    // "American Elk Bugling.ogg", Jim Pisarowicz. Wind noise reduced.
+    { name: "Elk, for real", recording: { src: "/sounds/elk.mp3", length: 4, level: 0.22 } },
+    // "WWII submarine dive klaxon.ogg", United States Navy
+    { name: "Ahooga", recording: { src: "/sounds/ahooga.mp3", length: 1.85, level: 0.18 } },
+    // "Sheep bleating.ogg", earthcalling
+    { name: "Baa", recording: { src: "/sounds/sheep.mp3", length: 1.65, level: 0.23 } },
+    // "Luftrüssel.ogg", Flo Sorg
+    { name: "Party horn", recording: { src: "/sounds/party-horn.mp3", length: 1.15, level: 0.22 } },
+    // "218318 splicesound referee-whistle-blow-gymnasium.wav", SpliceSound
+    { name: "Foul!", recording: { src: "/sounds/referee.mp3", length: 1.4, level: 0.12 } },
 ];
