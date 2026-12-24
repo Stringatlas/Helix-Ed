@@ -166,8 +166,8 @@ $section-y: 96px;          // default vertical section padding
 $content-max: 1200px;
 
 // Dark "forest" surface (BioBrawl band, dark cards)
-@mixin forest-surface($at: 85% 15%) {
-    background: radial-gradient(circle at $at, $forest 0%, $ink 60%);
+@mixin forest-surface {
+    background: $ink;
     color: #fff;
 }
 
@@ -195,7 +195,7 @@ $content-max: 1200px;
     }
 }
 
-// Pill CTA with springy lift and green glow on hover.
+// Pill CTA with springy lift and a tight shadow on hover.
 // $size: small (nav) | large (hero)
 @mixin cta($size: small) {
     display: inline-flex;
@@ -229,7 +229,7 @@ $content-max: 1200px;
         color: #fff;
         text-decoration: none;
         transform: translateY(-2px) scale(1.025);
-        box-shadow: 0 8px 24px rgba(0, 224, 0, 0.45), 0 0 30px rgba(0, 255, 65, 0.3);
+        box-shadow: 0 4px 10px rgba(4, 33, 12, 0.3);
 
         :global(.arrow) {
             transform: translateX(4px);
@@ -240,12 +240,12 @@ $content-max: 1200px;
 // Dark variant of the CTA (forest pill)
 @mixin cta-dark($size: small) {
     @include cta($size);
-    @include forest-surface(80% 20%);
+    @include forest-surface;
     box-shadow: 0 3px 12px rgba(4, 33, 12, 0.35);
 
     &:hover,
     &:focus-visible {
-        box-shadow: 0 8px 24px rgba(4, 33, 12, 0.45), 0 0 26px rgba(124, 252, 138, 0.35);
+        box-shadow: 0 4px 10px rgba(4, 33, 12, 0.4);
     }
 }
 

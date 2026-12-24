@@ -10,7 +10,7 @@
                 <strong>Instructors</strong>, <strong>TAs</strong>, <strong>social media managers</strong> and <strong>BioBrawl moderators</strong>. Find your role.
             </p>
             <div class="actions">
-                <a class="apply" href={applyUrl} target="_blank" rel="noopener noreferrer">Apply now <span class="arrow">→</span></a>
+                <a class="apply" href={applyUrl} target="_blank" rel="noopener noreferrer">Apply now</a>
                 <a class="ghost" href="#positions">See open positions</a>
             </div>
         </div>

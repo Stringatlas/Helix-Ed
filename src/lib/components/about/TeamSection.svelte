@@ -1,6 +1,5 @@
 <script lang="ts">
     import { tick } from "svelte";
-    import { reveal } from "$lib/actions/reveal";
     import type { Instructor } from "$lib/types";
     import TeamCard from "./TeamCard.svelte";
 
@@ -91,8 +90,7 @@
 
 
 <section id="team">
-    <div class="inner" use:reveal>
-        <p class="eyebrow">Our team</p>
+    <div class="inner">
         <h2>Meet our team :)</h2>
 
         <div class="tabs" role="group" aria-label="Filter team">
@@ -126,9 +124,6 @@
     .inner {
         max-width: var(--content-max);
         margin: 0 auto;
-    }
-    .eyebrow {
-        @include eyebrow;
     }
     h2 {
         @include section-title;
@@ -168,7 +163,7 @@
     }
     // About 1.7 rows of cards are visible on a laptop; taller windows show more rows.
     .scroll {
-        max-height: clamp(520px, calc(100vh - 380px), 960px);
+        max-height: clamp(520px, calc(100svh - 380px), 960px);
         overflow-y: auto;
         padding: 6px;
         margin: -6px;

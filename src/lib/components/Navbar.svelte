@@ -285,7 +285,7 @@
                 -webkit-backdrop-filter: blur(10px);
                 border-bottom: 1px solid $border-nav;
                 font-size: 17px;
-                max-height: calc(100vh - $nav-height);
+                max-height: calc(100svh - $nav-height);
                 overflow-y: auto;
             }
 

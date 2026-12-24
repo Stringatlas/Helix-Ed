@@ -22,9 +22,9 @@ export function summaryText(course: Course): string {
     return (course.description ?? "").replace(/\s+/g, " ").trim();
 }
 
-// "Mon, Tue & Thu · 9:30–10:30 pm PST", skipping missing parts.
+// "Mon, Tue & Thu, 9:30–10:30 pm PST", skipping missing parts.
 export function daysAndTime(course: Course): string {
-    return [course.meetingDays, course.classTime].map((s) => s?.trim()).filter(Boolean).join(" · ");
+    return [course.meetingDays, course.classTime].map((s) => s?.trim()).filter(Boolean).join(", ");
 }
 
 // "24 classes on Zoom" / "24 classes" / "Zoom".
@@ -52,11 +52,11 @@ export function numericDates(course: Course): string {
     return course.dateRange?.trim() ?? "";
 }
 
-// Compact one-line meta: "6/18/26 – 8/9/26 · Thu & Sun · 7:00–8:30 pm PST · 15 classes".
+// Compact one-line meta: "6/18/26 – 8/9/26, Thu & Sun, 7:00–8:30 pm PST, 15 classes".
 export function compactMeta(course: Course): string {
     return [numericDates(course), course.meetingDays?.trim(), course.classTime?.trim(), course.classCount ? `${course.classCount} classes` : ""]
         .filter(Boolean)
-        .join(" · ");
+        .join(", ");
 }
 
 const SUBJECT_ORDER = ["math", "physics", "chemistry", "biology", "economics", "computer science"];

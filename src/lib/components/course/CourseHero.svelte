@@ -27,7 +27,7 @@
             </div>
             <div class="text">
                 <div class="eyebrow-row">
-                    <p class="eyebrow">{subjectLabel}{course.season ? ` · ${course.season}` : ""}</p>
+                    <p class="eyebrow">{subjectLabel}{course.season ? `, ${course.season}` : ""}</p>
                     <span class="status" class:open={course.registrationOpen}>
                         <span class="dot"></span>{course.registrationOpen ? "Registration open" : "Registration closed"}
                     </span>
@@ -152,7 +152,6 @@
             color: #166534;
             .dot {
                 background: $green-deep;
-                animation: dotPulse 2s ease-in-out infinite;
             }
         }
     }
@@ -202,9 +201,5 @@
     @keyframes rise {
         from { opacity: 0; transform: translateY(14px); }
         to { opacity: 1; transform: none; }
-    }
-    @keyframes dotPulse {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(0, 168, 0, 0.45); }
-        50% { box-shadow: 0 0 0 7px rgba(0, 168, 0, 0); }
     }
 </style>

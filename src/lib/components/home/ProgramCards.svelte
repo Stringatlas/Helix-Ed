@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { reveal } from "$lib/actions/reveal";
     import { BIOBRAWL_PROMO, isBioBrawlRegistrationOpen } from "$lib/util";
 
     const registrationOpen = isBioBrawlRegistrationOpen();
@@ -11,7 +10,7 @@
     <div class="inner">
         <h2>Two ways to grow as a young scientist</h2>
         <div class="grid">
-            <div class="card light" use:reveal>
+            <div class="card light">
                 <div class="head">
                     <div class="tile"><SummerCourses size={34} /></div>
                     <div>
@@ -22,9 +21,9 @@
                 <p class="text">
                     <strong>Math, physics, chemistry, biology &amp; economics.</strong> A strong start before the school year.
                 </p>
-                <a class="link" href="/#courses">Explore summer courses <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="link" href="/#courses">Explore summer courses</a>
             </div>
-            <div class="card dark" use:reveal={{ delay: 80 }}>
+            <div class="card dark">
                 <div class="head">
                     <div class="tile"><PastResults size={34} /></div>
                     <div>
@@ -35,7 +34,7 @@
                 <p class="text">
                     Our annual online biology competition for grades 6–12.{#if registrationOpen}{" "}Registration for BioBrawl {BIOBRAWL_PROMO.year} is open now.{/if}
                 </p>
-                <a class="link" href={BIOBRAWL_PROMO.url}>Learn about BioBrawl <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="link" href={BIOBRAWL_PROMO.url}>Learn about BioBrawl</a>
             </div>
         </div>
     </div>
@@ -67,7 +66,7 @@
     }
 
     .card {
-        @include lift(".tile :global(svg)", ".arrow");
+        @include lift(".tile :global(svg)");
         border-radius: $radius-panel;
         padding: 40px;
         display: flex;

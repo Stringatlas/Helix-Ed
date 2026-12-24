@@ -27,7 +27,7 @@
         {#if course.season}<p class="season">{course.season}</p>{/if}
         <p class="price">{typeof course.tuition === "number" ? `$${course.tuition}` : "Tuition TBA"}</p>
         {#if course.registrationOpen}
-            <a class="reg" href={course.registrationForm ?? "#"}>Register now <span class="arrow">→</span></a>
+            <a class="reg" href={course.registrationForm ?? "#"}>Register now</a>
         {:else}
             <button class="reg closed" type="button" disabled>Registration closed</button>
         {/if}

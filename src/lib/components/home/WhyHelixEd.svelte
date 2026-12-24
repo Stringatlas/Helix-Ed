@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { reveal } from "$lib/actions/reveal";
     import GraduationCap from "$lib/components/icons/GraduationCap.svelte";
     import Lightbulb from "$lib/components/icons/Lightbulb.svelte";
     import Rocket from "$lib/components/icons/Rocket.svelte";
@@ -9,9 +8,7 @@
             icon: GraduationCap,
             title: "Taught by university students",
             text: [
-                { t: "Mostly " },
-                { t: "pre-med UC Berkeley", tone: "ink" },
-                { t: " students who " },
+                { t: "Our instructors " },
                 { t: "remember being in your shoes", tone: "green" },
                 { t: "." },
             ],
@@ -31,11 +28,10 @@
 
 <section id="why">
     <div class="inner">
-        <p class="eyebrow">Why HelixEd</p>
         <h2>Helping kids turn curiosity into a future in STEM</h2>
         <div class="grid">
-            {#each cards as c, i}
-                <div class="card" use:reveal={{ delay: i * 80 }}>
+            {#each cards as c}
+                <div class="card">
                     <div class="top">
                         <span class="icon"><svelte:component this={c.icon} size={30} /></span>
                         <h3>{c.title}</h3>
@@ -55,10 +51,6 @@
     .inner {
         max-width: var(--content-max);
         margin: 0 auto;
-    }
-    .eyebrow {
-        @include eyebrow;
-        margin: 0 0 10px;
     }
     h2 {
         @include section-title;
@@ -111,9 +103,6 @@
     }
     strong {
         font-weight: 700;
-    }
-    .ink {
-        color: $ink;
     }
     .green {
         color: #00a000;

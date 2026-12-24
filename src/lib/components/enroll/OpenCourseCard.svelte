@@ -19,7 +19,7 @@
 <article class="card">
     <div class="tile" style="background: {tint.bg}; color: {tint.fg}">
         <div class="badge"><SubjectIcon subject={course.subject ?? ""} size={52} /></div>
-        <p>{label}{course.season ? ` · ${course.season}` : ""}</p>
+        <p>{label}{course.season ? `, ${course.season}` : ""}</p>
     </div>
     <div class="body">
         <div class="status">
@@ -51,7 +51,7 @@
             {/if}
         </div>
         <div class="actions">
-            <a {href} class="cta">View course <span class="arrow">→</span></a>
+            <a {href} class="cta">View course</a>
             {#if course.registrationForm}
                 <a href={course.registrationForm} class="ghost">Register now</a>
             {/if}
@@ -136,14 +136,6 @@
         height: 8px;
         border-radius: 50%;
         background: $green-deep;
-        animation: pulse 2s ease-in-out infinite;
-    }
-    @keyframes pulse {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(0, 168, 0, 0.45); }
-        50% { box-shadow: 0 0 0 7px rgba(0, 168, 0, 0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-        .dot { animation: none; }
     }
     h3 {
         margin: 0;

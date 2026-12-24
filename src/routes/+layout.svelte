@@ -60,7 +60,7 @@
     }
 
     main {
-        min-height: calc(100vh - $nav-height);
+        min-height: calc(100svh - $nav-height);
     }
 
     * {

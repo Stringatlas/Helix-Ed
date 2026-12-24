@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { reveal } from "$lib/actions/reveal";
     import { capitalizeFirstLetter } from "$lib/util";
     import SubjectIcon from "$lib/components/icons/SubjectIcon.svelte";
 
@@ -28,18 +27,18 @@
             <div class="intro">
                 <h2>Start with the fundamentals</h2>
             </div>
-            <a href="/enroll" class="cta">See course details &amp; enroll <span class="arrow">→</span></a>
+            <a href="/enroll" class="cta">See course details &amp; enroll</a>
         </div>
         <div class="row">
-            {#each subjects as s, i (s)}
+            {#each subjects as s (s)}
                 {@const key = s.toLowerCase()}
                 {@const label = capitalizeFirstLetter(s)}
                 {@const t = tints[key] ?? neutral}
-                <a class="tile" href={hasData ? `/subjects/${key}` : "/enroll"} use:reveal={{ delay: i * 80 }}>
+                <a class="tile" href={hasData ? `/subjects/${key}` : "/enroll"}>
                     <span class="icon" style="background: {t.bg}; color: {t.fg}">
                         <SubjectIcon subject={label} size={30} />
                     </span>
-                    <h3>{label} <span class="arrow" aria-hidden="true">→</span></h3>
+                    <h3>{label}</h3>
                     <p>Online intro course</p>
                 </a>
             {/each}
@@ -86,7 +85,7 @@
     }
     .tile {
         @include card;
-        @include lift(".icon :global(svg)", ".arrow");
+        @include lift(".icon :global(svg)");
         display: block;
         padding: 30px;
         color: $ink;
@@ -109,17 +108,9 @@
         margin-bottom: 18px;
     }
     h3 {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
         margin: 0 0 6px;
         font-size: 21px;
         font-weight: 800;
-    }
-    h3 .arrow {
-        color: $green-text;
-        font-size: 18px;
     }
     p {
         margin: 0;

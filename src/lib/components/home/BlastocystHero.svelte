@@ -268,10 +268,10 @@
             </p>
             <div class="hero-btns">
                 {#if biobrawlSeason}
-                    <a href="#biobrawl" class="btn-primary dark">Explore BioBrawl <span class="arrow">→</span></a>
+                    <a href="#biobrawl" class="btn-primary dark">Explore BioBrawl</a>
                     <a href="#courses" class="btn-ghost green">About summer courses</a>
                 {:else}
-                    <a href="#courses" class="btn-primary">Explore summer courses <span class="arrow">→</span></a>
+                    <a href="#courses" class="btn-primary">Explore summer courses</a>
                     <a href="#biobrawl" class="btn-ghost">About BioBrawl</a>
                 {/if}
             </div>
