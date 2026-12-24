@@ -1,11 +1,10 @@
 // Basic service worker for caching static assets
-const CACHE_NAME = 'helix-ed-v1';
+const CACHE_NAME = 'helix-ed-v2';
 const STATIC_CACHE = [
     '/',
-    '/logo.png',
+    '/logo.webp',
     '/favicon.png',
-    '/Montserrat.ttf',
-    '/Inter.ttf',
+    '/Montserrat.woff2',
     '/IstokWeb.ttf'
 ];
 

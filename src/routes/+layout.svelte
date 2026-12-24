@@ -20,8 +20,10 @@
 
 <JsonLd data={{
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Helix-Ed",
+    "@type": "EducationalOrganization",
+    name: "HelixEd",
+    alternateName: "Helix-Ed",
+    description: "Online summer science courses and the BioBrawl biology competition for grades 6–12, run by university students.",
     url: "https://helix-ed.org/",
     logo: "https://helix-ed.org/logo.png",
     sameAs: [

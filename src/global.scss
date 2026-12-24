@@ -100,15 +100,20 @@ $mobile-width: 750px;
 }
 
 @font-face {
-    font-family: "Inter";
-    src: url("/Inter.ttf");
+    font-family: "Montserrat";
+    src: url("/Montserrat.woff2") format("woff2");
+    font-weight: 100 900;
     font-display: swap;
+    unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2215;
 }
 
+// Accented and symbol characters; only downloaded by pages that use one.
 @font-face {
     font-family: "Montserrat";
-    src: url("/Montserrat.ttf");
+    src: url("/Montserrat-ext.woff2") format("woff2");
+    font-weight: 100 900;
     font-display: swap;
+    unicode-range: U+100-130, U+132-151, U+154-24F, U+2B0-2C5, U+2C7-2D9, U+2DB, U+2DD-36F, U+1E00-1EFF, U+2070-20AB, U+20AD-20CF, U+2100-2121, U+2123-218F, U+219A-2211, U+2213-2214, U+2216-22FF, U+25A0-25FF, U+FB01-FB02;
 }
 
 @font-face {

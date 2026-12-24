@@ -26,7 +26,7 @@
 <footer>
     <div class="top">
         <div class="brand">
-            <a class="logo" href="/"><img src="/logo.png" alt="HelixEd" /></a>
+            <a class="logo" href="/"><img src="/logo.webp" alt="HelixEd" width="480" height="150" /></a>
             <p class="blurb">
                 Empowering future scientists in grades 6–12.
             </p>

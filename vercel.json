@@ -37,7 +37,7 @@
             "headers": [
                 {
                     "key": "Link",
-                    "value": "</Montserrat.ttf>; rel=preload; as=font; crossorigin, </Inter.ttf>; rel=preload; as=font; crossorigin, </logo.png>; rel=preload; as=image; fetchpriority=high"
+                    "value": "</Montserrat.woff2>; rel=preload; as=font; type=\"font/woff2\"; crossorigin, </logo.webp>; rel=preload; as=image; fetchpriority=high"
                 }
             ]
         },

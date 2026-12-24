@@ -740,22 +740,21 @@ export async function createBlastocyst({
             this.cu.uTime.value += dt;
         }
     }
-    /* the blastocyst: the program cells are the inner cell mass, pulled together around ICM and pressed to one side of the shell, which leaves
-   the fluid cavity on the other; RS is the inside of the thin outer cell layer, RZ the clear shell (zona pellucida) */
-    const RS = RC * 3.2,
-        RZ = RC * 3.85,
-        ICM = V(-RC * 0.52, 0, RC * 0.52);
+    /* the blastocyst: the program cells, pulled together in the middle; RS is the inside of the thin outer cell layer, RZ the clear shell
+       (zona pellucida). In a real one the inner cells sit to one side of a fluid cavity, but that looked lopsided on the page. */
+    const RS = RC * 3,
+        RZ = RC * 3.65;
     /* where the packing settles, in cell radii, so the page opens on it at rest */
     const PACKED = [
-        [-2.06, 1.03],
-        [-1.05, 2.06],
-        [0.71, 2.12],
-        [-0.91, 0.13],
-        [-0.06, 1.01],
-        [1.47, 0.6],
-        [-2.15, -0.65],
-        [-0.72, -1.5],
-        [0.64, -0.66],
+        [-1.63, 0.6],
+        [-0.59, 1.67],
+        [1.09, 1.63],
+        [-0.34, -0.31],
+        [0.33, 0.41],
+        [1.86, 0.13],
+        [-1.67, -1.03],
+        [-0.22, -1.88],
+        [1.17, -1.2],
     ];
     const cells = [];
     /* one cell per task: together they are a few hundred ms of geometry, which would freeze the page */
@@ -791,9 +790,8 @@ export async function createBlastocyst({
             nm = shellMat("#4f9a63", 0.3);
         for (let i = 0; i < N; i++) {
             const a = (2 * Math.PI * (i + 0.2 * r())) / N,
-                near = 0.5 + 0.5 * Math.cos(a - Math.atan2(ICM.z, ICM.x)),
-                th = RC * (0.15 + 0.09 * near),
-                R0 = RS + RC * 0.24; /* thinner where it only holds in the fluid */
+                th = RC * 0.2,
+                R0 = RS + RC * 0.24;
             for (const [k, m, o] of [
                 [1, cm, 1],
                 [0.42, nm, 1],
@@ -1744,9 +1742,9 @@ export async function createBlastocyst({
                 const v = Math.hypot(c.vel.x, c.vel.z);
                 if (v > RC * 14) c.vel.multiplyScalar((RC * 14) / v);
             } else {
-                /* cells stick together: each is drawn to the middle of the mass, so a cell pulled away slides back in */ c.vel.x +=
-                    (ICM.x - p.x) * PULL * dt;
-                c.vel.z += (ICM.z - p.z) * PULL * dt;
+                /* cells stick together: each is drawn to the middle of the mass, so a cell pulled away slides back in */ c.vel.x -=
+                    p.x * PULL * dt;
+                c.vel.z -= p.z * PULL * dt;
                 c.vel.multiplyScalar(Math.exp(-3 * dt));
                 c.vel.y = (c.home.y - p.y) * 1.5;
             }

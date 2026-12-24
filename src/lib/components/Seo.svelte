@@ -3,7 +3,9 @@
 
     export let title: string;
     export let description: string;
-    export let image = "https://helix-ed.org/logo.png";
+    // 1200x630 preview shown when a link is shared.
+    const shareImage = "https://helix-ed.org/images/helixed-share.jpg";
+    export let image = shareImage;
     export let noindex = false;
 
     $: canonical = `https://helix-ed.org${$page.url.pathname === "/" ? "/" : $page.url.pathname}`;
@@ -22,7 +24,12 @@
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
-    <meta property="og:site_name" content="Helix-Ed" />
+    {#if image === shareImage}
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="HelixEd: online summer science courses and BioBrawl, for grades 6–12" />
+    {/if}
+    <meta property="og:site_name" content="HelixEd" />
     <meta property="og:locale" content="en_US" />
 
     <meta name="twitter:card" content="summary_large_image" />

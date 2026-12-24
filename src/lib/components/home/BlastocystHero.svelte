@@ -5,7 +5,7 @@
     $lib/blastocyst/content.ts, the 3D scene in $lib/blastocyst/scene.js.
 
     Performance notes
-    - three.js and the scene load after the page is idle. Until then, and for
+    - three.js and the scene load after the rest of the page. Until then, and for
       good where WebGL is missing, a still image of the same view holds the
       place, so nothing shifts.
     - It draws only while on screen. Under prefers-reduced-motion the cells
@@ -15,6 +15,10 @@
     import { onMount, onDestroy, tick } from "svelte";
     import { PROGRAMS, WORDS, inBiobrawlSeason } from "$lib/blastocyst/content";
     import type { Blastocyst, HeroState } from "$lib/blastocyst/scene";
+    import { BIOBRAWL_PROMO } from "$lib/util";
+
+    /** Subjects with a page this season (Sanity); the others link to the course list. */
+    export let featuredSubjects: string[] = [];
 
     // ---- Seasonal buttons --------------------------------------------------
     // Computed at render time, so the prerendered HTML reflects the build date
@@ -60,7 +64,9 @@
 
     let scene: Blastocyst | null = null;
     let ready = false;
+    let failed = false;
     let gone = false;
+    let queued = -1; // "Look inside" pressed before the scene finished loading
     let visible = false;
     let canHover = true;
     let io: IntersectionObserver | undefined;
@@ -74,6 +80,21 @@
     };
     $: program = PROGRAMS[view.program];
     $: unit = program.units[view.unit];
+    $: subject = program.name.toLowerCase();
+    $: more =
+        program.group === "BioBrawl"
+            ? { href: BIOBRAWL_PROMO.url, text: "About the BioBrawl competition" }
+            : featuredSubjects.some((s) => s.toLowerCase() === subject)
+              ? { href: `/subjects/${subject}`, text: `See the ${subject} course` }
+              : { href: "/enroll", text: "See all summer courses" };
+
+    function lookInside() {
+        if (scene) scene.openProgram(view.program);
+        else {
+            queued = view.program;
+            load();
+        }
+    }
 
     // The control that was pressed disappears as the view changes. For keyboard
     // users, put focus on the new card's heading instead of losing it.
@@ -91,7 +112,17 @@
         if (e.detail === 0 && (e.target as HTMLElement).closest("button")) refocus = true;
     }
 
+    // The scene is the heaviest download on the page, so it waits until
+    // everything else has loaded and painted, or until someone reaches for it.
+    let started = false;
+    let loadTimer: ReturnType<typeof setTimeout> | undefined;
+    function loadSoon() {
+        loadTimer = setTimeout(load, 1000);
+    }
+
     async function load() {
+        if (started || gone) return;
+        started = true;
         try {
             const { createBlastocyst } = await import("$lib/blastocyst/scene.js");
             if (gone) return;
@@ -105,14 +136,18 @@
                 onLost: () => {
                     scene = null;
                     ready = false;
+                    failed = true;
+                    view = { ...view, level: 0, busy: false };
                 },
                 cancelled: () => gone,
             });
             if (!scene) return;
             ready = true;
             scene.setActive(visible);
+            if (queued >= 0) scene.openProgram(queued);
         } catch (e) {
             // No WebGL, or the chunk didn't load: the still image stays.
+            failed = true;
             console.warn("Hero 3D unavailable", e);
         }
     }
@@ -127,13 +162,15 @@
         });
         io.observe(stage);
 
-        if ("requestIdleCallback" in window) window.requestIdleCallback(() => !gone && load(), { timeout: 1500 });
-        else setTimeout(() => !gone && load(), 300);
+        if (document.readyState === "complete") loadSoon();
+        else window.addEventListener("load", loadSoon, { once: true });
     });
 
     onDestroy(() => {
         gone = true;
         clearTimeout(typeTimer);
+        clearTimeout(loadTimer);
+        if (typeof window !== "undefined") window.removeEventListener("load", loadSoon);
         io?.disconnect();
         scene?.destroy();
         scene = null;
@@ -145,11 +182,12 @@
         <div class="hero-text">
             <h1>
                 <span class="nowrap">Empowering future</span><br />
-                <span class="typed nowrap" aria-hidden="true">{typed}<span class="caret">|</span></span>
+                <!-- Drawn by CSS, so the heading's text is only the full sentence below. -->
+                <span class="typed nowrap" data-word={typed} aria-hidden="true"><span class="caret" /></span>
                 <span class="sr-only">scientists, engineers, doctors and innovators</span>
             </h1>
             <p class="lede">
-                <strong>Summer science courses</strong> and the <strong>BioBrawl</strong> competition, run by
+                <strong>Online summer science courses</strong> and the <strong>BioBrawl</strong> biology competition, run by
                 <strong class="ink">university students</strong> for grades 6–12.
             </p>
             <div class="hero-btns">
@@ -165,22 +203,25 @@
 
         <div class="cells">
             <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
-            <div class="stage" class:ready bind:this={stage} style="--g: {program.col}" on:click={noteKeyboard}>
-                <img
-                    class="still"
-                    src="/images/blastocyst.webp"
-                    width="800"
-                    height="800"
-                    alt="A blastocyst: nine cells pressed together inside a clear shell"
-                    fetchpriority="high"
-                />
+            <div class="stage" class:ready bind:this={stage} style="--g: {program.col}" on:click={noteKeyboard} on:pointerenter={load}>
+                <picture>
+                    <source media="(max-width: 700px)" srcset="/images/blastocyst-small.webp" />
+                    <img
+                        class="still"
+                        src="/images/blastocyst.webp"
+                        width="720"
+                        height="720"
+                        alt="Nine cells pressed together inside a clear shell, one for each HelixEd program"
+                        fetchpriority="high"
+                    />
+                </picture>
                 <canvas bind:this={canvas} aria-hidden="true" />
                 <div class="labels" bind:this={labels} />
 
-                {#if ready}
+                {#if view.level > 0}
                     <div class="scale" aria-hidden="true"><b>{view.scale[0]}</b><span>{view.scale[1]}</span></div>
 
-                    {#if view.level > 0 && !view.busy}
+                    {#if !view.busy}
                         <nav class="crumbs" aria-label="Zoom level">
                             <button type="button" on:click={() => scene?.backTo(0)}>← Cells</button>
                             {#if view.level === 2}
@@ -189,47 +230,52 @@
                             <b>{view.level === 2 ? unit.name : program.name}</b>
                         </nav>
                     {/if}
+                {/if}
 
-                    <div class="card" class:away={view.busy && view.level !== 0}>
-                        {#if view.level === 0}
-                            <p class="kind">{program.group}</p>
-                            <h2 bind:this={heading} tabindex="-1">{program.name}</h2>
-                            <p>{program.desc}</p>
-                            <p>
-                                Inside are <b>{program.units.length} chromosomes</b>, one per
-                                {program.group === "BioBrawl" ? "part" : "unit"}.
-                            </p>
-                            <button type="button" class="go" on:click={() => scene?.openProgram(view.program)}>
+                <div class="card" class:away={view.busy && view.level !== 0}>
+                    {#if view.level === 0}
+                        <p class="kind">{program.group}</p>
+                        <h2 bind:this={heading} tabindex="-1">{program.name}</h2>
+                        <p>{program.desc}</p>
+                        <p>
+                            Inside are <b>{program.units.length} chromosomes</b>, one per
+                            {program.group === "BioBrawl" ? "part" : "unit"}.
+                        </p>
+                        {#if !failed}
+                            <button type="button" class="go" on:click={lookInside}>
                                 Look inside <span aria-hidden="true">→</span>
                             </button>
-                        {:else if view.level === 1}
-                            <p class="kind">{program.group}</p>
-                            <h2 bind:this={heading} tabindex="-1">{program.name}</h2>
-                            <p>Pick a chromosome to zoom down to its DNA.</p>
-                            <div class="units">
-                                {#each program.units as u, i}
-                                    <button
-                                        type="button"
-                                        on:click={() => scene?.openUnit(i)}
-                                        on:mouseenter={() => scene?.hoverUnit(i)}
-                                        on:mouseleave={() => scene?.hoverUnit(-1)}
-                                        on:focus={() => scene?.hoverUnit(i)}
-                                        on:blur={() => scene?.hoverUnit(-1)}>{u.name}</button
-                                    >
-                                {/each}
-                            </div>
-                        {:else}
-                            <p class="kind">{program.name}, {view.unit + 1} of {program.units.length}</p>
-                            <h2 bind:this={heading} tabindex="-1">{unit.name}</h2>
-                            <ol>
-                                {#each unit.topics as t}<li>{t}</li>{/each}
-                            </ol>
                         {/if}
-                        {#if view.level > 0 && program.group === "Summer course"}
-                            <p class="note">From a recent syllabus. Topics may change.</p>
-                        {/if}
-                    </div>
+                    {:else if view.level === 1}
+                        <p class="kind">{program.group}</p>
+                        <h2 bind:this={heading} tabindex="-1">{program.name}</h2>
+                        <p>Pick a chromosome to zoom down to its DNA.</p>
+                        <div class="units">
+                            {#each program.units as u, i}
+                                <button
+                                    type="button"
+                                    on:click={() => scene?.openUnit(i)}
+                                    on:mouseenter={() => scene?.hoverUnit(i)}
+                                    on:mouseleave={() => scene?.hoverUnit(-1)}
+                                    on:focus={() => scene?.hoverUnit(i)}
+                                    on:blur={() => scene?.hoverUnit(-1)}>{u.name}</button
+                                >
+                            {/each}
+                        </div>
+                    {:else}
+                        <p class="kind">{program.name}, {view.unit + 1} of {program.units.length}</p>
+                        <h2 bind:this={heading} tabindex="-1">{unit.name}</h2>
+                        <ol>
+                            {#each unit.topics as t}<li>{t}</li>{/each}
+                        </ol>
+                    {/if}
+                    {#if view.level > 0 && program.group === "Summer course"}
+                        <p class="note">From a recent syllabus. Topics may change.</p>
+                    {/if}
+                    <a class="more" href={more.href}>{more.text}</a>
+                </div>
 
+                {#if ready}
                     <p class="hint" aria-hidden="true">
                         {#if view.busy}&nbsp;{:else if view.level === 0}{canHover ? "Click" : "Tap"} a cell to look inside{:else if view.level === 1}{canHover
                                 ? "Click"
@@ -281,13 +327,18 @@
     .typed {
         // Design's #00a000: 3.2:1 on the hero background, passing AA for large text.
         color: #00a000;
+
+        &::before {
+            content: attr(data-word);
+        }
     }
 
     .caret {
         display: inline-block;
         width: 3px;
+        height: 1em;
         margin-left: 3px;
-        color: transparent;
+        vertical-align: -0.12em;
         background: $green-deep;
     }
 
@@ -576,6 +627,16 @@
 
     .go {
         @include cta(small);
+    }
+
+    .more {
+        display: block;
+        width: fit-content;
+        margin-top: 12px;
+        font-size: 14px;
+        font-weight: 700;
+        color: $green-text;
+        text-underline-offset: 3px;
     }
 
     .units {
