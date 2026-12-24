@@ -5,7 +5,7 @@
             <p>Have questions about our courses? Want to learn more about what makes HelixEd special?</p>
         </div>
         <div class="buttons">
-            <a href="/contact" class="primary">Contact us <span class="arrow">→</span></a>
+            <a href="/contact" class="primary">Contact us</a>
             <a href="/about-us" class="secondary">Learn more</a>
         </div>
     </div>
@@ -16,7 +16,7 @@
         @include section(0, 96px);
     }
     .band {
-        @include forest-surface(78% 40%);
+        @include forest-surface;
         max-width: var(--content-max);
         margin: 0 auto;
         border-radius: 32px;
@@ -70,18 +70,11 @@
         padding: 16px 32px;
         border: 2px solid #b6ffbf;
         transition: transform 0.28s cubic-bezier(0.34, 1.3, 0.64, 1), box-shadow 0.28s ease;
-        :global(.arrow) {
-            display: inline-block;
-            transition: transform 0.25s ease;
-        }
         &:hover,
         &:focus-visible {
             color: #02140a;
             transform: translateY(-2px) scale(1.025);
-            box-shadow: 0 8px 24px rgba(0, 224, 0, 0.45), 0 0 30px rgba(0, 255, 65, 0.3);
-            :global(.arrow) {
-                transform: translateX(4px);
-            }
+            box-shadow: 0 4px 10px rgba(4, 33, 12, 0.4);
         }
     }
     .secondary {

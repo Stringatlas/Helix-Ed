@@ -4,7 +4,6 @@
     import JsonLd from "$lib/components/JsonLd.svelte";
     import { seedCourses } from "$lib/stores/stores";
     import type { PageData } from "./$types";
-    import { reveal } from "$lib/actions/reveal";
     import EnrollHero from "$lib/components/enroll/EnrollHero.svelte";
     import OpenCourseCard from "$lib/components/enroll/OpenCourseCard.svelte";
     import ClosedCourseCard from "$lib/components/enroll/ClosedCourseCard.svelte";
@@ -72,7 +71,7 @@
             {#if openCourses.length > 0}
                 <div class="stack">
                     {#each openCourses as course (course.slug.current)}
-                        <div use:reveal><OpenCourseCard {course} /></div>
+                        <OpenCourseCard {course} />
                     {/each}
                 </div>
             {:else}

@@ -8,7 +8,7 @@
 
     Props
       size      px, default 24
-      animated  idle motion on/off, default true (the global reduced-motion
+      animated  idle motion on/off, default false (the global reduced-motion
                 guard also stops it)
       delay     seconds; negative values start mid-cycle so a row of icons
                 doesn't move in lockstep
@@ -17,7 +17,7 @@
 -->
 <script lang="ts">
     export let size = 24;
-    export let animated = true;
+    export let animated = false;
     export let delay = 0;
     export let label: string | undefined = undefined;
 </script>
@@ -56,7 +56,7 @@
     }
 
     @keyframes shine {
-        0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 0 rgba(60,255,90,0)); }
-        50% { transform: translateY(-4px); filter: drop-shadow(0 0 8px rgba(60,255,90,.7)); }
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
     }
 </style>

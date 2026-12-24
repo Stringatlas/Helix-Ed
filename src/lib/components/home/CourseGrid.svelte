@@ -1,13 +1,12 @@
 <script lang="ts">
-    import { reveal } from "$lib/actions/reveal";
     import { capitalizeFirstLetter } from "$lib/util";
-    import SubjectIcon from "$lib/components/icons/SubjectIcon.svelte";
+    import DitherMotif from "$lib/components/DitherMotif.svelte";
 
     export let featuredSubjects: string[] = [];
 
     const fallbackSubjects = ["Math", "Physics", "Chemistry", "Biology", "Economics"];
 
-    // Tile tint (bg) and icon color per lowercased subject.
+    // Picture background and ink per lowercased subject.
     const tints: Record<string, { bg: string; fg: string }> = {
         math: { bg: "#eaf3e6", fg: "#007a00" },
         physics: { bg: "#eff6ff", fg: "#1d4ed8" },
@@ -17,6 +16,9 @@
         "computer science": { bg: "#f0fdfa", fg: "#0f766e" },
     };
     const neutral = { bg: "#eaf3e6", fg: "#007a00" };
+
+    // The tile under the cursor, a finger or the keyboard moves faster.
+    let lively = "";
 
     $: hasData = featuredSubjects.length > 0;
     $: subjects = hasData ? featuredSubjects : fallbackSubjects;
@@ -28,18 +30,24 @@
             <div class="intro">
                 <h2>Start with the fundamentals</h2>
             </div>
-            <a href="/enroll" class="cta">See course details &amp; enroll <span class="arrow">→</span></a>
+            <a href="/enroll" class="cta">See course details &amp; enroll</a>
         </div>
         <div class="row">
-            {#each subjects as s, i (s)}
+            {#each subjects as s (s)}
                 {@const key = s.toLowerCase()}
-                {@const label = capitalizeFirstLetter(s)}
                 {@const t = tints[key] ?? neutral}
-                <a class="tile" href={hasData ? `/subjects/${key}` : "/enroll"} use:reveal={{ delay: i * 80 }}>
-                    <span class="icon" style="background: {t.bg}; color: {t.fg}">
-                        <SubjectIcon subject={label} size={30} />
+                <a
+                    class="tile"
+                    href={hasData ? `/subjects/${key}` : "/enroll"}
+                    on:pointerenter={() => (lively = key)}
+                    on:pointerleave={() => (lively = "")}
+                    on:focus={() => (lively = key)}
+                    on:blur={() => (lively = "")}
+                >
+                    <span class="picture" style="background: {t.bg}">
+                        <DitherMotif subject={key} color={t.fg} lively={lively === key} />
                     </span>
-                    <h3>{label} <span class="arrow" aria-hidden="true">→</span></h3>
+                    <h3>{capitalizeFirstLetter(s)}</h3>
                     <p>Online intro course</p>
                 </a>
             {/each}
@@ -85,41 +93,42 @@
         }
     }
     .tile {
-        @include card;
-        @include lift(".icon :global(svg)", ".arrow");
         display: block;
-        padding: 30px;
         color: $ink;
         text-decoration: none;
-        @media (max-width: $mobile-width) {
-            padding: 20px;
+        &:hover h3 {
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
         }
         &:focus-visible {
             outline: 3px solid $green-text;
-            outline-offset: 3px;
+            outline-offset: 6px;
+            border-radius: $radius-tile;
         }
     }
-    .icon {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 60px;
-        height: 60px;
+    .picture {
+        position: relative;
+        display: block;
+        aspect-ratio: 1;
+        overflow: hidden;
         border-radius: $radius-tile;
-        margin-bottom: 18px;
+        margin-bottom: 16px;
+    }
+    // In pairs on phones: an odd one out takes the whole row.
+    @media (max-width: $mobile-width) {
+        .tile:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
+
+            .picture {
+                aspect-ratio: 2;
+            }
+        }
     }
     h3 {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-        margin: 0 0 6px;
+        margin: 0 0 4px;
         font-size: 21px;
         font-weight: 800;
-    }
-    h3 .arrow {
-        color: $green-text;
-        font-size: 18px;
     }
     p {
         margin: 0;

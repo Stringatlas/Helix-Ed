@@ -1,11 +1,6 @@
-<script lang="ts">
-    import { reveal } from "$lib/actions/reveal";
-</script>
-
 <section id="partners">
-    <div class="band" use:reveal>
+    <div class="band">
         <div class="copy">
-            <p class="eyebrow">Partnerships</p>
             <h2>Working with Math for Real</h2>
             <p class="text">We partner with organizations that share our goal of making strong STEM education available to more students.</p>
         </div>
@@ -37,9 +32,6 @@
     }
     .copy {
         flex: 1 1 420px;
-    }
-    .eyebrow {
-        @include eyebrow;
     }
     h2 {
         margin: 0 0 10px;

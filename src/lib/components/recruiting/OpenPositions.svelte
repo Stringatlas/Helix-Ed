@@ -1,6 +1,4 @@
 <script lang="ts">
-    import { reveal } from "$lib/actions/reveal";
-
     type Role = { title: string; tag: string; dark?: boolean; text: { t: string; b?: boolean; g?: boolean }[]; icon: string[] };
 
     const roles: Role[] = [
@@ -34,11 +32,10 @@
 
 <section id="positions">
     <div class="inner">
-        <p class="eyebrow">Open positions</p>
         <h2>Find your role</h2>
         <div class="grid">
-            {#each roles as r, i}
-                <article class="card" use:reveal={{ delay: (i % 2) * 80 }}>
+            {#each roles as r}
+                <article class="card">
                     <div class="row">
                         <span class="icon" class:dark={r.dark}>
                             <svg width="28" height="28" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{@html r.icon.join("")}</svg>
@@ -61,9 +58,6 @@
     .inner {
         max-width: var(--content-max);
         margin: 0 auto;
-    }
-    .eyebrow {
-        @include eyebrow;
     }
     h2 {
         @include section-title;

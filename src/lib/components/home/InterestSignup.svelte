@@ -1,7 +1,6 @@
 <script lang="ts">
     import { enhance } from "$app/forms";
     import type { SubmitFunction } from "@sveltejs/kit";
-    import { reveal } from "$lib/actions/reveal";
 
     let submitting = false;
     let done = false;
@@ -25,7 +24,7 @@
 </script>
 
 <section class="signup">
-    <div class="card" use:reveal>
+    <div class="card">
         <p class="pill">Exploring</p>
         <h2>A free summer program?</h2>
         <p class="lead">We are considering a free summer program. Interested? Join the list and we will let you know if it happens.</p>
@@ -133,6 +132,9 @@
     input[type="email"] {
         flex: 1 1 240px;
         min-height: 48px;
+        @media (max-width: $mobile-width) {
+            flex: none; // stacked, 240px would be its height
+        }
         padding: 0 16px;
         border: 1px solid #b7cfbc;
         border-radius: 12px;

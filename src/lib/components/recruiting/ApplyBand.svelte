@@ -1,15 +1,14 @@
 <script lang="ts">
-    import { reveal } from "$lib/actions/reveal";
     export let applyUrl: string;
 </script>
 
 <section>
-    <div class="band" use:reveal>
+    <div class="band">
         <div class="copy">
             <h2>Ready to make a difference?</h2>
             <p>One short application covers every role. Tell us which positions interest you.</p>
         </div>
-        <a class="apply" href={applyUrl} target="_blank" rel="noopener noreferrer">Apply now <span class="arrow">→</span></a>
+        <a class="apply" href={applyUrl} target="_blank" rel="noopener noreferrer">Apply now</a>
     </div>
 </section>
 
@@ -18,7 +17,7 @@
         @include section(96px);
     }
     .band {
-        @include forest-surface(78% 40%);
+        @include forest-surface;
         max-width: var(--content-max);
         margin: 0 auto;
         border-radius: 32px;

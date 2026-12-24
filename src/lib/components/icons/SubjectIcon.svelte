@@ -5,7 +5,7 @@
     Props
       subject   subject name, e.g. "Math"
       size      px, default 24
-      animated  idle motion on/off, default true
+      animated  idle motion on/off, default false
       delay     seconds, passed through to the icon
 -->
 <script lang="ts">
@@ -19,7 +19,7 @@
 
     export let subject: string;
     export let size = 24;
-    export let animated = true;
+    export let animated = false;
     export let delay = 0;
 
     const bySubject: Record<string, typeof SummerCourses> = {

@@ -23,7 +23,7 @@
         Here is what we teach right now. New subjects are added when an instructor volunteers to teach one.
     </svelte:fragment>
     <svelte:fragment slot="actions">
-        <a class="primary" href="/enroll">View all courses <span class="arrow">→</span></a>
+        <a class="primary" href="/enroll">View all courses</a>
         <a class="ghost" href="/contact">Contact us</a>
     </svelte:fragment>
     <svelte:fragment slot="extra">

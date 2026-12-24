@@ -16,7 +16,7 @@
         Sorry, we couldn't find a course with the identifier: <strong>{$page.params.slug}</strong>
     </svelte:fragment>
     <svelte:fragment slot="actions">
-        <a class="primary" href="/enroll">View all courses <span class="arrow">→</span></a>
+        <a class="primary" href="/enroll">View all courses</a>
         <a class="ghost" href="/contact">Contact us</a>
     </svelte:fragment>
 </StatePanel>

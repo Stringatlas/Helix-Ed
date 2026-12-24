@@ -1,20 +1,22 @@
 <script lang="ts">
-    import { reveal } from "$lib/actions/reveal";
+    import DitherLight from "$lib/components/DitherLight.svelte";
+    import TiltLogo from "$lib/components/TiltLogo.svelte";
     import { BIOBRAWL_PROMO, isBioBrawlRegistrationOpen } from "$lib/util";
 
     const registrationOpen = isBioBrawlRegistrationOpen();
 </script>
 
 <section id="biobrawl" class="promo">
-    <div class="panel" use:reveal>
-        <div class="logo-tile">
-            <img src="/images/biobrawl.webp" alt="BioBrawl Biology Bowl logo" width="600" height="417" />
+    <div class="panel">
+        <DitherLight behind=".stag" />
+        <div class="mascot">
+            <TiltLogo class="stag" src="/images/biobrawl-stag.webp" alt="BioBrawl's stag mascot" width={480} height={488} />
         </div>
         <div class="text">
             <h2>{registrationOpen ? BIOBRAWL_PROMO.headline : `BioBrawl ${BIOBRAWL_PROMO.year}`}</h2>
             <p>{#each BIOBRAWL_PROMO.body as seg}{#if seg.em}<strong>{seg.t}</strong>{:else}{seg.t}{/if}{/each}</p>
             <div class="row">
-                <a class="bb-cta" href={BIOBRAWL_PROMO.url}>{registrationOpen ? "BioBrawl details & registration" : "Learn about BioBrawl"} <span class="arrow">→</span></a>
+                <a class="bb-cta" href={BIOBRAWL_PROMO.url}>{registrationOpen ? "BioBrawl details & registration" : "Learn about BioBrawl"}</a>
                 {#if registrationOpen}
                     <span class="note">{BIOBRAWL_PROMO.deadlineNote}</span>
                 {/if}
@@ -29,7 +31,9 @@
     }
 
     .panel {
-        @include forest-surface(78% 40%);
+        position: relative;
+        overflow: hidden;
+        @include forest-surface;
         max-width: var(--content-max);
         margin: 0 auto;
         border-radius: $radius-panel + 4px;
@@ -49,21 +53,23 @@
         }
     }
 
-    .logo-tile {
+    .mascot {
+        position: relative;
         flex: 0 1 320px;
-        min-width: 0;
-        background: #fff;
-        border-radius: 24px;
-        padding: 20px;
+        display: flex;
+        justify-content: center;
 
-        img {
-            width: 100%;
-            height: auto;
-            display: block;
+        :global(.stag) {
+            width: 230px;
+
+            @media (max-width: 600px) {
+                width: 200px;
+            }
         }
     }
 
     .text {
+        position: relative;
         flex: 1 1 440px;
         min-width: 0;
     }
@@ -121,33 +127,14 @@
         }
 
         @media (max-width: 600px) {
-            font-size: 18px;
-            padding: 16px 30px;
+            font-size: 17px;
+            padding: 16px 22px;
             white-space: nowrap;
-        }
-
-        @media (prefers-reduced-motion: no-preference) {
-            animation: pulse 2.4s ease-in-out infinite;
-
-            &:hover,
-            &:focus-visible {
-                animation: none;
-            }
         }
     }
 
     .note {
         font-size: 15px;
         color: #7f9b86;
-    }
-
-    @keyframes pulse {
-        0%,
-        100% {
-            box-shadow: 0 0 0 0 rgba(60, 255, 90, 0.55), 0 6px 22px rgba(0, 224, 0, 0.45);
-        }
-        50% {
-            box-shadow: 0 0 0 14px rgba(60, 255, 90, 0), 0 6px 30px rgba(0, 224, 0, 0.65);
-        }
     }
 </style>

@@ -53,11 +53,11 @@
         </div>
     </div>
     <p class="bottom">
-        Contact: <button class="email-link" on:click={revealEmail} type="button">helixed.org@gmail.com</button>
-        <span class="sep">·</span> &copy; {currentYear} HelixEd
-        <span class="sep">·</span> Website by <a href="https://github.com/Stringatlas">Kevin Zhang</a>
-        <span class="sep">·</span> <a href="/privacy-policy">Privacy Policy</a>
-        <span class="sep">·</span> <a href="/attributions">Attributions</a>
+        <span>Contact: <button class="email-link" on:click={revealEmail} type="button">helixed.org@gmail.com</button></span>
+        <span>&copy; {currentYear} HelixEd</span>
+        <span>Website by <a href="https://github.com/Stringatlas">Kevin Zhang</a></span>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/attributions">Attributions</a>
     </p>
 </footer>
 
@@ -152,6 +152,10 @@
     }
 
     .bottom {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 24px;
+        row-gap: 4px;
         margin-top: 32px;
         margin-bottom: 0;
         padding-top: 20px;
@@ -168,10 +172,6 @@
                 color: $green-text;
             }
         }
-    }
-
-    .sep {
-        margin: 0 2px;
     }
 
     .email-link {

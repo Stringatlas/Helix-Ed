@@ -19,7 +19,7 @@
             <SubjectIcon subject={course.subject ?? ""} size={28} />
         </div>
         <div class="titles">
-            <p class="kicker" style="color: {tint.fg}">{label}{course.season ? ` · ${course.season}` : ""}</p>
+            <p class="kicker" style="color: {tint.fg}">{label}{course.season ? `, ${course.season}` : ""}</p>
             <h3><a {href}>{course.title}</a></h3>
         </div>
     </div>

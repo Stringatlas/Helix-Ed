@@ -1,6 +1,5 @@
 <script lang="ts">
     import type { Course } from "$lib/types";
-    import { reveal } from "$lib/actions/reveal";
     import CoursePageGlyph from "$lib/components/icons/CoursePageGlyph.svelte";
     import SupplyDemandDemo from "./SupplyDemandDemo.svelte";
     import { boldSegments, summaryText, formatLabel } from "$lib/components/enroll/courseText";
@@ -15,7 +14,7 @@
 </script>
 
 <div class="col">
-    <div class="card" use:reveal>
+    <div class="card">
         <h2>About this course</h2>
         {#if segments.length}
             <p class="lead">{#each segments as seg}{#if seg.bold}<strong>{seg.text}</strong>{:else}{seg.text}{/if}{/each}</p>
@@ -54,14 +53,14 @@
         {/if}
     </div>
     {#if isEconomics}
-        <div class="card" use:reveal>
+        <div class="card">
             <h2>Try it: supply and demand</h2>
             <p class="lead">Drag the chart sideways or move the slider to shift demand, and watch where price and quantity settle.</p>
             <SupplyDemandDemo />
         </div>
     {/if}
     {#if content}
-        <div class="card" use:reveal>
+        <div class="card">
             <h2>Course content</h2>
             <p class="body">{content}</p>
         </div>

@@ -8,7 +8,7 @@
 
     Props
       size      px, default 24
-      animated  idle motion on/off, default true (the global reduced-motion
+      animated  idle motion on/off, default false (the global reduced-motion
                 guard also stops it)
       delay     seconds; negative values start mid-cycle so a row of icons
                 doesn't move in lockstep
@@ -17,7 +17,7 @@
 -->
 <script lang="ts">
     export let size = 24;
-    export let animated = true;
+    export let animated = false;
     export let delay = 0;
     export let label: string | undefined = undefined;
 </script>

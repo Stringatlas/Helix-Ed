@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { reveal } from "$lib/actions/reveal";
     import classroom from "$lib/images/about/classroom-mission.jpg";
 
     const points = [
@@ -12,9 +11,8 @@
 
 <section id="mission">
     <div class="inner">
-        <img src={classroom} alt="Students learning together in a classroom" width="560" height="373" loading="lazy" use:reveal />
-        <div class="copy" use:reveal={{ delay: 80 }}>
-            <p class="eyebrow">Our mission</p>
+        <img src={classroom} alt="Students learning together in a classroom" width="560" height="373" loading="lazy" />
+        <div class="copy">
             <h2>Bringing academic excellence to every student</h2>
             <ul>
                 {#each points as p}
@@ -59,9 +57,6 @@
     .copy {
         flex: 1 1 420px;
         min-width: 0;
-    }
-    .eyebrow {
-        @include eyebrow;
     }
     h2 {
         @include section-title;
