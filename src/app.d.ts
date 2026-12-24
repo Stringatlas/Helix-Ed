@@ -5,7 +5,10 @@ declare global {
 		// interface Error {}
 		// interface Locals {}
 		// interface PageData {}
-		// interface PageState {}
+		interface PageState {
+			/** The homepage cells are open full screen (touch screens). */
+			cells?: boolean;
+		}
 		// interface Platform {}
 	}
 }
