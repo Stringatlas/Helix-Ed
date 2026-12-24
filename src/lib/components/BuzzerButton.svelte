@@ -1,67 +1,90 @@
 <script lang="ts">
     /**
-     * A game-show buzzer to press: it goes down, lights up, shakes and buzzes.
-     * It makes no sound until someone presses it. When animations are turned
-     * off it still presses, lights up and buzzes, but doesn't shake.
+     * A game-show buzzer to press: it goes down, lights up, shakes and plays a
+     * joke sound, whose name shows below. Sounds are shuffled, so all of them
+     * play before any repeats. It is silent until someone presses it. When
+     * animations are turned off it still works, but doesn't shake.
      * Fills its parent, which must be positioned.
      */
     import { onDestroy } from "svelte";
+    import { buzzerSounds, type BuzzerSound } from "$lib/buzzerSounds";
 
-    const LENGTH = 0.55; // seconds of buzz
+    const SHAKE = 550; // milliseconds
     let art: SVGSVGElement;
     let rings: HTMLElement;
     let held = false;
     let lit = false;
-    let used = false;
+    let pressed = false;
+    let name = "";
     let audio: AudioContext | undefined;
     let playing: GainNode | undefined;
-    let timer: ReturnType<typeof setTimeout>;
+    let timers: ReturnType<typeof setTimeout>[] = [];
 
-    function sound() {
+    let bag: BuzzerSound[] = [];
+    function next(): BuzzerSound {
+        if (!bag.length) {
+            bag = [...buzzerSounds];
+            for (let i = bag.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [bag[i], bag[j]] = [bag[j], bag[i]];
+            }
+            // The next one is taken from the end: don't repeat across shuffles.
+            if (bag[bag.length - 1].name === name) bag.reverse();
+        }
+        return bag.pop()!;
+    }
+
+    /** Fetches the recordings, once someone has shown they want noise. */
+    const loaded = new Map<BuzzerSound, AudioBuffer>();
+    async function load(ctx: AudioContext) {
+        for (const sound of buzzerSounds) {
+            if (!sound.recording) continue;
+            try {
+                const file = await fetch(sound.recording.src);
+                if (file.ok) loaded.set(sound, await ctx.decodeAudioData(await file.arrayBuffer()));
+            } catch {
+                // The imitation plays instead.
+            }
+        }
+    }
+
+    function play(sound: BuzzerSound) {
         try {
-            audio ??= new AudioContext();
+            if (!audio) {
+                audio = new AudioContext();
+                void load(audio);
+            }
             void audio.resume();
             const now = audio.currentTime;
-            // Pressing again cuts the last buzz short, without a click.
-            playing?.gain.cancelScheduledValues(now);
+            // Pressing again cuts the last sound short, without a click.
             playing?.gain.setTargetAtTime(0, now, 0.01);
-
-            const volume = audio.createGain();
-            volume.gain.setValueAtTime(0, now);
-            volume.gain.linearRampToValueAtTime(0.16, now + 0.01);
-            volume.gain.setValueAtTime(0.16, now + LENGTH - 0.08);
-            volume.gain.linearRampToValueAtTime(0, now + LENGTH);
-            const soften = audio.createBiquadFilter();
-            soften.type = "lowpass";
-            soften.frequency.value = 1500;
-            soften.connect(volume).connect(audio.destination);
-            // Two slightly different low notes give the rough edge of a buzzer.
-            for (const pitch of [155, 163]) {
-                const note = audio.createOscillator();
-                note.type = "sawtooth";
-                note.frequency.value = pitch;
-                note.connect(soften);
-                note.start(now);
-                note.stop(now + LENGTH);
-            }
-            playing = volume;
+            playing = audio.createGain();
+            playing.connect(audio.destination);
+            const recorded = loaded.get(sound);
+            playing.gain.value = recorded ? sound.recording!.level : sound.level;
+            if (!recorded) return sound.play(audio, playing, now + 0.005);
+            const source = audio.createBufferSource();
+            source.buffer = recorded;
+            source.connect(playing);
+            source.start(now + 0.005);
         } catch {
             // No sound here, but the button still works.
         }
     }
 
     function buzz() {
-        used = true;
-        lit = true;
-        clearTimeout(timer);
-        timer = setTimeout(() => (lit = false), LENGTH * 1000);
-        sound();
+        const sound = next();
+        name = sound.name;
+        lit = pressed = true;
+        timers.forEach(clearTimeout);
+        timers = [setTimeout(() => (pressed = false), 180), setTimeout(() => (lit = false), (loaded.has(sound) ? sound.recording!.length : sound.length) * 1000)];
+        play(sound);
         navigator.vibrate?.(120);
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const sides = [0, -4, 4, -4, 3, -3, 3, -2, 2, -1, 0];
         art.animate(
             sides.map((x) => ({ transform: `translateX(${x}px) rotate(${x * 0.25}deg)` })),
-            { duration: LENGTH * 1000 },
+            { duration: SHAKE },
         );
         [...rings.children].forEach((ring, i) =>
             ring.animate(
@@ -89,7 +112,7 @@
     }
 
     onDestroy(() => {
-        clearTimeout(timer);
+        timers.forEach(clearTimeout);
         void audio?.close();
     });
 </script>
@@ -98,7 +121,7 @@
 
 <div class="stage" class:lit>
     <div class="rings" bind:this={rings} aria-hidden="true"><i></i><i></i><i></i></div>
-    <button type="button" class:down={held || lit} aria-label="Press the buzzer" on:pointerdown={down} on:click={click}>
+    <button type="button" class:down={held || pressed} aria-label="Press the buzzer" on:pointerdown={down} on:click={click}>
         <svg bind:this={art} viewBox="0 0 240 160" aria-hidden="true">
             <defs>
                 <radialGradient id="bz-floor"><stop offset="0.5" stop-color="#000" stop-opacity="0.6" /><stop offset="1" stop-color="#000" stop-opacity="0" /></radialGradient>
@@ -137,7 +160,7 @@
             </g>
         </svg>
     </button>
-    <p class="hint" class:used aria-hidden="true">Go on, buzz in</p>
+    <p class="hint" aria-live="polite">{name || "Go on, buzz in"}</p>
 </div>
 
 <style lang="scss">
@@ -237,10 +260,5 @@
         font-weight: 600;
         color: $dk-muted;
         pointer-events: none;
-        transition: opacity 0.3s;
-
-        &.used {
-            opacity: 0;
-        }
     }
 </style>
