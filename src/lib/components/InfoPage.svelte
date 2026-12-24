@@ -1,45 +1,79 @@
 <script lang="ts">
-    /** Reading page with a plain hero: used by the case competition and practice pages. */
+    /** Page shell with the dark hero and stag. Fill it with <PageSection>s. */
+    import TiltLogo from "$lib/components/TiltLogo.svelte";
+
     export let title: string;
     export let lede = "";
 </script>
 
 <div class="page">
     <section class="hero">
+        <div class="art" aria-hidden="true">
+            <TiltLogo class="stag" src="/images/biobrawl-stag.webp" width={480} height={488} />
+        </div>
         <div class="hero-inner">
-            <h1>{title}</h1>
-            {#if lede}<p class="lede">{lede}</p>{/if}
+            <div class="copy">
+                <h1>{title}</h1>
+                {#if lede}<p class="lede">{lede}</p>{/if}
+                <slot name="actions" />
+            </div>
         </div>
     </section>
-    <div class="body"><div class="body-inner"><slot /></div></div>
+    <slot />
 </div>
 
 <style lang="scss">
     .page {
-        min-height: 100svh;
         font-family: Montserrat, sans-serif;
         color: $dk-body;
         background: $dk-page-bg;
     }
 
     .hero {
-        padding: 88px 6% 72px;
+        position: relative;
+        overflow: hidden;
+        padding: 88px $dk-section-x;
         background: $dk-forest-deep;
 
         @media (max-width: $mobile-width) {
-            padding: 48px 20px 40px;
+            padding: 48px 20px;
         }
     }
 
-    .hero-inner,
-    .body-inner {
+    .hero-inner {
+        position: relative;
+        z-index: 2;
+        // Spans the hero, so let hovers fall through to the stag behind it.
+        pointer-events: none;
         max-width: var(--content-max);
         margin: 0 auto;
     }
 
+    .copy {
+        max-width: 760px;
+        pointer-events: auto;
+    }
+
+    .art {
+        position: absolute;
+        inset: 0 $dk-section-x 0 auto;
+        width: 30%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        @media (max-width: 1000px) {
+            display: none;
+        }
+    }
+
+    .art :global(.stag) {
+        width: 230px;
+        height: auto;
+    }
+
     h1 {
         margin: 0;
-        max-width: 860px;
         font-size: 48px;
         line-height: 1.15;
         font-weight: 700;
@@ -51,91 +85,13 @@
     }
 
     .lede {
-        max-width: 720px;
-        margin: 20px 0 0;
-        font-size: 20px;
-        line-height: 1.6;
-        color: $dk-body;
+        max-width: 640px;
+        margin: 18px 0 0;
+        font-size: 19px;
+        line-height: 1.55;
 
         @media (max-width: $mobile-width) {
-            font-size: 18px;
-        }
-    }
-
-    .body {
-        padding: 64px 6% 96px;
-
-        @media (max-width: $mobile-width) {
-            padding: 40px 20px 64px;
-        }
-
-        :global(section) {
-            margin-bottom: 64px;
-            scroll-margin-top: 96px;
-        }
-
-        :global(section:last-child) {
-            margin-bottom: 0;
-        }
-
-        :global(h2) {
-            margin: 0 0 16px;
-            font-size: 30px;
-            line-height: 1.25;
-            font-weight: 700;
-            color: $dk-text;
-
-            @media (max-width: $mobile-width) {
-                font-size: 25px;
-            }
-        }
-
-        :global(h3) {
-            margin: 28px 0 8px;
-            font-size: 20px;
-            font-weight: 700;
-            color: $dk-text;
-        }
-
-        :global(p),
-        :global(li) {
-            max-width: 720px;
             font-size: 17px;
-            line-height: 1.65;
-        }
-
-        :global(p) {
-            margin: 0 0 16px;
-        }
-
-        :global(ul),
-        :global(ol) {
-            margin: 0 0 16px;
-            padding-left: 24px;
-        }
-
-        :global(li) {
-            margin-bottom: 8px;
-        }
-
-        :global(strong) {
-            color: $dk-text;
-        }
-
-        :global(a:not(.cta)) {
-            color: $dk-accent;
-            font-weight: 600;
-        }
-
-        :global(a:focus-visible),
-        :global(summary:focus-visible) {
-            outline: 3px solid $dk-text;
-            outline-offset: 3px;
-            border-radius: 4px;
-        }
-
-        :global(.cta) {
-            @include dk-cta;
         }
     }
 </style>

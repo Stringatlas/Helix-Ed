@@ -152,8 +152,10 @@ separate the two sites.
 
 Newest first: what changed, what we saw, what we learned.
 
-- **2026-12-24:** Added `/biology-case-competition` with an invented sample case
-  and `/practice`. Put "case competition" and "online biology competition" on the
+- **2026-12-24:** Added `/biology-case-competition` with an invented biotech
+  sample case (six interactive exhibits, then a decision) and `/practice` with
+  clickable questions. The first draft was plain text in a narrow column, and
+  Ivan sent it back: new pages need the site's cards, interaction and full width. Put "case competition" and "online biology competition" on the
   homepage. Added site-name markup, both pages to the sitemap, and a redirect from
   the 2025 rules PDF, which Google still showed. Fonts went from about 1.2 MB
   preloaded to 75 KB. Recorded the starting positions above.

@@ -1,28 +1,19 @@
 <script lang="ts">
     import InfoPage from "$lib/components/InfoPage.svelte";
+    import PageSection from "$lib/components/PageSection.svelte";
+    import QuestionCard from "$lib/components/QuestionCard.svelte";
+    import FinalCta from "$lib/components/home/FinalCta.svelte";
     import Seo from "$lib/components/Seo.svelte";
-    // Retired 2024 and 2025 questions only, each checked against the live bank.
-    // Never add 2026 or upcoming questions here (docs/seo-plan.md).
-    import questions from "$lib/data/practice-questions.json";
+    import { topics } from "$lib/practice";
 
-    type Part = { q: string; choices?: { letter: string; text: string }[]; a: string; accept?: string[]; why: string };
-    type Question = { category: string; year: number; tossup: Part; bonus?: Part };
+    let topic: string | null = null;
+    let right = 0;
+    let tried = 0;
 
-    const all = questions as Question[];
-    const groups = [...new Set(all.map((q) => q.category))].map((name) => ({
-        name,
-        id: name.toLowerCase().replace(/[^a-z]+/g, "-"),
-        items: all.filter((q) => q.category === name),
-    }));
-    // Multiple choice answers are stored as a letter; show the wording too.
-    const answer = (p: Part) => {
-        const c = p.choices?.find((c) => c.letter === p.a);
-        return c ? `${c.letter}) ${c.text}` : p.a;
-    };
-    const parts = (q: Question) => [
-        { label: "Toss-up, 4 points", part: q.tossup },
-        ...(q.bonus ? [{ label: "Bonus, 10 points", part: q.bonus }] : []),
-    ];
+    function answered(e: CustomEvent<boolean>) {
+        tried += 1;
+        if (e.detail) right += 1;
+    }
 </script>
 
 <Seo
@@ -34,127 +25,123 @@
 <InfoPage
     title="Biology buzzer practice questions"
     lede="Questions from past BioBrawl competitions, with answers and short explanations. Use them for a team practice, a biology club or a class review."
->
-    <section>
-        <h2>How to practice</h2>
-        <p>
-            Have one person read each toss-up aloud, and buzz as soon as you know it. The first correct answer earns 4 points
-            and a bonus worth 10, which your whole team can discuss.
-        </p>
-        <nav aria-label="Question topics">
-            <ul class="topics">
-                {#each groups as g}<li><a href="#{g.id}">{g.name}</a></li>{/each}
-            </ul>
-        </nav>
-    </section>
+/>
 
-    {#each groups as g}
-        <section id={g.id}>
-            <h2>{g.name}</h2>
-            <ol class="questions">
-                {#each g.items as item}
-                    <li>
-                        {#each parts(item) as { label, part }}
-                            <div class="part">
-                                <p class="label">{label}</p>
-                                <p class="q">{part.q}</p>
-                                {#if part.choices}
-                                    <ul class="choices">
-                                        {#each part.choices as c}<li><strong>{c.letter})</strong> {c.text}</li>{/each}
-                                    </ul>
-                                {/if}
-                                <details>
-                                    <summary>Show answer</summary>
-                                    <p><strong>{answer(part)}</strong>{#if part.accept?.length}&nbsp;(also accept: {part.accept.join(", ")}){/if}</p>
-                                    <p>{part.why}</p>
-                                </details>
-                            </div>
-                        {/each}
-                    </li>
+<div class="body">
+    <PageSection
+        title="Pick a topic and buzz in"
+        intro="With a team, have one person read each toss-up aloud. The first correct answer earns 4 points and a bonus worth 10, which your whole team can discuss."
+    >
+        <div class="bar">
+            <div class="chips" role="group" aria-label="Topic">
+                <button type="button" class:on={topic === null} aria-pressed={topic === null} on:click={() => (topic = null)}>All topics</button>
+                {#each topics as t}
+                    <button type="button" class:on={topic === t.id} aria-pressed={topic === t.id} on:click={() => (topic = t.id)}>{t.name}</button>
                 {/each}
-            </ol>
-        </section>
-    {/each}
+            </div>
+            <p class="score" aria-live="polite">{#if tried}Multiple choice: <strong>{right} of {tried}</strong> correct{/if}</p>
+        </div>
 
-    <section>
-        <h2>Ready for a real match?</h2>
-        <p>
-            The buzzer round is half of BioBrawl. The other half is a
-            <a href="/biology-case-competition">biotech case competition</a>, with a sample case you can try next.
-        </p>
-        <a class="cta" href="/">See dates and register</a>
-    </section>
-</InfoPage>
+        {#each topics as t}
+            <section id={t.id} hidden={topic !== null && topic !== t.id}>
+                <h3>{t.name}</h3>
+                <div class="grid">
+                    {#each t.items as q}
+                        <article>
+                            <QuestionCard label="Toss-up, 4 points" part={q.tossup} on:answered={answered} />
+                            {#if q.bonus}<QuestionCard label="Bonus, 10 points" part={q.bonus} on:answered={answered} />{/if}
+                        </article>
+                    {/each}
+                </div>
+            </section>
+        {/each}
+
+        <p class="next">Next, try the other half of BioBrawl: a <a href="/biology-case-competition#sample-case">sample biotech case</a>.</p>
+    </PageSection>
+    <FinalCta />
+</div>
 
 <style lang="scss">
-    .topics {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px 24px;
-        padding: 0;
-        list-style: none;
-
-        li {
-            margin: 0;
-        }
-
-        a {
-            display: inline-block;
-            padding: 8px 0;
-        }
+    .body {
+        font-family: Montserrat, sans-serif;
+        color: $dk-body;
+        background: $dk-page-bg;
     }
 
-    .questions {
-        max-width: 760px;
-        padding-left: 24px;
+    .bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
+        margin-bottom: 40px;
+    }
 
-        > li {
-            margin: 0 0 32px;
-            padding-left: 6px;
+    .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
 
-            &::marker {
-                font-weight: 700;
-                color: $dk-text;
+        button {
+            @include case-choice;
+
+            & {
+                border-radius: $dk-radius-pill;
+                padding: 10px 18px;
             }
         }
     }
 
-    .part + .part {
-        margin-top: 20px;
-    }
+    .score {
+        margin: 0;
+        font-size: 16px;
 
-    .label {
-        margin: 0 0 4px;
-        font-size: 15px;
-        font-weight: 600;
-        color: $dk-muted;
-    }
-
-    .q {
-        margin: 0 0 10px;
-        color: $dk-text;
-    }
-
-    .choices {
-        margin: 0 0 10px;
-        padding: 0;
-        list-style: none;
-
-        li {
-            margin: 0 0 4px;
+        strong {
+            color: $dk-text;
         }
     }
 
-    summary {
-        display: inline-block;
-        padding: 8px 0;
-        font-size: 16px;
-        font-weight: 600;
-        color: $dk-accent;
-        cursor: pointer;
+    section {
+        margin-bottom: 56px;
+        scroll-margin-top: 96px;
     }
 
-    details p {
-        margin-bottom: 8px;
+    h3 {
+        margin: 0 0 20px;
+        font-size: 26px;
+        font-weight: 700;
+        color: $dk-text;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 370px), 1fr));
+        gap: 24px;
+        align-items: start;
+    }
+
+    article {
+        @include dk-card;
+        padding: 26px 28px;
+
+        @media (max-width: $mobile-width) {
+            padding: 20px;
+        }
+    }
+
+    article :global(.part + .part) {
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 1px solid $dk-card-border;
+    }
+
+    .next {
+        margin: 0;
+        font-size: 18px;
+        text-align: center;
+
+        a {
+            color: $dk-accent;
+        }
     }
 </style>

@@ -1,224 +1,454 @@
 <script lang="ts">
     import InfoPage from "$lib/components/InfoPage.svelte";
+    import PageSection from "$lib/components/PageSection.svelte";
     import Seo from "$lib/components/Seo.svelte";
+    import FaqCard from "$lib/components/FaqCard.svelte";
+    import FinalCta from "$lib/components/home/FinalCta.svelte";
+    import Exhibit from "$lib/components/case/Exhibit.svelte";
+    import PhageCycle from "$lib/components/case/PhageCycle.svelte";
+    import TrialChart from "$lib/components/case/TrialChart.svelte";
+    import PatientsChart from "$lib/components/case/PatientsChart.svelte";
+    import CashChart from "$lib/components/case/CashChart.svelte";
+    import DealChart from "$lib/components/case/DealChart.svelte";
+    import Decision from "$lib/components/case/Decision.svelte";
+    import Icon from "$lib/components/faq/Icon.svelte";
+    import { reveal } from "$lib/actions/reveal";
     import { currentEvent } from "$lib/stores/stores";
-    import { registrationOpen, registerHref } from "$lib/registration";
-    import { newTabAttrs } from "$lib/util";
 
     $: fee = $currentEvent?.registrationFee ?? 10;
 
-    // An invented case, written for this page. Never put a live or upcoming
-    // BioBrawl case here, or anything that hints at its topic.
-    const rows = [
-        ["What it makes", "A feed powder that helps honeybees survive winter", "A paper strip that finds tomato blight before spots show"],
-        ["Test so far", "12 hives. 5 of 6 treated hives survived, and 3 of 6 untreated hives survived.", "200 leaves. It caught 92 of 100 infected leaves and wrongly flagged 15 of 100 healthy ones."],
-        ["Cost to make", "$6 per hive", "$2 per strip"],
-        ["Price", "$15 per hive", "$3 per strip"],
-        ["Buyers so far", "8 beekeepers, 400 hives a year", "3 farms, 2,000 strips a year"],
-        ["Money left", "5 months", "14 months"],
-        ["Plan for the $25,000", "Test 60 more hives over one winter", "Test strips on four farms for one season"],
+    // Larkmoor Bio and every number in its case are invented for this page.
+    // Never put a live or upcoming BioBrawl case here, or anything that hints at it.
+    const steps = [
+        { icon: "doc", when: "January 9", title: "Get the case", text: "Every team gets the same case on the same day." },
+        { icon: "flask", when: "About two weeks", title: "Do the research", text: "Read the science, check the numbers and cite outside sources." },
+        { icon: "team", when: "January 17 to 21", title: "Meet a mentor", text: "Sign up for a slot and test your thinking on someone new." },
+        { icon: "mic", when: "January 22 to 24", title: "Pitch and defend it", text: "Present for up to 15 minutes on Zoom, then take 10 minutes of questions." },
+    ] as const;
+
+    const facts = [
+        { k: "Company", v: "Larkmoor Bio" },
+        { k: "Product", v: "LB7, a mix of phages" },
+        { k: "Treats", v: "Infected knee and hip implants" },
+        { k: "On the table", v: "$20 million for a 25% share" },
+    ];
+
+    const clarifying = [
+        { q: "What is a phage?", a: "A virus that infects bacteria. Each kind attacks only certain bacteria, and it does not infect human cells." },
+        { q: "Why are infected implants so hard to treat?", a: "Bacteria can cover the metal in a slimy layer called a biofilm. Antibiotics struggle to get through it, so many patients need another surgery." },
+        { q: "How does the fund make money?", a: "It owns part of the company. If LB7 works, that part becomes worth more and the fund can sell it." },
+        { q: "Was LB7 safe in the trial?", a: "None of the 20 treated patients had a serious side effect linked to it. A rare problem could still be missed in a group that small." },
+    ];
+
+    const others = [
+        { name: "Surgery and antibiotics", proof: "Used in every hospital. Cleared 40% of infections in this trial.", catch: "Fails often when the bacteria are resistant." },
+        { name: "Adding LB7", proof: "Cleared 65% in a trial of 40 patients.", catch: "Each patient’s bacteria must be tested first, to check that LB7 can kill them." },
+        { name: "A rival’s new antibiotic", proof: "Kills resistant Staph in the lab. First patient results come in 10 months.", catch: "No patient has been cured with it yet." },
+    ];
+
+    const judges = [
+        { title: "Accurate science", text: "You understand the biology and say what is still unknown." },
+        { title: "Real evidence", text: "Your claims rest on data and research, with sources." },
+        { title: "Sound reasoning", text: "Your numbers and facts lead to your recommendation." },
+        { title: "A clear pitch", text: "It is easy to follow, and everyone takes part." },
+        { title: "A strong defense", text: "You answer the judges’ questions clearly and directly." },
+    ];
+
+    $: faqs = [
+        { q: "Do we need to know finance?", a: "No. If you can compare evidence and explain a decision, you can do the case. An optional Business Day workshop covers the basics." },
+        { q: "Can middle school students enter?", a: "Yes. BioBrawl is open to grades 6–12, with separate prizes for middle school and high school teams." },
+        { q: "Is it online?", a: "Yes. Both rounds take place on Zoom." },
+        { q: "Can our team enter only the case round?", a: "Teams need to finish both the buzzer round and the case round to be eligible for awards and the deposit refund." },
+        { q: "What does it cost?", a: `A $${fee} deposit per team of 3 to 5, refunded when your team finishes both rounds.` },
+        { q: "How much does the case count?", a: "Half of your overall BioBrawl score. The biology buzzer round is the other half." },
     ];
 </script>
 
 <Seo
     title="Biology Case Competition for High School | BioBrawl"
-    description="An online biology and biotech case competition for grades 6–12. See how the case round works, how teams are judged, and try a short sample case."
+    description="An online biology and biotech case competition for grades 6–12. Work through a sample biotech case with charts, and see how teams are judged."
     path="/biology-case-competition"
 />
 
 <InfoPage
     title="A biology case competition for middle and high school"
-    lede="Study a biotech case, decide where the money should go, and defend your choice to judges. It is one of the two rounds in BioBrawl, and no finance background is needed."
+    lede="Every team gets the same biotech case. You weigh the science and the money, make a recommendation, and defend it to judges."
 >
-    <section>
-        <h2>What is a biology case competition?</h2>
-        <p>
-            A case competition gives every team the same real-world problem and a deadline. Your team researches it,
-            agrees on an answer, and presents that answer to judges.
-        </p>
-        <p>
-            In a biology case competition, the problem starts with science. BioBrawl's is a <strong>biotech case
-            competition</strong>: you weigh the evidence behind a treatment or product alongside the business that has to
-            pay for it, then recommend whether to invest.
-        </p>
-    </section>
+    <svelte:fragment slot="actions"><a class="cta" href="#sample-case">Try a sample case</a></svelte:fragment>
 
-    <section>
-        <h2>How the case round works</h2>
-        <ol>
-            <li><strong>Get the case.</strong> Every team receives it at the same time. The 2027 case comes out January 9.</li>
-            <li><strong>Work on it for about two weeks.</strong> Read the science, check the numbers and use outside sources, with citations.</li>
-            <li><strong>Meet a mentor.</strong> Teams can sign up for a slot between January 17 and 21.</li>
-            <li><strong>Present live on Zoom.</strong> You have up to 15 minutes to present, then 10 minutes of questions from the judges. Presentations run January 22 to 24.</li>
+    <PageSection
+        title="How the case round works"
+        intro="BioBrawl pairs a biology buzzer round with a biotech case competition. The case round is where you act as the experts, and no finance background is needed."
+    >
+        <ol class="steps">
+            {#each steps as s, i}
+                <li use:reveal={{ delay: i * 70 }}>
+                    <div class="tile"><Icon name={s.icon} size={28} /></div>
+                    <p class="when">{s.when}</p>
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                </li>
+            {/each}
         </ol>
-        <p>The case round counts for half of your overall BioBrawl score. The <a href="/practice">biology buzzer round</a> is the other half.</p>
-    </section>
+    </PageSection>
 
-    <section id="sample-case">
-        <h2>Try a sample case: bees or tomatoes?</h2>
-        <p>
-            This short case is made up, companies and numbers included. It takes about 20 minutes with a team or a biology class.
-        </p>
-        <p>
-            A small-town science fund has <strong>$25,000</strong> to give to one student startup. Both finalists have an early
-            test, a few buyers and a plan. <strong>Which one should the fund choose, and why?</strong>
-        </p>
-        <div class="table" role="region" aria-label="Sample case data" tabindex="-1">
-            <table>
-                <thead>
-                    <tr><th scope="col"><span class="sr">Detail</span></th><th scope="col">HiveGuard</th><th scope="col">SproutCheck</th></tr>
-                </thead>
-                <tbody>
-                    {#each rows as [label, hive, sprout]}
-                        <tr><th scope="row">{label}</th><td data-label="HiveGuard">{hive}</td><td data-label="SproutCheck">{sprout}</td></tr>
-                    {/each}
-                </tbody>
-            </table>
+    <PageSection id="sample-case" band title="Sample case: can a virus save a knee?" intro="Work through it alone or with a team in about 20 minutes. The company and all of its numbers are made up for practice.">
+        <div class="prompt">
+            <div class="brief">
+                <h3>Your client</h3>
+                <p>
+                    A health fund has $20 million to invest. Larkmoor Bio wants all of it. The company uses <strong>phages</strong>,
+                    viruses that kill bacteria, to clear infections that antibiotics can’t.
+                </p>
+                <p>
+                    Its first product, LB7, treats infected knee and hip implants. One small trial went well. The next one is bigger,
+                    and Larkmoor can’t pay for it alone.
+                </p>
+                <p class="ask">Should the fund invest, wait or pass?</p>
+            </div>
+            <dl class="facts">
+                {#each facts as f}<div><dt>{f.k}</dt><dd>{f.v}</dd></div>{/each}
+            </dl>
         </div>
-        <h3>Talk it through</h3>
-        <ul>
-            <li>Which test would you trust more, and what is missing from each one?</li>
-            <li>How much does each startup earn in a year, after the cost of making its product?</li>
-            <li>What happens if a farmer sprays a healthy field because of a false alarm?</li>
-            <li>What one result would change your mind?</li>
-        </ul>
-        <details>
-            <summary>See how one team might answer</summary>
-            <p>
-                <strong>Our pick is SproutCheck.</strong> Its test used 200 leaves, so we trust the result more. HiveGuard's
-                treated hives did better, but the gap was only two hives, and that could be luck.
-            </p>
-            <p>
-                <strong>The best argument against us is money.</strong> HiveGuard keeps $9 per hive, or $3,600 a year.
-                SproutCheck keeps $1 per strip, or $2,000 a year. HiveGuard also runs out of cash sooner, so waiting could end it.
-            </p>
-            <p>
-                <strong>The biggest risk is false alarms.</strong> When blight is rare, most warnings could come from healthy
-                plants. We would ask SproutCheck to report false alarms on real farms before growing.
-            </p>
-            <p>
-                <strong>We would switch</strong> if a larger HiveGuard test showed the same survival gap. Another team could choose
-                HiveGuard and score just as well with a stronger argument.
-            </p>
+
+        <h3 class="sub">Questions worth asking first</h3>
+        <div class="asks two">
+            {#each clarifying as c}<FaqCard question={c.q} answer={c.a} />{/each}
+        </div>
+
+        <h3 class="sub">The exhibits</h3>
+        <div class="exhibits">
+            <Exhibit n={1} title="How a phage kills a bacterium" question="What are the pros and cons of being so picky?" answer="LB7 leaves helpful bacteria alone. But doctors must first check that it matches the patient’s bacteria, and bacteria can also become resistant to phages.">
+                <PhageCycle />
+            </Exhibit>
+            <Exhibit n={2} title="Patients free of infection in the first trial" question="Would you trust a trial this size?" answer="Each group had 20 patients, so 65% against 40% is 13 patients against 8. A gap of five people could still be luck. It is a good reason to run a bigger trial, but it doesn’t prove LB7 works.">
+                <TrialChart weeks={[0, 2, 4, 8, 12]} treated={[0, 25, 45, 60, 65]} control={[0, 15, 25, 35, 40]} />
+            </Exhibit>
+            <Exhibit n={3} title="Patients LB7 could treat each year" question="What are the most yearly sales LB7 could reach?" answer="6,000 patients × $30,000 = $180 million. Real sales would be lower, because not every patient would get it.">
+                <PatientsChart />
+            </Exhibit>
+            <Exhibit n={4} title="What else could a surgeon use?" question="What would make a surgeon switch to LB7?" answer="Proof from a bigger trial that it clears more infections, and a fast, simple test to match it to the patient. If the rival antibiotic works on every strain, LB7 has to be clearly better.">
+                <ul class="others">
+                    {#each others as o}<li><h4>{o.name}</h4><p>{o.proof}</p><p><strong>The catch:</strong> {o.catch}</p></li>{/each}
+                </ul>
+            </Exhibit>
+            <Exhibit n={5} title="How long Larkmoor’s money lasts" question="What is the least that gets Larkmoor to its trial result?" answer="18 months × $1.5 million = $27 million. Larkmoor has $12 million, so it needs at least $15 million more. At $20 million it has about three months to spare.">
+                <CashChart />
+            </Exhibit>
+            <Exhibit n={6} title="What the fund gets for $20 million" question="How likely must success be for the fund to break even?" answer="$20 million ÷ $75 million is about 27%. If you think LB7 has a better chance than that, the deal pays off on average. It can still lose everything.">
+                <DealChart />
+            </Exhibit>
+        </div>
+
+        <h3 class="sub">Make the call</h3>
+        <Decision />
+
+        <details class="sample">
+            <summary><span>Read one team’s recommendation</span><span class="chev" aria-hidden="true"><Icon name="chevron" size={16} stroke={24} /></span></summary>
+            <div class="cols">
+                <div><h4>Recommendation</h4><p>Invest the $20 million. The deal breaks even at a 27% chance of success, and we think LB7’s chance is higher than that.</p></div>
+                <div><h4>Why</h4><p>LB7 cleared infections in 13 of 20 patients, against 8 of 20 without it. The money covers the next trial with about three months to spare.</p></div>
+                <div><h4>Risks</h4><p>The trial was small, and a rival reports results eight months before Larkmoor does. If LB7 fails, the fund loses everything it put in.</p></div>
+                <div><h4>Next steps</h4><p>Ask for a bigger trial and a faster matching test. We would change our minds if the rival clears more than 65% of infections.</p></div>
+            </div>
         </details>
-    </section>
+    </PageSection>
 
-    <section>
-        <h2>What judges look for</h2>
-        <p>Judges use the same rubric for every team. They may consider:</p>
-        <ul>
-            <li>Whether the science is accurate</li>
-            <li>How well you use evidence and research</li>
-            <li>Whether your reasoning supports your recommendation</li>
-            <li>How clearly you present, and whether everyone takes part</li>
-            <li>How you answer questions and defend your thinking</li>
+    <PageSection title="What judges look for" intro="Every team is scored with the same rubric, and there is no single right answer. Judges may consider:">
+        <ul class="judges">
+            {#each judges as j, i}<li use:reveal={{ delay: i * 60 }}><h3>{j.title}</h3><p>{j.text}</p></li>{/each}
         </ul>
-        <p>The final rubric is released to teams before presentations begin.</p>
-    </section>
+        <p class="note">The final rubric is released to teams before presentations begin.</p>
+    </PageSection>
 
-    <section>
-        <h2>Common questions</h2>
-        <h3>Do we need to know finance?</h3>
-        <p>No. If you can compare evidence and explain a decision, you can do the case. An optional Business Day workshop covers the basics.</p>
-        <h3>Can middle school students enter?</h3>
-        <p>Yes. BioBrawl is open to grades 6–12, with separate prizes for middle school and high school teams.</p>
-        <h3>Is it online?</h3>
-        <p>Yes. Both rounds take place on Zoom.</p>
-        <h3>Can our team enter only the case round?</h3>
-        <p>Teams need to finish both the buzzer round and the case round to be eligible for awards and the deposit refund.</p>
-        <h3>What does it cost?</h3>
-        <p>A ${fee} deposit per team of 3 to 5, refunded when your team finishes both rounds.</p>
-        <p>The <a href="/faq">BioBrawl FAQ</a> covers AI rules, teammates and prizes.</p>
-        {#if $registrationOpen}
-            <a class="cta" href={$registerHref} {...newTabAttrs($registerHref)}>Register your team</a>
-        {:else}
-            <a class="cta" href="/">See BioBrawl dates</a>
-        {/if}
-    </section>
+    <PageSection band title="Common questions">
+        <div class="asks">
+            {#each faqs as f}<FaqCard question={f.q} answer={f.a} />{/each}
+        </div>
+        <p class="note">See the <a href="/faq">BioBrawl FAQ</a> for more, or warm up with <a href="/practice">buzzer practice questions</a>.</p>
+    </PageSection>
+
+    <FinalCta />
 </InfoPage>
 
 <style lang="scss">
-    .table {
-        max-width: 900px;
-        margin: 24px 0 8px;
+    .cta {
+        margin-top: 28px;
+        @include dk-cta;
     }
 
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 16px;
-        line-height: 1.5;
-    }
+    .steps,
+    .judges {
+        display: grid;
+        gap: 24px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
 
-    th,
-    td {
-        padding: 14px 20px 14px 0;
-        text-align: left;
-        vertical-align: top;
-        border-bottom: 1px solid $dk-card-border;
-    }
-
-    th {
-        color: $dk-text;
-        font-weight: 700;
-    }
-
-    tbody th {
-        width: 24%;
-    }
-
-    .sr {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-    }
-
-    details {
-        max-width: 720px;
-        margin-top: 24px;
-        padding: 18px 0;
-        border-top: 1px solid $dk-card-border;
-        border-bottom: 1px solid $dk-card-border;
-    }
-
-    summary {
-        min-height: 28px;
-        font-size: 17px;
-        font-weight: 700;
-        color: $dk-accent;
-        cursor: pointer;
-    }
-
-    details[open] summary {
-        margin-bottom: 16px;
-    }
-
-    // Two startups side by side don't fit a phone, so each row stacks.
-    @media (max-width: $mobile-width) {
-        thead {
-            display: none;
+        li {
+            @include dk-card;
+            padding: 28px;
         }
 
-        tr {
-            display: block;
-            padding: 14px 0;
-            border-bottom: 1px solid $dk-card-border;
-        }
-
-        tbody th,
-        td {
-            display: block;
-            width: auto;
-            padding: 4px 0;
-            border: 0;
-        }
-
-        td::before {
-            content: attr(data-label) ": ";
+        h3 {
+            margin: 0 0 8px;
+            font-size: 20px;
             font-weight: 700;
             color: $dk-text;
+        }
+
+        p {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+    }
+
+    .steps {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+
+        .when {
+            margin-bottom: 4px;
+            font-size: 15px;
+            font-weight: 600;
+            color: $dk-accent;
+        }
+    }
+
+    .judges {
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    }
+
+    .tile {
+        width: 56px;
+        height: 56px;
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        color: $dk-accent;
+        background: rgba(0, 224, 0, 0.1);
+        border: 1px solid rgba(0, 224, 0, 0.35);
+    }
+
+    .prompt {
+        @include dk-card;
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 32px 56px;
+        padding: 36px 40px;
+
+        @media (max-width: 1000px) {
+            grid-template-columns: 1fr;
+        }
+
+        @media (max-width: $mobile-width) {
+            padding: 24px 20px;
+        }
+    }
+
+    .brief {
+        h3 {
+            margin: 0 0 12px;
+            font-size: 24px;
+            font-weight: 700;
+            color: $dk-text;
+        }
+
+        p {
+            margin: 0 0 14px;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        strong {
+            color: $dk-text;
+        }
+
+        .ask {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+            color: $dk-accent;
+        }
+    }
+
+    .facts {
+        display: grid;
+        align-content: center;
+        margin: 0;
+
+        div {
+            padding: 14px 0;
+            border-bottom: 1px solid $dk-card-border;
+
+            &:last-child {
+                border-bottom: 0;
+            }
+        }
+
+        dt {
+            font-size: 15px;
+        }
+
+        dd {
+            margin: 2px 0 0;
+            font-size: 19px;
+            font-weight: 700;
+            color: $dk-text;
+        }
+    }
+
+    .sub {
+        margin: 56px 0 20px;
+        font-size: 26px;
+        font-weight: 700;
+        color: $dk-text;
+
+        @media (max-width: $mobile-width) {
+            margin-top: 40px;
+            font-size: 22px;
+        }
+    }
+
+    .asks {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+        gap: 12px 24px;
+        align-items: start;
+    }
+
+    .two {
+        @media (min-width: 1000px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .exhibits {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+
+        @media (max-width: 960px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    // Three across only where each still has room for its chart.
+    @media (min-width: 2100px) {
+        .exhibits {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    .others {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            padding: 16px 0;
+            border-top: 1px solid $dk-card-border;
+
+            &:first-child {
+                padding-top: 0;
+                border-top: 0;
+            }
+        }
+
+        p {
+            margin: 0 0 4px;
+            font-size: 16px;
+            line-height: 1.55;
+        }
+
+        strong {
+            color: $dk-text;
+        }
+    }
+
+    h4 {
+        margin: 0 0 6px;
+        font-size: 18px;
+        font-weight: 700;
+        color: $dk-text;
+    }
+
+    .sample {
+        @include dk-card;
+        margin-top: 24px;
+        padding: 8px 30px;
+
+        @media (max-width: $mobile-width) {
+            padding: 6px 20px;
+        }
+
+        summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-height: 48px;
+            font-size: 18px;
+            font-weight: 600;
+            color: $dk-text;
+            cursor: pointer;
+            list-style: none;
+
+            &::-webkit-details-marker {
+                display: none;
+            }
+
+            &:hover {
+                color: $dk-accent;
+            }
+
+            &:focus-visible {
+                outline: 3px solid $dk-accent;
+                outline-offset: 2px;
+            }
+        }
+
+        .chev {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            flex-shrink: 0;
+            border: 1px solid rgba(60, 255, 90, 0.45);
+            border-radius: 50%;
+            color: $dk-accent;
+            transition: transform 0.25s ease;
+        }
+
+        &[open] .chev {
+            transform: rotate(180deg);
+        }
+    }
+
+    .cols {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 20px 32px;
+        padding: 14px 0 22px;
+
+        p {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+    }
+
+    .note {
+        margin: 28px 0 0;
+        font-size: 16px;
+        line-height: 1.6;
+        text-align: center;
+
+        a {
+            color: $dk-accent;
         }
     }
 </style>
