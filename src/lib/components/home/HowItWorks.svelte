@@ -2,15 +2,18 @@
     import { currentEvent } from "$lib/stores/stores";
     import BuzzerRound from "$lib/components/icons/BuzzerRound.svelte";
     import BusinessSide from "$lib/components/icons/BusinessSide.svelte";
-    import RoundPicture from "$lib/components/RoundPicture.svelte";
+    import BuzzerButton from "$lib/components/BuzzerButton.svelte";
+    import CandleChart from "$lib/components/CandleChart.svelte";
 
     export let title = "How it works";
     /** Optional line under the title. */
     export let intro = "";
 
-    // The card under the cursor or a finger moves faster.
-    let lively = "";
+    // The chart moves faster while its card is under the cursor.
+    let lively = false;
 
+    /** Keeps "Jan 22–24" on one line. */
+    const together = (s: string) => s.replace(/ /g, "\u00a0");
     const noYear = (s: string) =>
         s.replace(/,?\s*20\d\d/g, "").replace(/\./g, "").replace(/\s+to\s+/g, "–").trim();
 
@@ -33,9 +36,9 @@
     $: buzzerChip = dayChip($currentEvent?.date) ?? (buzzer?.when ? noYear(buzzer.when) : "Saturday, Jan 16");
     $: caseChip = pitch?.when
         ? caseOut?.when
-            ? `Case out ${noYear(caseOut.when)}, pitch ${noYear(pitch.when)}`
-            : `Pitch ${noYear(pitch.when)}`
-        : "Case out Jan 9, pitch Jan 22–24";
+            ? `Case out ${together(noYear(caseOut.when))}, pitch ${together(noYear(pitch.when))}`
+            : `Pitch ${together(noYear(pitch.when))}`
+        : "Case out Jan\u00a09, pitch Jan\u00a022–24";
 
 </script>
 
@@ -43,8 +46,8 @@
     <h2>{title}</h2>
     {#if intro}<p class="intro">{intro}</p>{/if}
     <div class="grid">
-        <article class="card" on:pointerenter={() => (lively = "buzzer")} on:pointerleave={() => (lively = "")}>
-            <div class="picture"><RoundPicture picture="buzzer" lively={lively === "buzzer"} /></div>
+        <article class="card">
+            <div class="picture"><BuzzerButton /></div>
             <div class="head">
                 <div class="tile"><BuzzerRound size={38} /></div>
                 <div>
@@ -55,8 +58,8 @@
             <p class="body"><strong class="hi">Science Bowl-style</strong> toss-ups and bonuses across the <strong>life sciences</strong>.</p>
             <p class="note">Try a practice match at the optional <strong>Science Day</strong> workshop.</p>
         </article>
-        <article class="card" on:pointerenter={() => (lively = "price")} on:pointerleave={() => (lively = "")}>
-            <div class="picture"><RoundPicture picture="price" lively={lively === "price"} /></div>
+        <article class="card" on:pointerenter={() => (lively = true)} on:pointerleave={() => (lively = false)}>
+            <div class="picture"><CandleChart {lively} /></div>
             <div class="head">
                 <div class="tile"><BusinessSide size={38} /></div>
                 <div>
@@ -134,13 +137,13 @@
 
     .picture {
         position: relative;
-        height: 170px;
+        height: 210px;
         margin: 0 -40px 28px;
         overflow: hidden;
         background: $dk-forest-deep;
 
         @media (max-width: $mobile-width) {
-            height: 140px;
+            height: 200px;
             margin: 0 -24px 22px;
         }
     }
