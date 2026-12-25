@@ -152,6 +152,8 @@ separate the two sites.
 
 Newest first: what changed, what we saw, what we learned.
 
+- **2026-12-25:** Removed the two founder quotes from About at Ivan's request. The
+  "Why we built BioBrawl" heading and paragraph stay, so the search phrases do too.
 - **2026-12-24:** Added `/biology-case-competition` with an invented biotech
   sample case (six interactive exhibits, then a decision) and `/practice` with
   clickable questions. The first draft was plain text in a narrow column, and
