@@ -6,7 +6,7 @@
     import LiveBracket from "$lib/components/home/LiveBracket.svelte";
     import SchoolsSection from "$lib/components/home/SchoolsSection.svelte";
     import WhyBioBrawl from "$lib/components/home/WhyBioBrawl.svelte";
-    import FounderQuotes from "$lib/components/home/FounderQuotes.svelte";
+    import WhyWeBuiltIt from "$lib/components/home/WhyWeBuiltIt.svelte";
     import HowItWorks from "$lib/components/home/HowItWorks.svelte";
     import Workshops from "$lib/components/home/Workshops.svelte";
     import Organizers from "$lib/components/home/Organizers.svelte";
@@ -72,7 +72,7 @@
     {/if}
     <WhyBioBrawl />
     <SchoolsSection />
-    <FounderQuotes />
+    <WhyWeBuiltIt />
     <HowItWorks />
     <Workshops />
     <Organizers />
