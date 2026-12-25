@@ -152,6 +152,8 @@ separate the two sites.
 
 Newest first: what changed, what we saw, what we learned.
 
+- **2026-12-25:** HelixEd site: `/about` now redirects permanently to `/about-us` (it was
+  a 404), and missing pages get a designed, noindex 404 page.
 - **2026-12-25:** Removed the two founder quotes from About at Ivan's request. The
   "Why we built BioBrawl" heading and paragraph stay, so the search phrases do too.
 - **2026-12-24:** Added `/biology-case-competition` with an invented biotech
