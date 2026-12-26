@@ -2,6 +2,7 @@
     // +page.server.ts redirects to the subject's featured course, or 404s here.
     import { page } from "$app/stores";
     import { capitalizeFirstLetter } from "$lib/util";
+    import { subjectPath } from "$lib/courseSubjects";
     import Seo from "$lib/components/Seo.svelte";
     import SubjectIcon from "$lib/components/icons/SubjectIcon.svelte";
     import StatePanel from "$lib/components/course/StatePanel.svelte";
@@ -31,7 +32,7 @@
             <div class="grid">
                 {#each featuredSubjects as s (s)}
                     {@const t = tintFor(s)}
-                    <a class="tile" href={`/subjects/${encodeURIComponent(s.toLowerCase())}`}>
+                    <a class="tile" href={subjectPath(s)}>
                         <span class="icon" style="background: {t.bg}; color: {t.fg}">
                             <SubjectIcon subject={s} size={32} />
                         </span>

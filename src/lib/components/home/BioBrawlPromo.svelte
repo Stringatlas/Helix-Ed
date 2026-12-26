@@ -21,7 +21,7 @@
             </div>
             <p class="more">
                 New to it? Work through a sample <a href={BIOBRAWL_PROMO.caseUrl}>biology case competition</a> or try our
-                <a href={BIOBRAWL_PROMO.practiceUrl}>biology buzzer practice questions</a>.
+                <a href={BIOBRAWL_PROMO.practiceUrl}>biology bowl practice questions</a>.
             </p>
         </div>
     </div>

@@ -1,3 +1,4 @@
+import { COURSE_SUBJECTS } from "$lib/courseSubjects";
 import { client } from "$lib/stores/sanityClient";
 import type { RequestHandler } from "./$types";
 
@@ -6,6 +7,7 @@ const staticPaths = [
     "/",
     "/about-us",
     "/enroll",
+    ...COURSE_SUBJECTS.map((subject) => `/courses/${subject.slug}`),
     "/contact",
     "/recruiting",
     "/privacy-policy",
