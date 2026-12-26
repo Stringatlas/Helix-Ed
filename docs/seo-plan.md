@@ -119,7 +119,7 @@ Status columns below are the starting point from 2026-12-24.
 
 | Site | How | Notes | Status |
 |---|---|---|---|
-| [StudentCompetitions](https://studentcompetitions.com/submit-competition) | Form | Free only for free-to-enter events; ask how a refunded deposit counts. Paid is $129+ | Not sent |
+| [StudentCompetitions](https://studentcompetitions.com/submit-competition) | Form | Free only for free-to-enter events; ask how a refunded deposit counts. Paid is $129+ | [Live](https://studentcompetitions.com/competitions/biobrawl-2027) 2026-12-26 |
 | [EC Finder](https://www.ecfinder.org) | "Submit opportunities" | Lists 27 biology competitions | Not sent |
 | [Pathways to Science](https://pathwaystoscience.org/programform.aspx) | Form | | Not sent |
 | [TeenLife](https://www.teenlife.com/add-your-free-listing/) | Free listing form | Blocked one of our two checks | Not sent |
@@ -161,6 +161,12 @@ separate the two sites.
 
 Newest first: what changed, what we saw, what we learned.
 
+- **2026-12-26:** BioBrawl is live on
+  [StudentCompetitions](https://studentcompetitions.com/competitions/biobrawl-2027) and
+  [High School Opportunity](https://highschoolopportunity.org/opportunities/helixed-biobrawl),
+  our first outside listings. High School Opportunity links to us normally.
+  StudentCompetitions uses a `nofollow` redirect, so expect visitors from it more than
+  a ranking gain.
 - **2026-12-26:** Practice page title and heading changed from "Biology Buzzer Practice
   Questions" to "Biology Bowl Practice Questions", because the page was not on page 1 for
   "biology bowl practice questions" and neither line used the phrase. "Buzzer" stays in
