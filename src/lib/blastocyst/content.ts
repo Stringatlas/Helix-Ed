@@ -112,8 +112,8 @@ export const PROGRAMS: Program[] = [
     {
         key: "work", name: "Workshops", group: "BioBrawl", col: "#6366f1",
         units: [
-            u("Business Day", "Would you invest?", "Make your case", "Use AI responsibly"),
-            u("Science Day", "Read the evidence", "Getting into research", "Buzzer round prep"),
+            u("Business and Buzzer Day", "Judge a biotech deal", "Presentation overview", "Buzzer practice"),
+            u("Science and Buzzer Day", "Read a scientific paper", "Getting into research", "Longer practice match"),
         ],
     },
 ];
