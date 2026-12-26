@@ -26,20 +26,20 @@
       "interestForm": "https://docs.google.com/forms/d/e/1FAIpQLSdEaGXmKYxokd3oxaFAGM8a8oY07-LtmgB7NYuSl2vaQh_wgA/viewform"
     },
     "mock": {
-      "date": "Jan. 3, 2027, 11:15 AM–noon PT (tentative)"
+      "date": "Jan. 3, 2027, 2:15–3 PM PT (tentative)"
     },
     "rulesWorkshop": {
-      "date": "Jan. 3, 2027, 11:15 AM–noon PT (tentative)"
+      "date": "Jan. 2, 2027, 11:10 AM–noon PT (tentative)"
     },
     "schedule": [
       {
-        "label": "Business Day workshops",
+        "label": "Business and Buzzer Day workshops",
         "when": "Jan. 2, 2027, 10 AM–noon PT",
         "note": "optional · tentative"
       },
       {
-        "label": "Science Day workshops and mini mock",
-        "when": "Jan. 3, 2027, 10 AM–noon PT",
+        "label": "Science and Buzzer Day workshops",
+        "when": "Jan. 3, 2027, 1–3 PM PT",
         "note": "optional · tentative"
       },
       {

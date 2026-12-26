@@ -23,7 +23,8 @@
     type Item = (typeof items)[number];
     const find = (list: Item[], re: RegExp) => list.find((i) => re.test(i.label ?? ""));
 
-    $: buzzer = find(items, /buzzer/i);
+    // "Buzzer round", not "buzzer": the workshop days are "Buzzer Days" and come first.
+    $: buzzer = find(items, /buzzer round/i);
     $: caseOut = find(items, /case.*releas|releas.*case/i);
     $: pitch = find(items, /presentation(?!.*releas)|pitch/i);
 
@@ -56,7 +57,7 @@
                 </div>
             </div>
             <p class="body"><strong class="hi">Science Bowl-style</strong> toss-ups and bonuses across the <strong>life sciences</strong>.</p>
-            <p class="note">Try a practice match at the optional <strong>Science Day</strong> workshop.</p>
+            <p class="note">Try a practice match at either optional <strong>workshop day</strong>.</p>
             <a class="more" href="/practice">Try practice questions</a>
         </article>
         <article class="card" on:pointerenter={() => (lively = true)} on:pointerleave={() => (lively = false)}>
@@ -74,7 +75,7 @@
                 <li><span class="ck"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><polyline points="40 144 96 200 224 72" /></svg></span><span><strong>Pitch</strong> it to a client, then <strong>defend it</strong> in Q&amp;A</span></li>
             </ul>
             <p class="note">
-                Practice answering judges’ questions and checking AI summaries at the optional <strong>Business Day</strong> workshop.
+                Work through a practice case at the optional <strong>Business and Buzzer Day</strong> workshop.
             </p>
             <a class="more" href="/biology-case-competition">See how the case works</a>
         </article>
