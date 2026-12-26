@@ -1,22 +1,25 @@
 <script lang="ts">
 
+    // Same agenda as the public Information Document. Change both together.
     const days = [
         {
-            name: "Business Day",
+            name: "Business and Buzzer Day",
             date: "Saturday, January 2, 2027",
+            hours: "10 AM–noon PT (1–3 PM ET)",
             sessions: [
-                { time: "10:00–10:50 AM", title: "Would you invest?", text: "Weigh a biotech company’s finances and scientific evidence, then vote to invest or pass." },
-                { time: "10:50–11:30 AM", title: "Make your case", text: "Build a strong presentation, then practice answering judges’ questions." },
-                { time: "11:30 AM–12:00 PM", title: "Use AI responsibly", text: "Compare an AI summary with the original abstract and spot the error." },
+                { time: "10:00–11:00 AM", title: "How to judge a biotech deal", text: "With Jiajia He. Learn what a company’s financial statements tell you, then work through a practice case based on a real drug company deal." },
+                { time: "11:00–11:10 AM", title: "Presentation round overview", text: "Take a quick look at the format, including how teams may use AI." },
+                { time: "11:10 AM–noon", title: "Buzzer practice", text: "Learn the rules, test your Zoom and buzzer setup, and play a short practice match." },
             ],
         },
         {
-            name: "Science Day",
+            name: "Science and Buzzer Day",
             date: "Sunday, January 3, 2027",
+            hours: "1–3 PM PT (4–6 PM ET)",
             sessions: [
-                { time: "10:00–10:55 AM", title: "Read the evidence", text: "Work through a scientific paper and evaluate its figures and experimental controls." },
-                { time: "10:55–11:15 AM", title: "Getting into research", text: "Learn how to find research opportunities and contact labs." },
-                { time: "11:15 AM–12:00 PM", title: "Buzzer round prep", text: "Go over rules and setup, then try a mini mock match." },
+                { time: "1:00–1:55 PM", title: "Read a scientific paper", text: "With Angela Ling. Work in small groups to check the controls and sample size, then decide whether a figure supports the authors’ claim." },
+                { time: "1:55–2:15 PM", title: "Getting into research", text: "Learn how to find a lab and contact researchers as a high school student." },
+                { time: "2:15–3:00 PM", title: "More buzzer practice", text: "Play a longer practice match with moderator feedback." },
             ],
         },
     ];
@@ -26,8 +29,7 @@
     <div class="intro">
         <p class="eyebrow">Optional workshops, January 2–3, 2027</p>
         <h2>Learn the skills behind the competition</h2>
-        <p class="sub">Join either day or both. All session times below are Pacific.</p>
-        <p class="time-note">Tentative schedule, both days<br />10:00 AM–12:00 PM PT (1:00–3:00 PM ET)</p>
+        <p class="sub">Join either day or both. The two days start at different times. Session times below are Pacific and may shift by a few minutes.</p>
     </div>
 
     <div class="days">
@@ -35,7 +37,7 @@
             <article class="day-card">
                 <header class="day-head">
                     <div><p class="day-label">Day {index + 1}</p><h3>{day.name}</h3></div>
-                    <p class="date">{day.date}</p>
+                    <p class="date">{day.date}<br /><strong>{day.hours}</strong></p>
                 </header>
                 <ol class="sessions">
                     {#each day.sessions as session}
@@ -48,7 +50,7 @@
             </article>
         {/each}
     </div>
-    <p class="access">We’ll email Zoom links to registered teams. Any team member may attend, and parents are welcome to watch.</p>
+    <p class="access">Open to registered teams and students who filled out our interest form. We’ll email Zoom links before each day. Any team member may attend, and parents are welcome to watch.</p>
 </section>
 
 <style lang="scss">
@@ -56,14 +58,14 @@
     .intro { max-width: 760px; margin: 0 auto 44px; text-align: center; }
     .eyebrow { margin: 0 0 12px; color: $dk-accent; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
     h2 { @include dk-section-title(center); margin: 0 0 14px; }
-    .sub { margin: 0 auto 18px; color: $dk-muted; font-size: 18px; line-height: 1.65; }
-    .time-note { margin: 0; color: $dk-text; font-weight: 600; }
+    .sub { margin: 0 auto; color: $dk-muted; font-size: 18px; line-height: 1.65; }
     .days { max-width: var(--content-max); margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
     .day-card { @include dk-card; padding: 30px; }
     .day-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,.1); }
     .day-label { margin: 0 0 4px; color: $dk-accent; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
     h3 { margin: 0; color: $dk-text; font-size: 25px; }
-    .date { margin: 0; color: $dk-muted; font-size: 14px; text-align: right; }
+    .date { margin: 0; color: $dk-muted; font-size: 14px; line-height: 1.5; text-align: right; }
+    .date strong { color: $dk-text; font-weight: 600; white-space: nowrap; }
     .sessions { list-style: none; padding: 6px 0 0; margin: 0; }
     .sessions li { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
     .sessions li:last-child { border-bottom: 0; padding-bottom: 0; }

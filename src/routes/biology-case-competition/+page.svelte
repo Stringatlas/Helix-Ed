@@ -55,7 +55,7 @@
     ];
 
     $: faqs = [
-        { q: "Do we need to know finance?", a: "No. If you can compare evidence and explain a decision, you can do the case. An optional Business Day workshop covers the basics." },
+        { q: "Do we need to know finance?", a: "No. If you can compare evidence and explain a decision, you can do the case. The optional workshop on January 2 covers the basics." },
         { q: "Can middle school students enter?", a: "Yes. BioBrawl is open to grades 6–12, with separate prizes for middle school and high school teams." },
         { q: "Is it online?", a: "Yes. Both rounds take place on Zoom." },
         { q: "Can our team enter only the case round?", a: "Teams need to finish both the buzzer round and the case round to be eligible for awards and the deposit refund." },
