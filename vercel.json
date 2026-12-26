@@ -9,6 +9,41 @@
             "source": "/about",
             "destination": "/about-us",
             "permanent": true
+        },
+        {
+            "source": "/bio-brawl",
+            "destination": "https://biobrawl.helix-ed.org/",
+            "permanent": true
+        },
+        {
+            "source": "/bio-brawl/register",
+            "destination": "https://biobrawl.helix-ed.org/",
+            "permanent": true
+        },
+        {
+            "source": "/bio-brawl/faq",
+            "destination": "https://biobrawl.helix-ed.org/faq",
+            "permanent": true
+        },
+        {
+            "source": "/classes/biology",
+            "destination": "/courses/biology",
+            "permanent": true
+        },
+        {
+            "source": "/classes/chemistry",
+            "destination": "/courses/chemistry",
+            "permanent": true
+        },
+        {
+            "source": "/classes/economics",
+            "destination": "/courses/economics",
+            "permanent": true
+        },
+        {
+            "source": "/classes/physics",
+            "destination": "/courses/physics",
+            "permanent": true
         }
     ],
     "headers": [

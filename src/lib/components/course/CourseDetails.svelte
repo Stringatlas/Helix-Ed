@@ -70,7 +70,7 @@
     {#if isBiology}
         <div class="card">
             <h2>Practice with BioBrawl</h2>
-            <p class="body">BioBrawl is our online biology competition for grades 6–12. Try the <a href={BIOBRAWL_PROMO.practiceUrl}>biology buzzer practice questions</a> or work through a sample <a href={BIOBRAWL_PROMO.caseUrl}>biology case competition</a>.</p>
+            <p class="body">BioBrawl is our online biology competition for grades 6–12. Try the <a href={BIOBRAWL_PROMO.practiceUrl}>biology bowl practice questions</a> or work through a sample <a href={BIOBRAWL_PROMO.caseUrl}>biology case competition</a>.</p>
         </div>
     {/if}
 </div>

@@ -18,6 +18,7 @@
     import { PROGRAMS, WORDS, inBiobrawlSeason } from "$lib/blastocyst/content";
     import type { Blastocyst, HeroState } from "$lib/blastocyst/scene";
     import { BIOBRAWL_PROMO } from "$lib/util";
+    import { subjectPath } from "$lib/courseSubjects";
     import { pushState } from "$app/navigation";
     import { page } from "$app/stores";
 
@@ -88,7 +89,7 @@
         program.group === "BioBrawl"
             ? { href: BIOBRAWL_PROMO.url, text: "About the BioBrawl competition" }
             : featuredSubjects.some((s) => s.toLowerCase() === subject)
-              ? { href: `/subjects/${encodeURIComponent(subject)}`, text: `See the ${subject} course` }
+              ? { href: subjectPath(subject), text: `See the ${subject} course` }
               : { href: "/enroll", text: "See all summer courses" };
 
     // The control that was pressed disappears as the view changes. For keyboard

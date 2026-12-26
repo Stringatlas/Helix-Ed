@@ -1,6 +1,7 @@
 <script lang="ts">
     import { onMount } from "svelte";
     import { capitalizeFirstLetter, resolveBioBrawlLink } from "$lib/util";
+    import { subjectPath } from "$lib/courseSubjects";
 
     export let featuredSubjects: string[] = [];
 
@@ -103,7 +104,7 @@
                     </button>
                     <ul id="subject-menu" class="dropdown-menu" class:active={isDropdownOpen}>
                         {#each featuredSubjects as subject}
-                            <li><a href={`/subjects/${encodeURIComponent(subject.toLowerCase())}`} on:click={closeAll}>{capitalizeFirstLetter(subject)}</a></li>
+                            <li><a href={subjectPath(subject)} on:click={closeAll}>{capitalizeFirstLetter(subject)}</a></li>
                         {/each}
                     </ul>
                 {/if}

@@ -1,6 +1,7 @@
 <script lang="ts">
     import { capitalizeFirstLetter } from "$lib/util";
     import SubjectIcon from "$lib/components/icons/SubjectIcon.svelte";
+    import { subjectPath } from "$lib/courseSubjects";
 
     export let featuredSubjects: string[] = [];
 
@@ -34,7 +35,7 @@
                 {@const key = s.toLowerCase()}
                 {@const label = capitalizeFirstLetter(s)}
                 {@const t = tints[key] ?? neutral}
-                <a class="tile" href={hasData ? `/subjects/${encodeURIComponent(key)}` : "/enroll"}>
+                <a class="tile" href={subjectPath(key)}>
                     <span class="icon" style="background: {t.bg}; color: {t.fg}">
                         <SubjectIcon subject={label} size={30} />
                     </span>

@@ -2,9 +2,12 @@
     import type { Course, Instructor } from "$lib/types";
     import CoursePageGlyph from "$lib/components/icons/CoursePageGlyph.svelte";
     import CourseInstructor from "./CourseInstructor.svelte";
+    import { findSubject } from "$lib/courseSubjects";
 
     export let course: Course;
     export let instructors: Instructor[] = [];
+
+    $: subject = findSubject(course.subject ?? "");
 
     // Obfuscated, as in Footer.svelte
     const emailUser = "helixed.org";
@@ -30,6 +33,9 @@
             <a class="reg" href={course.registrationForm ?? "#"}>Register now</a>
         {:else}
             <button class="reg closed" type="button" disabled>Registration closed</button>
+            {#if subject}
+                <a class="ghost all" href={`/courses/${subject.slug}`}>See all {subject.noun}es</a>
+            {/if}
         {/if}
         {#if course.syllabus}
             <a class="ghost" href={course.syllabus}><CoursePageGlyph name="file" />View syllabus</a>
@@ -121,6 +127,9 @@
             background: rgba(255, 255, 255, 0.1);
             transform: translateY(-1px);
         }
+    }
+    .all {
+        margin-bottom: 12px;
     }
     .refund {
         margin-top: 22px;
