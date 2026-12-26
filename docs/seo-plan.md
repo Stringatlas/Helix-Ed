@@ -97,11 +97,12 @@ New pages are unlikely to rank in two weeks. Direct outreach matters more.
 
 - [x] Link the homepage and biology class pages to `/biology-case-competition` and
       `/practice`, using those search phrases as the link text.
-- [ ] Redirect old addresses that return 404, such as `/bio-brawl` (PR #57; tick once
-      checked live). `/register` was never a page on helix-ed.org, so it is left out.
-- [ ] Permanent course pages such as `/courses/biology` (PR #57; tick once live, then
-      ask Search Console to index them). Class addresses change every year, so each
-      season started over.
+- [x] Redirect old addresses that return 404, such as `/bio-brawl` (PR #57, checked
+      live 2026-12-26). `/register` was never a page on helix-ed.org, so it is left out.
+- [x] Permanent course pages such as `/courses/biology` (PR #57, live 2026-12-26).
+      Class addresses change every year, so each season started over.
+- [ ] Check in Search Console that the six course pages are indexed (requested
+      2026-12-26; look again around December 29).
 - [ ] Descriptive links to BioBrawl, such as "BioBrawl online biology competition".
 - [ ] Choose "HelixEd" or "Helix-Ed" everywhere.
 - [ ] Check the application link on `/recruiting`; it returned a 401 to our audit.
@@ -118,7 +119,7 @@ Status columns below are the starting point from 2026-12-24.
 
 | Site | How | Notes | Status |
 |---|---|---|---|
-| [StudentCompetitions](https://studentcompetitions.com/submit-competition) | Form | Free only for free-to-enter events; ask how a refunded deposit counts. Paid is $129+ | Not sent |
+| [StudentCompetitions](https://studentcompetitions.com/submit-competition) | Form | Free only for free-to-enter events; ask how a refunded deposit counts. Paid is $129+ | [Live](https://studentcompetitions.com/competitions/biobrawl-2027) 2026-12-26 |
 | [EC Finder](https://www.ecfinder.org) | "Submit opportunities" | Lists 27 biology competitions | Not sent |
 | [Pathways to Science](https://pathwaystoscience.org/programform.aspx) | Form | | Not sent |
 | [TeenLife](https://www.teenlife.com/add-your-free-listing/) | Free listing form | Blocked one of our two checks | Not sent |
@@ -160,13 +161,21 @@ separate the two sites.
 
 Newest first: what changed, what we saw, what we learned.
 
+- **2026-12-26:** BioBrawl is live on
+  [StudentCompetitions](https://studentcompetitions.com/competitions/biobrawl-2027) and
+  [High School Opportunity](https://highschoolopportunity.org/opportunities/helixed-biobrawl),
+  our first outside listings. High School Opportunity links to us normally.
+  StudentCompetitions uses a `nofollow` redirect, so expect visitors from it more than
+  a ranking gain.
 - **2026-12-26:** Practice page title and heading changed from "Biology Buzzer Practice
   Questions" to "Biology Bowl Practice Questions", because the page was not on page 1 for
   "biology bowl practice questions" and neither line used the phrase. "Buzzer" stays in
   the intro and description. Watch "biology buzzer competition" (6th for this page on
   December 25) for a drop.
-- **2026-12-26:** HelixEd PR #57 adds one permanent page per subject at
-  `/courses/<subject>` and redirects old addresses to it.
+- **2026-12-26:** HelixEd PR #57 is live: one permanent page per subject at
+  `/courses/<subject>`, and old addresses redirect to the matching page. Asked Search
+  Console to index all six, and to crawl the retitled practice page again. The site-wide
+  indexing report was still processing.
 - **2026-12-25:** Full review of both sites. The new pages were indexed within a day, and
   "biology case competition", "biotech case competition" and "biology buzzer competition"
   all moved up (table above; one search each, so rough). Broad searches such as "online
