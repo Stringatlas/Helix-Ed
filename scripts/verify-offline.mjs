@@ -59,7 +59,7 @@ try {
 	for (const year of ['2024', '2025', '2026', fixture.eventID]) {
 		const html = await readFile(join(temp, `.svelte-kit/output/prerendered/pages/results/${year}.html`), 'utf8');
 		assert.ok(html.includes(`BioBrawl ${year}`) || html.includes(`Bio Brawl ${year}`));
-		assert.ok(html.includes('https://www.helix-ed.org'));
+		assert.ok(html.includes('https://helix-ed.org'));
 		assert.ok(html.includes(`/results/${fixture.eventID}`), 'New snapshot must appear in shared navigation');
 		assert.doesNotMatch(html, /<iframe|TKTK|Event not found|cdn\.sanity\.io|https:\/\/www\."/);
 		assert.equal((html.match(/<title>/g) ?? []).length, 1, 'Archive title must not be shadowed by the app template');
