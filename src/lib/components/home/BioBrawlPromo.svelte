@@ -19,6 +19,10 @@
                     <span class="note">{BIOBRAWL_PROMO.deadlineNote}</span>
                 {/if}
             </div>
+            <p class="more">
+                New to it? Work through a sample <a href={BIOBRAWL_PROMO.caseUrl}>biology case competition</a> or try our
+                <a href={BIOBRAWL_PROMO.practiceUrl}>biology buzzer practice questions</a>.
+            </p>
         </div>
     </div>
 </section>
@@ -126,6 +130,27 @@
             font-size: 17px;
             padding: 16px 22px;
             white-space: nowrap;
+        }
+    }
+
+    .more {
+        margin: 24px 0 0;
+        font-size: 16px;
+
+        a {
+            color: #7cfc8a;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+
+            &:hover {
+                text-decoration-thickness: 2px;
+            }
+            &:focus-visible {
+                outline: 2px solid currentColor;
+                outline-offset: 3px;
+                border-radius: 4px;
+            }
         }
     }
 
