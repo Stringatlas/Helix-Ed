@@ -59,7 +59,7 @@ try {
 	for (const year of ['2024', '2025', '2026', fixture.eventID]) {
 		const html = await readFile(join(temp, `.svelte-kit/output/prerendered/pages/results/${year}.html`), 'utf8');
 		assert.ok(html.includes(`BioBrawl ${year}`) || html.includes(`Bio Brawl ${year}`));
-		assert.ok(html.includes('https://www.helix-ed.org'));
+		assert.ok(html.includes('https://helix-ed.org'));
 		assert.ok(html.includes(`/results/${fixture.eventID}`), 'New snapshot must appear in shared navigation');
 		assert.doesNotMatch(html, /<iframe|TKTK|Event not found|cdn\.sanity\.io|https:\/\/www\."/);
 		assert.equal((html.match(/<title>/g) ?? []).length, 1, 'Archive title must not be shadowed by the app template');
@@ -67,7 +67,10 @@ try {
 			assert.ok(html.includes(fixture.name));
 			assert.ok(html.includes('32 students played'));
 			for (const match of fixture.results.bracketData[0].matches) assert.ok(html.includes(`data-slot="${match.id}"`));
-		} else assert.ok(html.includes('have not been independently verified'));
+		} else {
+			const legacy = JSON.parse(await readFile(join(temp, `static/data/legacy-results/${year}.json`), 'utf8'));
+			for (const place of legacy.divisions[0].places) assert.ok(html.includes(place.team), `${year} archive must show ${place.team}`);
+		}
 		// This is deployment output, not merely a successful Vite compilation.
 		await access(join(temp, `.vercel/output/static/results/${year}.html`));
 	}
