@@ -75,9 +75,10 @@ New pages are unlikely to rank in two weeks. Direct outreach matters more.
 
 - [x] Search Console: both sitemaps submitted and read. `/biology-case-competition`
       and `/practice` are indexed (crawled 2026-12-24).
-- [ ] Zeffy listing: the fee is fixed, but January 3 still says 10 AM–noon in two
-      places (it is 1–3 PM PT), and our site link is at the bottom. Also take down
-      the old public "Not Use Sample only" listing.
+- [x] Zeffy listing: fee and January 3 time (1–3 PM PT) now match the site, and
+      checkout asks "How did you hear about BioBrawl?" (optional).
+- [ ] Zeffy: delete the old public "Not Use Sample only" listing. It is already
+      closed, and deleting is the only way to take the page down.
 - [ ] Follow up on the listing sites and articles contacted December 24–25.
 - [ ] Send teachers and clubs the practice page.
 
