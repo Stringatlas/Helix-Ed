@@ -27,18 +27,18 @@ they find BioBrawl, on our own site.
 
 ## Which page targets which search
 
-| Search | Page | Google, 2026-12-24 |
-|---|---|---|
-| biobrawl | `/` | 1 |
-| online biology competition (middle/high school) | `/` | Not on page 1 |
-| biology competition | `/` | Not on page 1 |
-| biology bowl | `/` | Not on page 1 |
-| biology case competition for high school | `/biology-case-competition` | About 17 |
-| middle school biology case competition | `/biology-case-competition` | 8 |
-| biotech case competition high school | `/biology-case-competition` | Not on page 1 |
-| biology buzzer competition | `/practice` | 3 |
-| biology bowl practice questions | `/practice` | Not checked |
-| online summer biology class | HelixEd course pages | Not checked |
+| Search | Page | Google, 2026-12-24 | 2026-12-25 |
+|---|---|---|---|
+| biobrawl | `/` | 1 | 1 |
+| online biology competition (middle/high school) | `/` | Not on page 1 | Not on page 1 |
+| biology competition | `/` | Not on page 1 | Not checked |
+| biology bowl | `/` | Not on page 1 | Not checked |
+| biology case competition for high school | `/biology-case-competition` | About 17 | 1 (4 without "for") |
+| middle school biology case competition | `/biology-case-competition` | 8 | 4 |
+| biotech case competition high school | `/biology-case-competition` | Not on page 1 | 4 |
+| biology buzzer competition | `/practice` | 3 | 1 (homepage) and 6 |
+| biology bowl practice questions | `/practice` | Not checked | Not on page 1 |
+| online summer biology class | HelixEd course pages | Not checked | Not checked |
 
 Positions are one signed-out-style search each (`pws=0`), so treat them as rough.
 Before 2026-12-24 the phrase "case competition" was on none of our pages.
@@ -73,11 +73,12 @@ only biotech case, or the only buzzer round plus a case.
 
 New pages are unlikely to rank in two weeks. Direct outreach matters more.
 
-- [ ] Search Console: submit both sitemaps, then request indexing for `/`,
-      `/biology-case-competition` and `/practice`.
-- [ ] Check that the Zeffy listing matches the site ($10 deposit, prizes, workshop
-      dates) and puts our site link near the top. Search excerpts show old details.
-- [ ] Send the [listing sites](#listing-sites) and [articles](#articles-to-pitch).
+- [x] Search Console: both sitemaps submitted and read. `/biology-case-competition`
+      and `/practice` are indexed (crawled 2026-12-24).
+- [ ] Zeffy listing: the fee is fixed, but January 3 still says 10 AM–noon in two
+      places (it is 1–3 PM PT), and our site link is at the bottom. Also take down
+      the old public "Not Use Sample only" listing.
+- [ ] Follow up on the listing sites and articles contacted December 24–25.
 - [ ] Send teachers and clubs the practice page.
 
 ### After the event
@@ -93,6 +94,9 @@ New pages are unlikely to rank in two weeks. Direct outreach matters more.
 
 ### HelixEd site
 
+- [ ] Link the homepage and biology class pages to `/biology-case-competition` and
+      `/practice`, using those search phrases as the link text.
+- [ ] Redirect old addresses that return 404, such as `/bio-brawl` and `/register`.
 - [ ] Permanent course pages such as `/courses/biology`. Today's addresses change
       every year, so each season starts over.
 - [ ] Descriptive links to BioBrawl, such as "BioBrawl online biology competition".
@@ -106,7 +110,8 @@ FAQ markup (retired May 2026), `llms.txt`, moving off the subdomain.
 
 ## Listing sites
 
-Nothing submitted yet. Record the date and result here.
+Current status is in the team's private BioBrawl SEO Tracker sheet, not here. The
+Status columns below are the starting point from 2026-12-24.
 
 | Site | How | Notes | Status |
 |---|---|---|---|
@@ -152,6 +157,13 @@ separate the two sites.
 
 Newest first: what changed, what we saw, what we learned.
 
+- **2026-12-25:** Full review of both sites. The new pages were indexed within a day, and
+  "biology case competition", "biotech case competition" and "biology buzzer competition"
+  all moved up (table above; one search each, so rough). Broad searches such as "online
+  biology competition" did not move. Exact-match pages work for us on narrow searches.
+  Search Console lists no outside links to the BioBrawl site at all, only to HelixEd, so
+  links are the main gap, not page length or technical setup. The technical audit found
+  nothing that blocks crawling or indexing.
 - **2026-12-25:** Workshop agenda on About, the homepage dates and the FAQ now match the
   Information Document: January 3 moved to 1–3 PM PT, and both days have buzzer practice.
 - **2026-12-25:** HelixEd site: `/about` now redirects permanently to `/about-us` (it was
