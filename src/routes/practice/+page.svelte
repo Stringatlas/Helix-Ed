@@ -17,14 +17,14 @@
 </script>
 
 <Seo
-    title="Biology Buzzer Practice Questions, Grades 6–12 | BioBrawl"
+    title="Biology Bowl Practice Questions, Grades 6–12 | BioBrawl"
     description="Past BioBrawl biology buzzer questions with answers and short explanations. Practice toss-ups and bonuses for a biology bowl, Science Bowl or class review."
     path="/practice"
 />
 
 <InfoPage
-    title="Biology buzzer practice questions"
-    lede="Questions from past BioBrawl competitions, with answers and short explanations. Use them for a team practice, a biology club or a class review."
+    title="Biology bowl practice questions"
+    lede="Buzzer questions from past BioBrawl competitions, with answers and short explanations. Use them for a team practice, a biology club or a class review."
 />
 
 <div class="body">

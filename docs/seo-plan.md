@@ -38,7 +38,7 @@ they find BioBrawl, on our own site.
 | biotech case competition high school | `/biology-case-competition` | Not on page 1 | 4 |
 | biology buzzer competition | `/practice` | 3 | 1 (homepage) and 6 |
 | biology bowl practice questions | `/practice` | Not checked | Not on page 1 |
-| online summer biology class | HelixEd course pages | Not checked | Not checked |
+| online summer biology class | HelixEd `/courses/biology` | Not checked | Not checked |
 
 Positions are one signed-out-style search each (`pws=0`), so treat them as rough.
 Before 2026-12-24 the phrase "case competition" was on none of our pages.
@@ -95,11 +95,13 @@ New pages are unlikely to rank in two weeks. Direct outreach matters more.
 
 ### HelixEd site
 
-- [ ] Link the homepage and biology class pages to `/biology-case-competition` and
+- [x] Link the homepage and biology class pages to `/biology-case-competition` and
       `/practice`, using those search phrases as the link text.
-- [ ] Redirect old addresses that return 404, such as `/bio-brawl` and `/register`.
-- [ ] Permanent course pages such as `/courses/biology`. Today's addresses change
-      every year, so each season starts over.
+- [ ] Redirect old addresses that return 404, such as `/bio-brawl` (PR #57; tick once
+      checked live). `/register` was never a page on helix-ed.org, so it is left out.
+- [ ] Permanent course pages such as `/courses/biology` (PR #57; tick once live, then
+      ask Search Console to index them). Class addresses change every year, so each
+      season started over.
 - [ ] Descriptive links to BioBrawl, such as "BioBrawl online biology competition".
 - [ ] Choose "HelixEd" or "Helix-Ed" everywhere.
 - [ ] Check the application link on `/recruiting`; it returned a 401 to our audit.
@@ -158,6 +160,13 @@ separate the two sites.
 
 Newest first: what changed, what we saw, what we learned.
 
+- **2026-12-26:** Practice page title and heading changed from "Biology Buzzer Practice
+  Questions" to "Biology Bowl Practice Questions", because the page was not on page 1 for
+  "biology bowl practice questions" and neither line used the phrase. "Buzzer" stays in
+  the intro and description. Watch "biology buzzer competition" (6th for this page on
+  December 25) for a drop.
+- **2026-12-26:** HelixEd PR #57 adds one permanent page per subject at
+  `/courses/<subject>` and redirects old addresses to it.
 - **2026-12-25:** Full review of both sites. The new pages were indexed within a day, and
   "biology case competition", "biotech case competition" and "biology buzzer competition"
   all moved up (table above; one search each, so rough). Broad searches such as "online
