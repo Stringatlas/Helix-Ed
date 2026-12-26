@@ -2,6 +2,7 @@
     import type { Course } from "$lib/types";
     import CoursePageGlyph from "$lib/components/icons/CoursePageGlyph.svelte";
     import SupplyDemandDemo from "./SupplyDemandDemo.svelte";
+    import { BIOBRAWL_PROMO } from "$lib/util";
     import { boldSegments, summaryText, formatLabel } from "$lib/components/enroll/courseText";
 
     export let course: Course;
@@ -11,6 +12,7 @@
     $: format = formatLabel(course);
     $: content = course.content?.trim();
     $: isEconomics = course.subject?.toLowerCase().includes("econ") ?? false;
+    $: isBiology = course.subject?.toLowerCase().includes("bio") ?? false;
 </script>
 
 <div class="col">
@@ -65,6 +67,12 @@
             <p class="body">{content}</p>
         </div>
     {/if}
+    {#if isBiology}
+        <div class="card">
+            <h2>Practice with BioBrawl</h2>
+            <p class="body">BioBrawl is our online biology competition for grades 6–12. Try the <a href={BIOBRAWL_PROMO.practiceUrl}>biology buzzer practice questions</a> or work through a sample <a href={BIOBRAWL_PROMO.caseUrl}>biology case competition</a>.</p>
+        </div>
+    {/if}
 </div>
 
 <style lang="scss">
@@ -104,6 +112,21 @@
         line-height: 1.75;
         color: $ink-muted;
         white-space: pre-line;
+    }
+    .body a {
+        color: $green-text;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+
+        &:hover {
+            text-decoration-thickness: 2px;
+        }
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
     }
     .facts {
         display: grid;

@@ -25,6 +25,8 @@ export const BIOBRAWL_PROMO = {
     // Jan 9 2027, 11:59 PM PT
     registrationClosesAt: "2027-01-10T07:59:00Z",
     url: "https://biobrawl.helix-ed.org",
+    caseUrl: "https://biobrawl.helix-ed.org/biology-case-competition",
+    practiceUrl: "https://biobrawl.helix-ed.org/practice",
 } as const;
 
 export function isBioBrawlRegistrationOpen(now: Date = new Date()): boolean {
