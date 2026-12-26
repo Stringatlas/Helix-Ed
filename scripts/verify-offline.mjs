@@ -67,7 +67,10 @@ try {
 			assert.ok(html.includes(fixture.name));
 			assert.ok(html.includes('32 students played'));
 			for (const match of fixture.results.bracketData[0].matches) assert.ok(html.includes(`data-slot="${match.id}"`));
-		} else assert.ok(html.includes('have not been independently verified'));
+		} else {
+			const legacy = JSON.parse(await readFile(join(temp, `static/data/legacy-results/${year}.json`), 'utf8'));
+			for (const place of legacy.divisions[0].places) assert.ok(html.includes(place.team), `${year} archive must show ${place.team}`);
+		}
 		// This is deployment output, not merely a successful Vite compilation.
 		await access(join(temp, `.vercel/output/static/results/${year}.html`));
 	}
