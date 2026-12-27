@@ -102,7 +102,7 @@ New pages are unlikely to rank in two weeks. Direct outreach matters more.
 - [x] Permanent course pages such as `/courses/biology` (PR #57, live 2026-12-26).
       Class addresses change every year, so each season started over.
 - [ ] Check in Search Console that the six course pages are indexed (requested
-      2026-12-26; look again around December 29).
+      2026-12-26; look again around December 29). On 2026-12-27 none were: see the log.
 - [ ] Descriptive links to BioBrawl, such as "BioBrawl online biology competition".
 - [ ] Choose "HelixEd" or "Helix-Ed" everywhere.
 - [ ] Check the application link on `/recruiting`; it returned a 401 to our audit.
@@ -127,6 +127,7 @@ Status columns below are the starting point from 2026-12-24.
 | [EduAvenues](https://www.eduavenues.com/contact) | Contact form | Lists a case competition already | Not sent |
 | [Davidson Gifted](https://www.davidsongifted.org/contact-us/) | Contact form | Competition list | Not sent |
 | Eventbrite | Account needed | | Not sent |
+| [Bay Area Science](https://www.bayareascience.org) | Submit an event | Also has the SciSchmooze newsletter | [Live](https://www.bayareascience.org/calendar/index.php?eID=41945) 2026-12-27 |
 
 NAQT isn't a fit. TheHomeSchoolMom only takes in-person events.
 
@@ -161,6 +162,29 @@ separate the two sites.
 
 Newest first: what changed, what we saw, what we learned.
 
+- **2026-12-27:** Google emailed that helix-ed.org pages are "Excluded by 'noindex' tag" and
+  "Page with redirect". The report had 29 pages indexed and 20 not.
+  - **Real fault:** `/courses/math` and `/courses/computer-science`. HelixEd pages asked
+    Sanity for their data a second time in the browser. When that failed, the finished page
+    was replaced by the error page, which has `noindex`, and Google obeyed it. Blocking
+    Sanity in a test browser reproduced it on `/enroll`, `/about-us`, and the course and
+    class pages. HelixEd PR #61 loads the data on the server only.
+    The BioBrawl site makes no such request and passed the same test.
+  - **Correct as they are:** four `score.biobrawl` pages (private app) and five redirects
+    (http, www and an old address).
+  - **Google's choice:** the other four course pages, three old physics addresses and
+    `/results/2024` were crawled but not indexed. `/recruiting` has not been crawled yet.
+  - **Lesson:** a plain download of a page can look fine while Google sees something else,
+    because Google also runs the page's scripts. Test in a browser with data requests blocked.
+- **2026-12-27:** BioBrawl is on the
+  [Bay Area Science calendar](https://www.bayareascience.org/calendar/index.php?eID=41945),
+  and its SciSchmooze newsletter planned to mention us. The page can be indexed and is not
+  `nofollow`, but the link goes through a temporary (302) redirect, so expect visitors more
+  than a ranking gain.
+- **2026-12-27:** Research. Google retired the Course info result in 2025, but Course list is
+  still supported and `/enroll` already has that markup. Past-season class pages: keep them
+  while families use them, and redirect them to the subject page if not. A core update is
+  announced for January 2027, so don't react to rankings while it runs.
 - **2026-12-26:** BioBrawl is live on
   [StudentCompetitions](https://studentcompetitions.com/competitions/biobrawl-2027) and
   [High School Opportunity](https://highschoolopportunity.org/opportunities/helixed-biobrawl),
