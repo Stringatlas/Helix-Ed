@@ -117,7 +117,7 @@
     let details: Detail[] = [];
     $: details = [
         reg?.closes ? { label: "Deadline", value: short(reg.closes) } : null,
-        { label: "Cost", value: `$${fee} per team` },
+        { label: "Cost", value: `$${fee} refundable deposit` },
         ev?.teamSize ? { label: "Team size", value: `${ev.teamSize.replace("-", "–")} students` } : null,
         ev?.grades ? { label: "Grades", value: ev.grades.replace("-", "–") } : null,
         ev?.location ? { label: "Location", value: ev.location } : null,
@@ -184,7 +184,7 @@
                             {/each}
                         </ul>
                         <div class="notes">
-                            <p>The ${fee} is refunded when your team finishes both rounds.</p>
+                            <p>The ${fee} team deposit is refunded when your team finishes both rounds.</p>
                         </div>
                     </div>
 
