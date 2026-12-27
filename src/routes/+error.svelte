@@ -1,6 +1,7 @@
 <script lang="ts">
     // Catches every error without a closer +error.svelte: a mistyped address, and
-    // server errors, which must not tell the visitor the page doesn't exist.
+    // server errors, which must not tell the visitor the page doesn't exist. Only a
+    // real 404 gets noindex: a passing failure must not remove a good page from Google.
     import { page } from "$app/stores";
     import Seo from "$lib/components/Seo.svelte";
     import StatePanel from "$lib/components/course/StatePanel.svelte";
@@ -11,7 +12,7 @@
 <Seo
     title={notFound ? "Page Not Found | HelixEd" : "Something Went Wrong | HelixEd"}
     description={notFound ? "This page doesn't exist on helix-ed.org." : "This page didn't load."}
-    noindex
+    noindex={notFound}
 />
 
 <StatePanel>
