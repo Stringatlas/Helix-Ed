@@ -1,8 +1,8 @@
-import { ensureCourses } from "$lib/stores/stores";
-import type { PageLoad } from "./$types";
+import { getCourses } from "$lib/server/content";
+import type { PageServerLoad } from "./$types";
 
-export const load: PageLoad = async () => {
-    const courses = await ensureCourses();
+export const load: PageServerLoad = async () => {
+    const courses = await getCourses();
 
     return {
         courses,

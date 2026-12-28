@@ -1,8 +1,6 @@
 <script lang="ts">
-    import { onMount } from "svelte";
     import Seo from "$lib/components/Seo.svelte";
     import JsonLd from "$lib/components/JsonLd.svelte";
-    import { seedCourse } from "$lib/stores/stores";
     import CourseHero from "$lib/components/course/CourseHero.svelte";
     import CourseDetails from "$lib/components/course/CourseDetails.svelte";
     import CourseSidebar from "$lib/components/course/CourseSidebar.svelte";
@@ -12,8 +10,6 @@
 
     // The load function 404s an unknown slug (see +error.svelte), so course is always set.
     export let data: PageData;
-
-    onMount(() => seedCourse(data.course));
 
     $: course = data.course;
 </script>

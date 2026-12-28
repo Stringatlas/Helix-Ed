@@ -1,8 +1,6 @@
 <script lang="ts">
-    import { onMount } from "svelte";
     import Seo from "$lib/components/Seo.svelte";
     import JsonLd from "$lib/components/JsonLd.svelte";
-    import { seedCourses } from "$lib/stores/stores";
     import type { PageData } from "./$types";
     import EnrollHero from "$lib/components/enroll/EnrollHero.svelte";
     import OpenCourseCard from "$lib/components/enroll/OpenCourseCard.svelte";
@@ -12,8 +10,6 @@
     import { subjectRank } from "$lib/components/enroll/courseText";
 
     export let data: PageData;
-
-    onMount(() => seedCourses(data.courses));
 
     $: openCourses = data.openCourses;
     $: closedCourses = data.closedCourses;

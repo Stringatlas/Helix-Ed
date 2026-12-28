@@ -15,7 +15,7 @@
 <Seo
     title="Subject Not Found | HelixEd"
     description="HelixEd does not currently offer classes in this subject."
-    noindex
+    noindex={$page.status === 404}
 />
 
 <StatePanel>

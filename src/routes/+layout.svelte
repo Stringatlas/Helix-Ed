@@ -4,14 +4,10 @@
 
     import JsonLd from "$lib/components/JsonLd.svelte";
     import { page } from "$app/stores";
-    import { onMount } from "svelte";
-    import { seedUICopy } from "$lib/stores/stores";
     import "$lib/styles/pipette-cursor.css";
     import type { LayoutData } from "./$types";
 
     export let data: LayoutData;
-
-    onMount(() => seedUICopy(data.uiCopy));
 
     // The redesign's micropipette cursor covers the whole homepage, nav and
     // footer included, as in the design.
